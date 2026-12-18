@@ -1,0 +1,35 @@
+{
+  "version": "3.4.1",
+  "date": "2026-12-18",
+  "engine": "44.9.2",
+  "notes": [
+    "Binder Terminal updates itself: an UPDATE button appears in the bottom bar when a new version is ready",
+    "Type UPDATE to check for a new version at any time"
+  ],
+  "files": {
+    "binder-terminal.html": {
+      "sha256": "30888d59348f6ac7afede1d2b377c859c571d036501e9a1c0ddf245c45361ba8",
+      "size": 1768920
+    },
+    "main.js": {
+      "sha256": "a75588c54c255500e017b6a79d6dffa4341d8e85bbf31dbfc6944f692d692fda",
+      "size": 19978
+    },
+    "preload.js": {
+      "sha256": "22a354817e96aa9d7bc3d86ae0ccc458261d65ca31d059b2a15e238b33c7ec45",
+      "size": 1484
+    },
+    "package.json": {
+      "sha256": "12a58a76de097cfe4bba17b13e5e95f71af81dbd324658335ac047d6152e4d8e",
+      "size": 184
+    },
+    "feeds.txt": {
+      "sha256": "b04a9e6aae225db3d35124db6a95fa631545812d8c51f86a1dd4f923fb202046",
+      "size": 2557
+    },
+    "updater.js": {
+      "sha256": "2c05386594dd83f928cb3d2a937743152f78c2f70c242ad4b05e8c7bc844b14e",
+      "size": 6034
+    }
+  }
+}
