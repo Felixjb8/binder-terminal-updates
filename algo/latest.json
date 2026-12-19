@@ -1,101 +1,93 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T07:59:39Z",
+  "generated_at": "2026-12-19T11:21:32Z",
   "prices_as_of": "2026-12-18",
   "strategy": {
     "name": "growth",
     "label": "Half S&P 500, half ensemble",
-    "rule": "Half the money is always in the S&P 500. The other half follows the ensemble, which moves between stocks, bonds, gold, commodities, real estate and cash."
+    "rule": "Half the money is always in the S&P 500. The other half follows the ensemble, which moves between stocks, gold, commodities, real estate and cash."
   },
   "target_weights": {
-    "SPY": 0.5391,
-    "IWM": 0.0075,
-    "EFA": 0.0271,
-    "EEM": 0.0019,
-    "VNQ": 0.0335,
-    "DBC": 0.0313,
-    "IEF": 0.1262,
-    "SHY": 0.2333
+    "SPY": 0.5322,
+    "IWM": 0.0076,
+    "EFA": 0.0231,
+    "EEM": 0.0022,
+    "VNQ": 0.0351,
+    "DBC": 0.0281,
+    "CASH": 0.3717
   },
   "target_set_on": "2026-12-14",
   "rebalance_today": false,
   "changes_at_last_rebalance": [
     {
-      "ticker": "IEF",
-      "from": 0.0955,
-      "to": 0.1262,
+      "ticker": "CASH",
+      "from": 0.3133,
+      "to": 0.3717,
       "action": "buy"
     },
     {
       "ticker": "SPY",
-      "from": 0.5638,
-      "to": 0.5391,
+      "from": 0.5577,
+      "to": 0.5322,
       "action": "sell"
     },
     {
-      "ticker": "SHY",
-      "from": 0.2161,
-      "to": 0.2333,
-      "action": "buy"
-    },
-    {
       "ticker": "EFA",
-      "from": 0.0391,
-      "to": 0.0271,
+      "from": 0.0392,
+      "to": 0.0231,
       "action": "sell"
     },
     {
       "ticker": "DBC",
-      "from": 0.0371,
-      "to": 0.0313,
+      "from": 0.0392,
+      "to": 0.0281,
       "action": "sell"
     }
   ],
   "next_scheduled_rebalance": "2026-12-31",
   "stance": {
-    "stocks_and_commodities": 0.6405,
-    "bonds_and_cash": 0.3595,
+    "stocks_and_commodities": 0.6283,
+    "bonds_and_cash": 0.3717,
     "label": "risk-on"
   },
   "members": {
     "trend": {
       "label": "Trend filter",
-      "rule": "SPY while above its 6/8/10/12-month average, else IEF. Split into 4 parts that rebalance in different weeks.",
+      "rule": "SPY while above its 6/8/10/12-month average, else cash. Split into 4 parts that rebalance in different weeks.",
       "weights": {
         "SPY": 0.125,
-        "IEF": 0.875
+        "CASH": 0.875
       },
       "set_on": "2026-12-14"
     },
     "dual_momentum": {
       "label": "Dual momentum",
-      "rule": "If SPY beat cash over 6/9/12 months, hold the stronger of SPY and EFA; otherwise IEF. Split into 4 parts that rebalance in different weeks.",
+      "rule": "If SPY beat cash over 6/9/12 months, hold the stronger of SPY and EFA; otherwise cash. Split into 4 parts that rebalance in different weeks.",
       "weights": {
-        "SPY": 0.3333,
-        "EFA": 0.3333,
-        "IEF": 0.3333
+        "SPY": 0.25,
+        "EFA": 0.25,
+        "CASH": 0.5
       },
       "set_on": "2026-12-14"
     },
     "gtaa": {
       "label": "Asset-class trend (GTAA)",
-      "rule": "Equal slices of 7 asset classes; each slice is held only while above its 6/8/10/12-month average, otherwise that slice sits in cash. Split into 4 parts that rebalance in different weeks.",
+      "rule": "Equal slices of 6 asset classes; each slice is held only while above its 6/8/10/12-month average, otherwise that slice sits in cash. Split into 4 parts that rebalance in different weeks.",
       "weights": {
-        "SPY": 0.0179,
-        "VNQ": 0.0982,
-        "DBC": 0.0268,
-        "IEF": 0.0536,
-        "SHY": 0.8036
+        "SPY": 0.0208,
+        "VNQ": 0.1146,
+        "DBC": 0.0312,
+        "CASH": 0.8333
       },
       "set_on": "2026-12-14"
     },
     "rotation": {
       "label": "Momentum rotation",
-      "rule": "Top 3 of 9 assets by average 1/3/6/12-month return; a pick that trails cash is replaced by cash. Split into 4 parts that rebalance in different weeks.",
+      "rule": "Top 3 of 7 assets by average 1/3/6/12-month return; a pick that trails cash is replaced by cash. Split into 4 parts that rebalance in different weeks.",
       "weights": {
         "VNQ": 0.25,
-        "DBC": 0.3333,
-        "SHY": 0.4167
+        "DBC": 0.25,
+        "CASH": 0.5
       },
       "set_on": "2026-12-14"
     },
@@ -103,13 +95,13 @@
       "label": "Trend + volatility target",
       "rule": "Every asset that beat cash over 6/9/12 months, weighted by inverse volatility, then scaled down (never up) to about 10% portfolio volatility. Split into 4 parts that rebalance in different weeks.",
       "weights": {
-        "SPY": 0.164,
-        "IWM": 0.1235,
-        "EFA": 0.1102,
-        "EEM": 0.0303,
-        "VNQ": 0.2006,
-        "DBC": 0.1522,
-        "SHY": 0.2193
+        "SPY": 0.1314,
+        "IWM": 0.124,
+        "EFA": 0.1285,
+        "EEM": 0.0354,
+        "VNQ": 0.2096,
+        "DBC": 0.1789,
+        "CASH": 0.1922
       },
       "set_on": "2026-12-14"
     }
@@ -192,49 +184,16 @@
       "rsi_2": 82.6,
       "from_52w_high_pct": -14.46
     },
-    "IEF": {
-      "name": "US Treasuries, 7-10 years",
-      "price": 90.95,
-      "above_200d_average": false,
-      "vs_200d_average_pct": -0.25,
-      "return_1m_pct": 1.01,
-      "return_12m_pct": -1.58,
-      "volatility_60d_pct": 6.15,
-      "rsi_2": 28.9,
-      "from_52w_high_pct": -3.68
-    },
-    "TLT": {
-      "name": "US Treasuries, 20+ years",
-      "price": 80.34,
-      "above_200d_average": false,
-      "vs_200d_average_pct": -1.41,
-      "return_1m_pct": 0.96,
-      "return_12m_pct": -3.76,
-      "volatility_60d_pct": 11.22,
-      "rsi_2": 16.8,
-      "from_52w_high_pct": -7.68
-    },
-    "TIP": {
-      "name": "US inflation-linked Treasuries",
-      "price": 104.23,
-      "above_200d_average": false,
-      "vs_200d_average_pct": -1.43,
-      "return_1m_pct": 0.07,
-      "return_12m_pct": -1.11,
-      "volatility_60d_pct": 4.24,
-      "rsi_2": 3.9,
-      "from_52w_high_pct": -2.89
-    },
-    "SHY": {
-      "name": "US Treasuries, 1-3 years (cash stand-in)",
-      "price": 81.11,
+    "CASH": {
+      "name": "Cash, earning the short-term interest rate",
+      "price": 143.99,
       "above_200d_average": true,
-      "vs_200d_average_pct": 0.8,
-      "return_1m_pct": 0.35,
-      "return_12m_pct": 1.66,
-      "volatility_60d_pct": 1.71,
-      "rsi_2": 28.6,
-      "from_52w_high_pct": -0.15
+      "vs_200d_average_pct": 1.59,
+      "return_1m_pct": 0.36,
+      "return_12m_pct": 3.92,
+      "volatility_60d_pct": 0.01,
+      "rsi_2": 100.0,
+      "from_52w_high_pct": 0.0
     }
   },
   "backtest": {
@@ -242,18 +201,18 @@
     "to": "2026-12-18",
     "cost_bps": 5.0,
     "strategy": {
-      "cagr": 0.0902,
-      "vol": 0.1265,
-      "sharpe": 0.5865,
-      "max_drawdown": -0.3011,
-      "worst_year": -0.1603
+      "cagr": 0.0896,
+      "vol": 0.1343,
+      "sharpe": 0.5887,
+      "max_drawdown": -0.3413,
+      "worst_year": -0.2194
     },
     "spy_buy_and_hold": {
       "cagr": 0.1067,
       "vol": 0.1964,
-      "sharpe": 0.5095,
+      "sharpe": 0.534,
       "max_drawdown": -0.5519,
-      "worst_year": -0.368
+      "worst_year": -0.3679
     }
   },
   "risk_scale": {
@@ -347,7 +306,7 @@
   "profile": {
     "name": "growth",
     "label": "Half S&P 500, half ensemble",
-    "rule": "Half the money is always in the S&P 500. The other half follows the ensemble, which moves between stocks, bonds, gold, commodities, real estate and cash.",
+    "rule": "Half the money is always in the S&P 500. The other half follows the ensemble, which moves between stocks, gold, commodities, real estate and cash.",
     "parts": [
       {
         "key": "core",
@@ -363,16 +322,15 @@
         "key": "ensemble",
         "label": "Ensemble",
         "share": 0.5,
-        "rule": "Equal blend of five rules (trend filter, dual momentum, asset-class trend, momentum rotation, trend + volatility target). Then stocks, real estate and commodities are cut by up to half as more of nine market-stress readings switch on; the freed money waits in cash.",
+        "rule": "Equal blend of five rules (trend filter, dual momentum, asset-class trend, momentum rotation, trend + volatility target). Then stocks, real estate and commodities are cut by up to half as more of nine market-stress readings switch on; the freed money waits in cash. It holds no Treasuries.",
         "weights": {
-          "SPY": 0.0782,
-          "IWM": 0.0151,
-          "EFA": 0.0542,
-          "EEM": 0.0037,
-          "VNQ": 0.0671,
-          "DBC": 0.0626,
-          "IEF": 0.2524,
-          "SHY": 0.4667
+          "SPY": 0.0644,
+          "IWM": 0.0152,
+          "EFA": 0.0463,
+          "EEM": 0.0043,
+          "VNQ": 0.0702,
+          "DBC": 0.0562,
+          "CASH": 0.7434
         },
         "set_on": "2026-12-14"
       }
