@@ -1,26 +1,26 @@
 {
-  "version": "3.5.0",
+  "version": "3.5.1",
   "date": "2026-12-19",
   "engine": "44.9.2",
   "notes": [
-    "New ALGO screen: your trading algorithm's daily signal, what it holds, the last change and its past results against the S&P 500 (type ALGO)",
-    "A notification when the algorithm changes what it holds"
+    "ALGO screen: new Stress check panel showing the algorithm's nine warning signs, how many are on and how much it cuts stocks, real estate and commodities because of them",
+    "ALGO screen: the signal panel shows the stress cut; holdings are marked as after the cut"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "894b8cb30755a4fca191560cded73ff55e49fc3ec945800ab3535cc6e8f47402",
-      "size": 1786246
+      "sha256": "561fa0eb4dc5598ce7f9276200ce02f84e66fe318978304c17be9622880d5a6a",
+      "size": 1792115
     },
     "main.js": {
       "sha256": "a75588c54c255500e017b6a79d6dffa4341d8e85bbf31dbfc6944f692d692fda",
       "size": 19978
     },
     "preload.js": {
-      "sha256": "e84e92eb7d97df5a5489538b2cb8a9dec865c60f4eb1ef4b22d2fd98fbe41ac9",
+      "sha256": "f9932d7138337af99b30bf749e9b3d307e328d1d77d072c5185aa5cfa398b75b",
       "size": 1484
     },
     "package.json": {
-      "sha256": "d68e1d90a3a27c0be421c8f602baeafef84ef929f74ba070ed4e99e6f6465808",
+      "sha256": "3bd03662bd046d44f8b5aa3c06ae4ac029e5f1b18405b462e81c371ff613ceb7",
       "size": 184
     },
     "feeds.txt": {
