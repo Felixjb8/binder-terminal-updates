@@ -1,26 +1,26 @@
 {
-  "version": "3.5.1",
+  "version": "3.5.2",
   "date": "2026-12-19",
   "engine": "44.9.2",
   "notes": [
-    "ALGO screen: new Stress check panel showing the algorithm's nine warning signs, how many are on and how much it cuts stocks, real estate and commodities because of them",
-    "ALGO screen: the signal panel shows the stress cut; holdings are marked as after the cut"
+    "ALGO screen: shows the half-and-half mix (50% S&P 500 + 50% ensemble)",
+    "ALGO screen: the stress cut is now described correctly: it applies only to the rule-following part"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "561fa0eb4dc5598ce7f9276200ce02f84e66fe318978304c17be9622880d5a6a",
-      "size": 1792115
+      "sha256": "3595f9211aeab43efcbd24fe9c5dff3ead551cc7f279d680ba1637a26bbd9a31",
+      "size": 1793768
     },
     "main.js": {
       "sha256": "a75588c54c255500e017b6a79d6dffa4341d8e85bbf31dbfc6944f692d692fda",
       "size": 19978
     },
     "preload.js": {
-      "sha256": "f9932d7138337af99b30bf749e9b3d307e328d1d77d072c5185aa5cfa398b75b",
+      "sha256": "060d82d58102c020a217d2e0db435ce10532fdbb7e0efa3aa3595de17b0ec893",
       "size": 1484
     },
     "package.json": {
-      "sha256": "3bd03662bd046d44f8b5aa3c06ae4ac029e5f1b18405b462e81c371ff613ceb7",
+      "sha256": "c5a5e51273fe4afab5f25f4a0c64a6a104449c090ac3b28c6df5ab273f2339c3",
       "size": 184
     },
     "feeds.txt": {

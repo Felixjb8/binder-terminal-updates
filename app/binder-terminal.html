@@ -10293,7 +10293,7 @@ if (canUpdate34()) DC34.push(['App updates', 'GitHub (binder-terminal-updates)',
   return s.status === 'current' ? 'up to date (' + (s.current || s.version) + ')' : 'version ' + s.version + ' is ready: type UPDATE';
 }]);
 
-/* ================= v3.5: ALGO: the trading algorithm's signal (3.5.1: stress check) ================= */
+/* ================= v3.5: ALGO: the trading algorithm's signal (3.5.1: stress check; 3.5.2: half-and-half mix) ================= */
 // Felix's trading algorithm (a separate project, Felixjb8/binder-algo) works out after each US close what a rule-based
 // portfolio of 11 funds should hold. It copies its result into the public update repository as algo/latest.json
 // (schema_version 1). This screen shows it: the stance, what to hold, the last change, the five strategies it blends,
@@ -10337,7 +10337,7 @@ function renderAlgo35() {
   const grid = $('#algo-grid'); if (!grid) return;
   const ios = document.documentElement.classList.contains('ios');
   // the stress check (version 3 of the algorithm) sits next to the signal; the strategies table moves into one column
-  const [[sig, sigH], [str, strH], [hold], [chg], [mem], [ind], [bt]] = vpanels(grid,
+  const [[sig, sigH], [str, strH], [hold], [chg], [mem, memH], [ind], [bt]] = vpanels(grid,
     ios ? '"sig" "str" "hold" "chg" "bt" "mem" "ind"' : '"sig hold str" "chg mem bt" "ind ind bt"',
     ios ? '1fr' : '1.05fr 1fr 1.05fr', ios ? 'auto' : 'minmax(300px,1.15fr) minmax(220px,1fr) minmax(200px,0.9fr)',
     [['TRADING ALGORITHM · SIGNAL', 'sig'], ['STRESS CHECK', 'str'], ['WHAT TO HOLD NOW', 'hold'], ['LAST CHANGE', 'chg'], ['THE FIVE STRATEGIES IT BLENDS', 'mem'], ['MARKET READINGS IT USED', 'ind'], ['PAST RESULTS (BACKTEST) · VS S&P 500', 'bt']]);
@@ -10348,7 +10348,15 @@ function renderAlgo35() {
       emptyMsg(sig, 'No signal yet. ' + (/404|not found/i.test(ALGO35.err || '') ? 'The algorithm has not published its file yet, or the update repository (binder-terminal-updates) is still private.' : 'Could not load it: ' + (ALGO35.err || 'no answer') + '.') + ' Binder checks again every hour.');
       return; }
     algoSignal35(sig, v); algoStress35(str, strH, v); algoHold35(hold, v); algoChanges35(chg, v); algoMembers35(mem, v); algoInd35(ind, v); algoBt35(bt, v);
+    const pp = algoParts35(v); if (pp.partial) memH.textContent = 'THE FIVE STRATEGIES · THEY STEER THE ' + algoPct35(pp.ens.share, 0) + ' ' + String(pp.ens.label || 'ENSEMBLE').toUpperCase() + ' PART';
   });
+}
+// a signal can split the money into parts (3.5.2): e.g. half always in the S&P 500 ("core"), half following the rules
+// ("ensemble"). The stress cut and the five strategies only steer the rule-following part.
+function algoParts35(v) {
+  const parts = v.profile && Array.isArray(v.profile.parts) ? v.profile.parts.filter(p => p && p.share > 0) : [];
+  const ens = parts.find(p => p.key === 'ensemble') || null, fixed = parts.filter(p => p !== ens);
+  return { parts, ens, fixed, partial: !!(ens && ens.share < 0.999) };
 }
 function algoSignal35(box, v) {
   box.innerHTML = '';
@@ -10366,10 +10374,16 @@ function algoSignal35(box, v) {
   [['Prices from the close of', algoDate35(v.prices_as_of)], ['Current target set on', algoDate35(v.target_set_on)], ['Next scheduled rebalance', algoDate35(v.next_scheduled_rebalance)],
     ['Signal made', v.generated_at ? new Date(v.generated_at).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' }) + ' Berlin' : '–']]
     .forEach(([k, val]) => { kv.appendChild(ce('span', 'k', k)); kv.appendChild(ce('span', 'v', val)); });
-  const rs = v.risk_scale, rg = v.regime;
+  const rs = v.risk_scale, rg = v.regime, pp = algoParts35(v);
+  if (pp.parts.length > 1) {
+    kv.appendChild(ce('span', 'k', 'Mix'));
+    kv.appendChild(ce('span', 'v', pp.parts.map(p => algoPct35(p.share, 0) + ' ' + (p.label || p.key)).join(' + ')));
+  }
   if (rs && rs.applied != null) {
+    const where = pp.partial ? ' in the ' + (pp.ens.label || 'rule-following') + ' part' : '';
     kv.appendChild(ce('span', 'k', 'Stress cut'));
-    kv.appendChild(ce('span', 'v', rs.applied >= 0.999 ? 'none: keeps all its stocks, real estate & commodities' : 'keeps ' + algoPct35(rs.applied, 0) + ' of its stocks, real estate & commodities' + (rg && rg.flags_total ? ' (' + rg.flags_on + ' of ' + rg.flags_total + ' warning signs on)' : '')));
+    kv.appendChild(ce('span', 'v', (rs.applied >= 0.999 ? 'none: keeps all its stocks, real estate & commodities' + where : 'keeps ' + algoPct35(rs.applied, 0) + ' of the stocks, real estate & commodities' + where + (rg && rg.flags_total ? ' (' + rg.flags_on + ' of ' + rg.flags_total + ' warning signs on)' : '')) +
+      (pp.partial && pp.fixed.length ? '; the ' + pp.fixed.map(p => p.label || p.key).join(' and ') + ' part is never cut' : '')));
   }
   w.appendChild(kv);
   const sr = v.strategy || {}; const r = ce('div', 'al35rule'); r.appendChild(ce('b', '', (sr.label || 'Strategy') + ': ')); r.appendChild(document.createTextNode(sr.rule || '')); w.appendChild(r);
@@ -10399,9 +10413,11 @@ function algoStress35(box, head, v) {
   const seg = ce('div', 'seg'); rg.flags.forEach(f => { const s = ce('i', f.on ? 'on' : ''); s.title = f.label + (f.on ? ': on' : ': off'); seg.appendChild(s); }); top.appendChild(seg);
   w.appendChild(top);
   if (rs && rs.applied != null) {
-    const cut = ce('div', 'cut');
-    cut.appendChild(document.createTextNode(rs.applied >= 0.999 ? 'Nothing is cut right now.' : 'It keeps '));
-    if (rs.applied < 0.999) { cut.appendChild(ce('b', '', algoPct35(rs.applied, 0))); cut.appendChild(document.createTextNode(' of its usual stocks, real estate and commodities; the rest waits in cash.')); }
+    const cut = ce('div', 'cut'), pp = algoParts35(v);
+    const inPart = pp.partial ? 'In the ' + (pp.ens.label || 'rule-following') + ' part (' + algoPct35(pp.ens.share, 0) + ' of the money) it keeps ' : 'It keeps ';
+    cut.appendChild(document.createTextNode(rs.applied >= 0.999 ? 'Nothing is cut right now.' : inPart));
+    if (rs.applied < 0.999) { cut.appendChild(ce('b', '', algoPct35(rs.applied, 0))); cut.appendChild(document.createTextNode(' of its usual stocks, real estate and commodities; the rest of ' + (pp.partial ? 'that part' : 'it') + ' waits in cash.')); }
+    if (pp.partial && pp.fixed.length) cut.appendChild(document.createTextNode(' The ' + pp.fixed.map(p => (p.label || p.key) + ' part (' + algoPct35(p.share, 0) + ')').join(' and the ') + ' is never cut.'));
     if (rs.at_todays_readings != null && Math.abs(rs.at_todays_readings - rs.applied) >= 0.005)
       cut.appendChild(ce('span', 'next', ' At today\'s readings it would keep ' + algoPct35(rs.at_todays_readings, 0) + ': that takes effect at the next rebalance' + (Math.abs(rs.at_todays_readings - rs.applied) >= 0.25 ? ' (or straight away, as the gap is large)' : '') + '.'));
     w.appendChild(cut);
