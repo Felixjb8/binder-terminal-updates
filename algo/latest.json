@@ -1,31 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T07:20:19Z",
+  "generated_at": "2026-12-19T07:45:20Z",
   "prices_as_of": "2026-12-18",
   "strategy": {
     "name": "ensemble",
     "label": "Ensemble",
-    "rule": "Equal blend of: Trend filter, Dual momentum, Asset-class trend (GTAA), Momentum rotation, Trend + volatility target."
+    "rule": "Equal blend of five rules (trend filter, dual momentum, asset-class trend, momentum rotation, trend + volatility target). Then stocks, real estate and commodities are cut by up to half as more of nine market-stress readings switch on; the freed money waits in cash."
   },
   "target_weights": {
-    "SPY": 0.128,
-    "IWM": 0.0247,
-    "EFA": 0.0887,
-    "EEM": 0.0061,
-    "VNQ": 0.1098,
-    "DBC": 0.1025,
+    "SPY": 0.0782,
+    "IWM": 0.0151,
+    "EFA": 0.0542,
+    "EEM": 0.0037,
+    "VNQ": 0.0671,
+    "DBC": 0.0626,
     "IEF": 0.2524,
-    "SHY": 0.2879
+    "SHY": 0.4667
   },
   "target_set_on": "2026-12-14",
   "rebalance_today": false,
   "changes_at_last_rebalance": [
-    {
-      "ticker": "SPY",
-      "from": 0.1914,
-      "to": 0.128,
-      "action": "sell"
-    },
     {
       "ticker": "IEF",
       "from": 0.1911,
@@ -33,35 +27,41 @@
       "action": "buy"
     },
     {
+      "ticker": "SPY",
+      "from": 0.1276,
+      "to": 0.0782,
+      "action": "sell"
+    },
+    {
       "ticker": "SHY",
-      "from": 0.2439,
-      "to": 0.2879,
+      "from": 0.4322,
+      "to": 0.4667,
       "action": "buy"
     },
     {
       "ticker": "EFA",
-      "from": 0.1174,
-      "to": 0.0887,
+      "from": 0.0783,
+      "to": 0.0542,
       "action": "sell"
     },
     {
       "ticker": "DBC",
-      "from": 0.1112,
-      "to": 0.1025,
+      "from": 0.0741,
+      "to": 0.0626,
       "action": "sell"
     },
     {
       "ticker": "VNQ",
-      "from": 0.1149,
-      "to": 0.1098,
+      "from": 0.0766,
+      "to": 0.0671,
       "action": "sell"
     }
   ],
   "next_scheduled_rebalance": "2026-12-31",
   "stance": {
-    "stocks_and_commodities": 0.4597,
-    "bonds_and_cash": 0.5403,
-    "label": "mixed"
+    "stocks_and_commodities": 0.2809,
+    "bonds_and_cash": 0.7191,
+    "label": "defensive"
   },
   "members": {
     "trend": {
@@ -248,11 +248,11 @@
     "to": "2026-12-18",
     "cost_bps": 5.0,
     "strategy": {
-      "cagr": 0.0693,
-      "vol": 0.1012,
-      "sharpe": 0.5294,
-      "max_drawdown": -0.2012,
-      "worst_year": -0.1605
+      "cagr": 0.068,
+      "vol": 0.086,
+      "sharpe": 0.5978,
+      "max_drawdown": -0.1557,
+      "worst_year": -0.1411
     },
     "spy_buy_and_hold": {
       "cagr": 0.1067,
@@ -261,6 +261,94 @@
       "max_drawdown": -0.5519,
       "worst_year": -0.368
     }
+  },
+  "risk_scale": {
+    "applied": 0.6111,
+    "at_todays_readings": 0.7222,
+    "meaning": "Share of each rule's stocks, real estate and commodities that is kept after the market-stress cut: 1 = nothing cut, 0.5 = cut by half. 'applied' is what the current target uses (set at the last trade); 'at_todays_readings' is what today's readings imply and takes effect at the next rebalance, or at once if it differs by 0.25 or more. Member weights are shown before this cut."
+  },
+  "regime": {
+    "used_by_algorithm": true,
+    "note": "Nine market-stress readings. The more are on, the more the algorithm cuts stocks, real estate and commodities (by up to half).",
+    "as_of": "2026-12-18",
+    "flags_on": 5,
+    "flags_total": 9,
+    "stress_share": 0.5556,
+    "flags": [
+      {
+        "key": "credit",
+        "label": "Credit",
+        "on": true,
+        "value": 1.1347,
+        "reference": 1.1398,
+        "meaning_when_on": "Corporate bonds are lagging Treasuries (LQD \u00f7 IEF below its 6-month average)."
+      },
+      {
+        "key": "vix_term",
+        "label": "Volatility curve",
+        "on": false,
+        "value": 17.39,
+        "reference": 20.29,
+        "meaning_when_on": "Near-term fear is above 3-month fear (VIX above VIX3M)."
+      },
+      {
+        "key": "vol_trend",
+        "label": "Volatility trend",
+        "on": false,
+        "value": 17.39,
+        "reference": 18.1452,
+        "meaning_when_on": "The VIX is above its 6-month average."
+      },
+      {
+        "key": "curve",
+        "label": "Yield curve",
+        "on": false,
+        "value": 4.979,
+        "reference": 4.3973,
+        "meaning_when_on": "The 10-year Treasury yield is below the 3-month bill yield."
+      },
+      {
+        "key": "dollar",
+        "label": "Dollar",
+        "on": true,
+        "value": 106.29,
+        "reference": 101.6017,
+        "meaning_when_on": "The US dollar index is above its 6-month average."
+      },
+      {
+        "key": "copper_gold",
+        "label": "Copper vs gold",
+        "on": true,
+        "value": 0.0015,
+        "reference": 0.0015,
+        "meaning_when_on": "Copper \u00f7 gold is below its 6-month average."
+      },
+      {
+        "key": "real_yield",
+        "label": "Real yields",
+        "on": true,
+        "value": 104.23,
+        "reference": 105.248,
+        "meaning_when_on": "Inflation-linked Treasuries (TIP) are below their 6-month average, so real yields are rising."
+      },
+      {
+        "key": "breadth",
+        "label": "Breadth",
+        "on": false,
+        "value": 0.5556,
+        "reference": 0.5,
+        "meaning_when_on": "Fewer than half of the nine S&P sector funds are above their 200-day average."
+      },
+      {
+        "key": "uncertainty",
+        "label": "Policy uncertainty",
+        "on": true,
+        "value": 462.5343,
+        "reference": 342.1354,
+        "meaning_when_on": "The 1-month average of the policy uncertainty index is above its 6-month average."
+      }
+    ],
+    "missing_inputs": []
   },
   "disclaimer": "Rule-based model output on delayed data. Not investment advice. Backtested results are hypothetical and do not predict future returns."
 }
