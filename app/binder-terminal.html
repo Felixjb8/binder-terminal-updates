@@ -10293,7 +10293,7 @@ if (canUpdate34()) DC34.push(['App updates', 'GitHub (binder-terminal-updates)',
   return s.status === 'current' ? 'up to date (' + (s.current || s.version) + ')' : 'version ' + s.version + ' is ready: type UPDATE';
 }]);
 
-/* ================= v3.5: ALGO: the trading algorithm's signal (3.5.1: stress check; 3.5.2: half-and-half mix) ================= */
+/* ================= v3.5: ALGO: the trading algorithm's signal (3.5.1: stress check; 3.5.2: half-and-half mix; 3.5.3: cash instead of Treasuries) ================= */
 // Felix's trading algorithm (a separate project, Felixjb8/binder-algo) works out after each US close what a rule-based
 // portfolio of 11 funds should hold. It copies its result into the public update repository as algo/latest.json
 // (schema_version 1). This screen shows it: the stance, what to hold, the last change, the five strategies it blends,
@@ -10368,7 +10368,8 @@ function algoSignal35(box, v) {
   const l = ce('div', 'al35stance ' + cls); l.appendChild(ce('small', '', 'STANCE')); l.appendChild(ce('b', '', lab.toUpperCase())); top.appendChild(l);
   const s = ce('div', 'al35split'); const so = st.stocks_and_commodities, bo = st.bonds_and_cash;
   s.innerHTML = '<div class="al35b"><i class="a" style="width:' + (so * 100 || 0) + '%"></i><i class="b" style="width:' + (bo * 100 || 0) + '%"></i></div>' +
-    '<div class="lg"><span><i class="a"></i>Stocks & commodities ' + algoPct35(so, 0) + '</span><span><i class="b"></i>Bonds & cash ' + algoPct35(bo, 0) + '</span></div>';
+    '<div class="lg"><span><i class="a"></i>Stocks & commodities ' + algoPct35(so, 0) + '</span><span><i class="b"></i>' +
+    (['IEF', 'TLT', 'TIP', 'SHY'].some(t => (v.target_weights || {})[t] > 0) ? 'Bonds & cash ' : 'Cash ') + algoPct35(bo, 0) + '</span></div>';
   top.appendChild(s); w.appendChild(top);
   const kv = ce('div', 'al35kv');
   [['Prices from the close of', algoDate35(v.prices_as_of)], ['Current target set on', algoDate35(v.target_set_on)], ['Next scheduled rebalance', algoDate35(v.next_scheduled_rebalance)],
@@ -10393,12 +10394,16 @@ function algoSignal35(box, v) {
 function algoHold35(box, v) {
   box.innerHTML = ''; const t = ce('div', 'al35bars');
   Object.entries(v.target_weights || {}).sort((a, b) => b[1] - a[1]).forEach(([tk, wt]) => {
-    const r = ce('div', 'row' + (tk === 'SHY' ? ' cash' : ''));
+    const r = ce('div', 'row' + (algoIsCash35(tk) ? ' cash' : ''));
     r.innerHTML = '<b></b><span class="nm"></span><span class="al35b"><i style="width:' + Math.max(1, wt * 100) + '%"></i></span><span class="pc">' + algoPct35(wt) + '</span>';
     r.querySelector('b').textContent = tk; r.querySelector('.nm').textContent = algoName35(tk); r.title = algoName35(tk); t.appendChild(r);
   });
-  box.appendChild(t); box.appendChild(noteDiv('Share of the pretend portfolio in each fund' + (v.risk_scale ? ', after the stress cut' : '') + '. SHY (short US Treasuries) stands in for cash.'));
+  const tw = v.target_weights || {};
+  box.appendChild(t); box.appendChild(noteDiv('Share of the pretend portfolio in each fund' + (v.risk_scale ? ', after the stress cut' : '') + '.' +
+    ('CASH' in tw ? ' CASH is money waiting on the side, earning the short-term interest rate.' : 'SHY' in tw ? ' SHY (short US Treasuries) stands in for cash.' : '')));
 }
+// the safe side: plain cash since 3.5.3 (Felix: no Treasuries), short Treasuries (SHY) before
+const algoIsCash35 = tk => tk === 'CASH' || tk === 'SHY';
 // the nine market-stress readings: the more are on, the more the algorithm cuts stocks, real estate and commodities
 const algoVal35 = x => { if (x == null || isNaN(x)) return '–'; const a = Math.abs(x); return a >= 100 ? (+x).toFixed(1) : a >= 10 ? (+x).toFixed(2) : a >= 1 ? (+x).toFixed(3) : (+x).toPrecision(3); };
 function algoStress35(box, head, v) {
@@ -10465,6 +10470,10 @@ function algoInd35(box, v) {
   tb.innerHTML = '<thead><tr><th>FUND</th><th class="r">PRICE</th><th class="r">VS 200-DAY AVG</th><th class="r">1 MONTH</th><th class="r">12 MONTHS</th><th class="r">VOLATILITY</th><th class="r">RSI(2)</th><th class="r">FROM 52W HIGH</th><th class="r">HELD</th></tr></thead>';
   const body = ce('tbody');
   Object.entries(v.indicators || {}).forEach(([tk, i]) => {
+    if (tk === 'CASH') {   // cash has no market price: its readings are mechanical, so only its name and share show
+      const tr = ce('tr', 'cashrow'); tr.innerHTML = '<td><b></b> <span class="dim"></span></td><td class="r dim" colspan="7">no market price</td><td class="r">' + (tw[tk] ? algoPct35(tw[tk], 0) : '<span class="dim">–</span>') + '</td>';
+      tr.querySelector('b').textContent = tk; tr.querySelector('.dim').textContent = i.name || ''; body.appendChild(tr); return;
+    }
     const tr = ce('tr'); tr.style.cursor = 'pointer'; tr.title = 'Open ' + tk;
     tr.onclick = () => { try { setSym(resolve(tk)); } catch (e) {} };
     tr.innerHTML = '<td><b></b> <span class="dim"></span></td><td class="r">' + algoNum35(i.price) + '</td>' +

@@ -1,26 +1,26 @@
 {
-  "version": "3.5.2",
+  "version": "3.5.3",
   "date": "2026-12-19",
   "engine": "44.9.2",
   "notes": [
-    "ALGO screen: shows the half-and-half mix (50% S&P 500 + 50% ensemble)",
-    "ALGO screen: the stress cut is now described correctly: it applies only to the rule-following part"
+    "ALGO screen: the algorithm now keeps its safe money in plain cash instead of Treasuries; CASH shows in the holdings and in the stance",
+    "ALGO screen: cash has no market price, so the readings table shows only its share"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "3595f9211aeab43efcbd24fe9c5dff3ead551cc7f279d680ba1637a26bbd9a31",
-      "size": 1793768
+      "sha256": "fc969fb92983660fa33ce42443d82cc4eb4c26fd3119e3ec17a5017562da62f7",
+      "size": 1794707
     },
     "main.js": {
       "sha256": "a75588c54c255500e017b6a79d6dffa4341d8e85bbf31dbfc6944f692d692fda",
       "size": 19978
     },
     "preload.js": {
-      "sha256": "060d82d58102c020a217d2e0db435ce10532fdbb7e0efa3aa3595de17b0ec893",
+      "sha256": "cc1b708a78931dcb8f25bed9519d7f0b8967bfcfd2f7d252f5d5d83cf85f44c1",
       "size": 1484
     },
     "package.json": {
-      "sha256": "c5a5e51273fe4afab5f25f4a0c64a6a104449c090ac3b28c6df5ab273f2339c3",
+      "sha256": "46bf23e2765a482bf0c2b3d814bc9dab683e62d1d61d5836e0e61be97b18e0a4",
       "size": 184
     },
     "feeds.txt": {

@@ -20,5 +20,5 @@ contextBridge.exposeInMainWorld('binder', {
   updateKey: (k) => ipcRenderer.invoke('binder-update-key', String(k || '')),
   onUpdate: (fn) => { ipcRenderer.on('binder-update', (_e, info) => fn(info)); },
   webview: true,
-  version: '3.5.2'
+  version: '3.5.3'
 });
