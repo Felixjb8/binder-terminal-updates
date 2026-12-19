@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-19T07:11:32Z",
+  "prices_as_of": "2026-12-18",
+  "strategy": {
+    "name": "ensemble",
+    "label": "Ensemble",
+    "rule": "Equal blend of: Trend filter, Dual momentum, Asset-class trend (GTAA), Momentum rotation, Trend + volatility target."
+  },
+  "target_weights": {
+    "SPY": 0.2521,
+    "IWM": 0.0227,
+    "EFA": 0.2275,
+    "EEM": 0.0145,
+    "VNQ": 0.1247,
+    "DBC": 0.0925,
+    "SHY": 0.2659
+  },
+  "target_set_on": "2026-11-30",
+  "rebalance_today": false,
+  "changes_at_last_rebalance": [
+    {
+      "ticker": "SHY",
+      "from": 0.0857,
+      "to": 0.2659,
+      "action": "buy"
+    },
+    {
+      "ticker": "EFA",
+      "from": 0.3359,
+      "to": 0.2275,
+      "action": "sell"
+    },
+    {
+      "ticker": "SPY",
+      "from": 0.3399,
+      "to": 0.2521,
+      "action": "sell"
+    },
+    {
+      "ticker": "VNQ",
+      "from": 0.0621,
+      "to": 0.1247,
+      "action": "buy"
+    },
+    {
+      "ticker": "DBC",
+      "from": 0.1214,
+      "to": 0.0925,
+      "action": "sell"
+    },
+    {
+      "ticker": "IWM",
+      "from": 0.0334,
+      "to": 0.0227,
+      "action": "sell"
+    },
+    {
+      "ticker": "EEM",
+      "from": 0.0216,
+      "to": 0.0145,
+      "action": "sell"
+    }
+  ],
+  "next_scheduled_rebalance": "2026-12-31",
+  "stance": {
+    "stocks_and_commodities": 0.7341,
+    "bonds_and_cash": 0.2659,
+    "label": "risk-on"
+  },
+  "members": {
+    "trend": {
+      "label": "Trend filter",
+      "rule": "SPY while above its 10-month average, else IEF.",
+      "weights": {
+        "SPY": 1.0
+      },
+      "set_on": "2026-11-30"
+    },
+    "dual_momentum": {
+      "label": "Dual momentum",
+      "rule": "If SPY beat cash over 12 months, hold the stronger of SPY and EFA; otherwise IEF.",
+      "weights": {
+        "EFA": 1.0
+      },
+      "set_on": "2026-11-30"
+    },
+    "gtaa": {
+      "label": "Asset-class trend (GTAA)",
+      "rule": "Equal slices of 7 asset classes; each slice is held only while above its 10-month average, otherwise that slice sits in cash.",
+      "weights": {
+        "SPY": 0.1429,
+        "VNQ": 0.1429,
+        "SHY": 0.7143
+      },
+      "set_on": "2026-11-30"
+    },
+    "rotation": {
+      "label": "Momentum rotation",
+      "rule": "Top 3 of 9 assets by average 1/3/6/12-month return; a pick that trails cash is replaced by cash.",
+      "weights": {
+        "VNQ": 0.3333,
+        "DBC": 0.3333,
+        "SHY": 0.3333
+      },
+      "set_on": "2026-11-30"
+    },
+    "tsmom": {
+      "label": "Trend + volatility target",
+      "rule": "Every asset that beat cash over 12 months, weighted by inverse volatility, then scaled down (never up) to about 10% portfolio volatility.",
+      "weights": {
+        "SPY": 0.1177,
+        "IWM": 0.1134,
+        "EFA": 0.1375,
+        "EEM": 0.0727,
+        "VNQ": 0.1475,
+        "DBC": 0.1291,
+        "SHY": 0.282
+      },
+      "set_on": "2026-11-30"
+    }
+  },
+  "indicators": {
+    "SPY": {
+      "name": "US large-cap stocks (S&P 500)",
+      "price": 727.39,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -0.57,
+      "return_1m_pct": -0.06,
+      "return_12m_pct": 9.87,
+      "volatility_60d_pct": 22.55,
+      "rsi_2": 92.5,
+      "from_52w_high_pct": -6.33
+    },
+    "IWM": {
+      "name": "US small-cap stocks (Russell 2000)",
+      "price": 266.81,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -4.12,
+      "return_1m_pct": -0.82,
+      "return_12m_pct": 9.09,
+      "volatility_60d_pct": 22.46,
+      "rsi_2": 88.5,
+      "from_52w_high_pct": -11.96
+    },
+    "EFA": {
+      "name": "Developed-market stocks outside the US",
+      "price": 97.66,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -4.1,
+      "return_1m_pct": -1.99,
+      "return_12m_pct": 6.02,
+      "volatility_60d_pct": 18.19,
+      "rsi_2": 80.2,
+      "from_52w_high_pct": -9.69
+    },
+    "EEM": {
+      "name": "Emerging-market stocks",
+      "price": 57.05,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -8.93,
+      "return_1m_pct": -0.05,
+      "return_12m_pct": 10.56,
+      "volatility_60d_pct": 33.36,
+      "rsi_2": 62.3,
+      "from_52w_high_pct": -18.76
+    },
+    "VNQ": {
+      "name": "US real estate (REITs)",
+      "price": 95.96,
+      "above_200d_average": true,
+      "vs_200d_average_pct": 1.94,
+      "return_1m_pct": 0.82,
+      "return_12m_pct": 11.4,
+      "volatility_60d_pct": 15.96,
+      "rsi_2": 91.8,
+      "from_52w_high_pct": -4.12
+    },
+    "GLD": {
+      "name": "Gold",
+      "price": 333.99,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -15.11,
+      "return_1m_pct": -2.11,
+      "return_12m_pct": -16.35,
+      "volatility_60d_pct": 27.52,
+      "rsi_2": 28.3,
+      "from_52w_high_pct": -32.65
+    },
+    "DBC": {
+      "name": "Broad commodities",
+      "price": 29.17,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -3.34,
+      "return_1m_pct": -1.15,
+      "return_12m_pct": 31.96,
+      "volatility_60d_pct": 17.98,
+      "rsi_2": 82.6,
+      "from_52w_high_pct": -14.46
+    },
+    "IEF": {
+      "name": "US Treasuries, 7-10 years",
+      "price": 90.95,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -0.25,
+      "return_1m_pct": 1.01,
+      "return_12m_pct": -1.58,
+      "volatility_60d_pct": 6.15,
+      "rsi_2": 28.9,
+      "from_52w_high_pct": -3.68
+    },
+    "TLT": {
+      "name": "US Treasuries, 20+ years",
+      "price": 80.34,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -1.41,
+      "return_1m_pct": 0.96,
+      "return_12m_pct": -3.76,
+      "volatility_60d_pct": 11.22,
+      "rsi_2": 16.8,
+      "from_52w_high_pct": -7.68
+    },
+    "TIP": {
+      "name": "US inflation-linked Treasuries",
+      "price": 104.23,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -1.43,
+      "return_1m_pct": 0.07,
+      "return_12m_pct": -1.11,
+      "volatility_60d_pct": 4.24,
+      "rsi_2": 3.9,
+      "from_52w_high_pct": -2.89
+    },
+    "SHY": {
+      "name": "US Treasuries, 1-3 years (cash stand-in)",
+      "price": 81.11,
+      "above_200d_average": true,
+      "vs_200d_average_pct": 0.8,
+      "return_1m_pct": 0.35,
+      "return_12m_pct": 1.66,
+      "volatility_60d_pct": 1.71,
+      "rsi_2": 28.6,
+      "from_52w_high_pct": -0.15
+    }
+  },
+  "backtest": {
+    "from": "2007-03-01",
+    "to": "2026-12-18",
+    "cost_bps": 5.0,
+    "strategy": {
+      "cagr": 0.0685,
+      "vol": 0.1031,
+      "sharpe": 0.5142,
+      "max_drawdown": -0.1772,
+      "worst_year": -0.1635
+    },
+    "spy_buy_and_hold": {
+      "cagr": 0.1067,
+      "vol": 0.1964,
+      "sharpe": 0.5095,
+      "max_drawdown": -0.5519,
+      "worst_year": -0.3679
+    }
+  },
+  "disclaimer": "Rule-based model output on delayed data. Not investment advice. Backtested results are hypothetical and do not predict future returns."
+}
