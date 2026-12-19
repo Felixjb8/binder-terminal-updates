@@ -1,26 +1,26 @@
 {
-  "version": "3.4.1",
-  "date": "2026-12-18",
+  "version": "3.5.0",
+  "date": "2026-12-19",
   "engine": "44.9.2",
   "notes": [
-    "Binder Terminal updates itself: an UPDATE button appears in the bottom bar when a new version is ready",
-    "Type UPDATE to check for a new version at any time"
+    "New ALGO screen: your trading algorithm's daily signal, what it holds, the last change and its past results against the S&P 500 (type ALGO)",
+    "A notification when the algorithm changes what it holds"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "30888d59348f6ac7afede1d2b377c859c571d036501e9a1c0ddf245c45361ba8",
-      "size": 1768920
+      "sha256": "894b8cb30755a4fca191560cded73ff55e49fc3ec945800ab3535cc6e8f47402",
+      "size": 1786246
     },
     "main.js": {
       "sha256": "a75588c54c255500e017b6a79d6dffa4341d8e85bbf31dbfc6944f692d692fda",
       "size": 19978
     },
     "preload.js": {
-      "sha256": "22a354817e96aa9d7bc3d86ae0ccc458261d65ca31d059b2a15e238b33c7ec45",
+      "sha256": "e84e92eb7d97df5a5489538b2cb8a9dec865c60f4eb1ef4b22d2fd98fbe41ac9",
       "size": 1484
     },
     "package.json": {
-      "sha256": "12a58a76de097cfe4bba17b13e5e95f71af81dbd324658335ac047d6152e4d8e",
+      "sha256": "d68e1d90a3a27c0be421c8f602baeafef84ef929f74ba070ed4e99e6f6465808",
       "size": 184
     },
     "feeds.txt": {

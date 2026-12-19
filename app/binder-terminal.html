@@ -705,6 +705,48 @@ html.ios #dc34 td{font-size:13px;padding:8px 6px}
 #up34 .bd p{margin:0 0 8px}
 #up34 .ft{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line)}
 #up34 .upkey34{width:100%;height:30px;background:#000;border:1px solid var(--amber-dim);color:var(--txt);padding:0 8px;font:inherit;margin-top:6px}
+/* v3.5 ALGO: the trading algorithm's signal */
+.al35sig{padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.al35banner{background:var(--amber);color:#000;font-weight:700;letter-spacing:.06em;padding:5px 10px;font-size:11px}
+.al35old{color:var(--amber);border:1px dashed var(--amber-dim);padding:5px 10px;font-size:11px}
+.al35top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.al35stance{display:flex;flex-direction:column;gap:2px;min-width:150px}
+.al35stance small{color:var(--dim);font-size:10px;letter-spacing:.12em}
+.al35stance b{font-size:26px;letter-spacing:.04em;line-height:1.1}
+.al35stance.on b{color:var(--up)}.al35stance.mix b{color:var(--amber)}.al35stance.def b{color:var(--down)}
+.al35split{flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px}
+.al35split .al35b{display:flex;height:12px;background:#111;border:1px solid var(--line2)}
+.al35split i.a{background:var(--amber)}.al35split i.b{background:#3c6fa8}
+.al35split .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+.al35split .lg i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:-1px}
+.al35kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12px}
+.al35kv .k{color:var(--dim)}.al35kv .v{color:var(--txt)}
+.al35rule{font-size:11.5px;line-height:1.5;color:var(--dim)}.al35rule b{color:var(--amber);font-weight:600}
+.al35disc{font-size:11px;line-height:1.5;color:var(--amber);border-top:1px solid var(--line);padding-top:8px}
+.al35bars{padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.al35bars .row{display:grid;grid-template-columns:42px minmax(0,1fr) 34% 52px;gap:8px;align-items:center;font-size:12px}
+.al35bars .row b{color:var(--txt)}.al35bars .nm{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.al35bars .al35b{height:10px;background:#111}.al35bars .al35b i{display:block;height:100%;background:var(--amber)}
+.al35bars .row.cash .al35b i{background:#3c6fa8}
+.al35bars .pc{text-align:right;color:var(--txt)}
+.al35tbl{width:100%;border-collapse:collapse;font-size:12px}
+.al35tbl th{color:var(--dim);font-weight:400;font-size:10px;letter-spacing:.06em;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.al35tbl td{padding:6px 8px;border-bottom:1px solid #141414;vertical-align:top}
+.al35tbl .r{text-align:right;white-space:nowrap}.al35tbl .dim{color:var(--dim)}
+.al35tbl .act{font-weight:700;font-size:10.5px;letter-spacing:.06em}
+.al35tbl tbody tr:hover{background:var(--amber-bg)}
+.al35mem .hl{color:var(--txt);white-space:nowrap}.al35mem .rule{font-size:11px;line-height:1.4}
+.al35ind td .dim{font-size:11px}
+.al35bt td.win{color:var(--txt);font-weight:700}.al35bt td.r:not(.win){color:var(--dim)}
+.al35sum{padding:10px 12px;margin:8px 10px 0;border-left:3px solid var(--amber);background:var(--amber-bg);font-size:12px;line-height:1.5}
+html.ios .al35stance b{font-size:30px}
+html.ios .al35tbl{font-size:13px}
+html.ios .al35mem .rule,html.ios .al35mem th:nth-child(3){display:none}
+html.ios .al35mem .hl{white-space:normal}
+html.ios .al35ind{display:block;overflow-x:auto}
+.al35split .al35b i{display:block;height:100%}
+.al35tbl td.up{color:var(--up)}.al35tbl td.dn{color:var(--down)}.al35tbl .act.up{color:var(--up)}.al35tbl .act.dn{color:var(--down)}
+html.ios .al35ind td .dim{display:none}
 
 /* ===== v3.3 css end ===== */
 </style>
@@ -10224,6 +10266,162 @@ v33Cmd(['UPDATE', 'UPGRADE'], 'Check for a newer Binder Terminal (UPDATE KEY for
 if (canUpdate34()) DC34.push(['App updates', 'GitHub (binder-terminal-updates)', async () => {
   const s = await window.binder.updateCheck(); if (!s || s.status === 'error') throw new Error((s && s.error) || 'no answer');
   return s.status === 'current' ? 'up to date (' + (s.current || s.version) + ')' : 'version ' + s.version + ' is ready: type UPDATE';
+}]);
+
+/* ================= v3.5: ALGO: the trading algorithm's signal ================= */
+// Felix's trading algorithm (a separate project, Felixjb8/binder-algo) works out after each US close what a rule-based
+// portfolio of 11 funds should hold. It copies its result into the public update repository as algo/latest.json
+// (schema_version 1). This screen shows it: the stance, what to hold, the last change, the five strategies it blends,
+// the market readings it used, and how the rules did in the past against simply holding the S&P 500.
+// Research and paper trading only: Binder never places orders. When the target changes, a notification says so.
+const ALGO35 = {
+  url: 'https://raw.githubusercontent.com/Felixjb8/binder-terminal-updates/main/algo/latest.json',
+  data: null, err: null, at: 0,
+};
+const algoPct35 = (f, d) => f == null || isNaN(f) ? '–' : (f * 100).toFixed(d == null ? 1 : d) + '%';
+const algoNum35 = (v, d) => v == null || isNaN(v) ? '–' : (+v).toFixed(d == null ? 2 : d);
+const algoSign35 = (v, d) => v == null || isNaN(v) ? '–' : (v > 0 ? '+' : '') + (+v).toFixed(d == null ? 1 : d) + '%';
+const algoCls35 = v => v > 0 ? 'up' : v < 0 ? 'dn' : '';
+const algoName35 = t => { const i = ALGO35.data && ALGO35.data.indicators && ALGO35.data.indicators[t]; return i && i.name || t; };
+const algoDate35 = s => { if (!s) return '–'; const d = new Date(s.length <= 10 ? s + 'T12:00:00Z' : s); return isNaN(d) ? s : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); };
+async function algoLoad35(force) {
+  if (!force && ALGO35.data && Date.now() - ALGO35.at < 30 * 60000) return ALGO35.data;
+  try {
+    const url = ALGO35.url + (force ? '?t=' + Date.now() : '');
+    const v = hasApp() ? JSON.parse(String(await window.binder.get(url)).replace(/^\uFEFF/, ''))
+      : await fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+    if (!v || typeof v !== 'object' || !v.target_weights) throw new Error('not a signal file');
+    if (v.schema_version !== 1) throw new Error('signal format ' + v.schema_version + ' is newer than this Binder understands: update Binder');
+    ALGO35.data = v; ALGO35.err = null; ALGO35.at = Date.now(); store.set('algoLast', v); algoAlert35(v);
+  } catch (e) {
+    ALGO35.err = String(e && e.message || e);
+    if (!ALGO35.data) { const old = store.get('algoLast', null); if (old && old.schema_version === 1) ALGO35.data = old; }   // the last good copy, marked as old
+  }
+  return ALGO35.data;
+}
+// one notification per new target
+function algoAlert35(v) {
+  if (!v.rebalance_today) return;
+  const key = v.target_set_on || v.prices_as_of; if (!key || store.get('algoAlerted', '') === key) return;
+  store.set('algoAlerted', key);
+  const ch = v.changes_at_last_rebalance || [], buy = ch.filter(c => c.action === 'buy').map(c => c.ticker), sell = ch.filter(c => c.action === 'sell').map(c => c.ticker);
+  notify('🤖 ALGO rebalance: ' + [buy.length ? 'buy ' + buy.join(', ') : '', sell.length ? 'sell ' + sell.join(', ') : ''].filter(Boolean).join(' · '),
+    'New target from the ' + algoDate35(v.prices_as_of) + ' close. Paper trading only: open ALGO for details.', 'algo');
+}
+function renderAlgo35() {
+  const grid = $('#algo-grid'); if (!grid) return;
+  const ios = document.documentElement.classList.contains('ios');
+  const [[sig, sigH], [hold], [chg], [mem], [ind], [bt]] = vpanels(grid,
+    ios ? '"sig" "hold" "chg" "bt" "mem" "ind"' : '"sig hold chg" "mem mem bt" "ind ind bt"',
+    ios ? '1fr' : '1.05fr 1fr 1fr', ios ? 'auto' : 'auto minmax(170px,auto) minmax(200px,1fr)',
+    [['TRADING ALGORITHM · SIGNAL', 'sig'], ['WHAT TO HOLD NOW', 'hold'], ['LAST CHANGE', 'chg'], ['THE FIVE STRATEGIES IT BLENDS', 'mem'], ['MARKET READINGS IT USED', 'ind'], ['PAST RESULTS (BACKTEST) · VS S&P 500', 'bt']]);
+  const rb = cbtn(sigH, '↻', false, () => { rb.textContent = '…'; algoLoad35(true).then(renderAlgo35); }, 'Check for a newer signal'); rb.style.marginLeft = 'auto';
+  [sig, hold, chg, mem, ind, bt].forEach(b => emptyMsg(b, 'Loading the signal…'));
+  algoLoad35().then(v => {
+    if (!v) { [hold, chg, mem, ind, bt].forEach(b => emptyMsg(b, ''));
+      emptyMsg(sig, 'No signal yet. ' + (/404|not found/i.test(ALGO35.err || '') ? 'The algorithm has not published its file yet, or the update repository (binder-terminal-updates) is still private.' : 'Could not load it: ' + (ALGO35.err || 'no answer') + '.') + ' Binder checks again every hour.');
+      return; }
+    algoSignal35(sig, v); algoHold35(hold, v); algoChanges35(chg, v); algoMembers35(mem, v); algoInd35(ind, v); algoBt35(bt, v);
+  });
+}
+function algoSignal35(box, v) {
+  box.innerHTML = '';
+  const st = v.stance || {}, lab = String(st.label || '–'), cls = lab === 'risk-on' ? 'on' : lab === 'defensive' ? 'def' : 'mix';
+  const w = ce('div', 'al35sig');
+  if (v.rebalance_today) w.appendChild(ce('div', 'al35banner', '● NEW TARGET TODAY: the algorithm changed what it holds'));
+  if (ALGO35.err) w.appendChild(ce('div', 'al35old', 'Showing the last signal Binder saved. The newest could not be loaded (' + ALGO35.err + ').'));
+  const top = ce('div', 'al35top');
+  const l = ce('div', 'al35stance ' + cls); l.appendChild(ce('small', '', 'STANCE')); l.appendChild(ce('b', '', lab.toUpperCase())); top.appendChild(l);
+  const s = ce('div', 'al35split'); const so = st.stocks_and_commodities, bo = st.bonds_and_cash;
+  s.innerHTML = '<div class="al35b"><i class="a" style="width:' + (so * 100 || 0) + '%"></i><i class="b" style="width:' + (bo * 100 || 0) + '%"></i></div>' +
+    '<div class="lg"><span><i class="a"></i>Stocks & commodities ' + algoPct35(so, 0) + '</span><span><i class="b"></i>Bonds & cash ' + algoPct35(bo, 0) + '</span></div>';
+  top.appendChild(s); w.appendChild(top);
+  const kv = ce('div', 'al35kv');
+  [['Prices from the close of', algoDate35(v.prices_as_of)], ['Current target set on', algoDate35(v.target_set_on)], ['Next scheduled rebalance', algoDate35(v.next_scheduled_rebalance)],
+    ['Signal made', v.generated_at ? new Date(v.generated_at).toLocaleString('en-GB', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' }) + ' Berlin' : '–']]
+    .forEach(([k, val]) => { kv.appendChild(ce('span', 'k', k)); kv.appendChild(ce('span', 'v', val)); });
+  w.appendChild(kv);
+  const sr = v.strategy || {}; const r = ce('div', 'al35rule'); r.appendChild(ce('b', '', (sr.label || 'Strategy') + ': ')); r.appendChild(document.createTextNode(sr.rule || '')); w.appendChild(r);
+  w.appendChild(ce('div', 'al35disc', '⚠ ' + (v.disclaimer || 'Not investment advice.') + ' Binder never places orders.'));
+  box.appendChild(w);
+}
+function algoHold35(box, v) {
+  box.innerHTML = ''; const t = ce('div', 'al35bars');
+  Object.entries(v.target_weights || {}).sort((a, b) => b[1] - a[1]).forEach(([tk, wt]) => {
+    const r = ce('div', 'row' + (tk === 'SHY' ? ' cash' : ''));
+    r.innerHTML = '<b></b><span class="nm"></span><span class="al35b"><i style="width:' + Math.max(1, wt * 100) + '%"></i></span><span class="pc">' + algoPct35(wt) + '</span>';
+    r.querySelector('b').textContent = tk; r.querySelector('.nm').textContent = algoName35(tk); r.title = algoName35(tk); t.appendChild(r);
+  });
+  box.appendChild(t); box.appendChild(noteDiv('Share of the pretend portfolio in each fund. SHY (short US Treasuries) stands in for cash.'));
+}
+function algoChanges35(box, v) {
+  box.innerHTML = ''; const ch = v.changes_at_last_rebalance || [];
+  if (!ch.length) { emptyMsg(box, 'No change at the last rebalance.'); return; }
+  const tb = ce('table', 'al35tbl'); tb.innerHTML = '<thead><tr><th></th><th>FUND</th><th class="r">FROM</th><th></th><th class="r">TO</th></tr></thead>';
+  const body = ce('tbody');
+  ch.forEach(c => { const tr = ce('tr'); tr.innerHTML = '<td><span class="act ' + (c.action === 'buy' ? 'up' : 'dn') + '"></span></td><td><b></b> <span class="dim"></span></td><td class="r">' + algoPct35(c.from) + '</td><td class="dim">→</td><td class="r">' + algoPct35(c.to) + '</td>';
+    tr.querySelector('.act').textContent = String(c.action || '').toUpperCase(); tr.querySelector('b').textContent = c.ticker; tr.querySelector('.dim').textContent = algoName35(c.ticker); body.appendChild(tr); });
+  tb.appendChild(body); box.appendChild(tb);
+  box.appendChild(noteDiv('Set on ' + algoDate35(v.target_set_on) + '. Largest moves first.'));
+}
+function algoMembers35(box, v) {
+  box.innerHTML = ''; const tb = ce('table', 'al35tbl al35mem');
+  tb.innerHTML = '<thead><tr><th>STRATEGY</th><th>HOLDS NOW</th><th>RULE</th><th class="r">SET ON</th></tr></thead>'; const body = ce('tbody');
+  Object.values(v.members || {}).forEach(m => {
+    const tr = ce('tr'); tr.innerHTML = '<td><b></b></td><td class="hl"></td><td class="dim rule"></td><td class="r dim"></td>';
+    tr.querySelector('b').textContent = m.label || '';
+    tr.querySelector('.hl').textContent = Object.entries(m.weights || {}).sort((a, b) => b[1] - a[1]).map(([t, w]) => t + ' ' + algoPct35(w, 0)).join(' · ') || '–';
+    tr.querySelector('.rule').textContent = m.rule || ''; tr.querySelectorAll('td')[3].textContent = m.set_on || ''; body.appendChild(tr);
+  });
+  tb.appendChild(body); box.appendChild(tb);
+}
+function algoInd35(box, v) {
+  box.innerHTML = ''; const tw = v.target_weights || {};
+  const tb = ce('table', 'al35tbl al35ind');
+  tb.innerHTML = '<thead><tr><th>FUND</th><th class="r">PRICE</th><th class="r">VS 200-DAY AVG</th><th class="r">1 MONTH</th><th class="r">12 MONTHS</th><th class="r">VOLATILITY</th><th class="r">RSI(2)</th><th class="r">FROM 52W HIGH</th><th class="r">HELD</th></tr></thead>';
+  const body = ce('tbody');
+  Object.entries(v.indicators || {}).forEach(([tk, i]) => {
+    const tr = ce('tr'); tr.style.cursor = 'pointer'; tr.title = 'Open ' + tk;
+    tr.onclick = () => { try { setSym(resolve(tk)); } catch (e) {} };
+    tr.innerHTML = '<td><b></b> <span class="dim"></span></td><td class="r">' + algoNum35(i.price) + '</td>' +
+      '<td class="r ' + algoCls35(i.vs_200d_average_pct) + '">' + (i.above_200d_average ? '▲ ' : '▼ ') + algoSign35(i.vs_200d_average_pct) + '</td>' +
+      '<td class="r ' + algoCls35(i.return_1m_pct) + '">' + algoSign35(i.return_1m_pct) + '</td><td class="r ' + algoCls35(i.return_12m_pct) + '">' + algoSign35(i.return_12m_pct) + '</td>' +
+      '<td class="r">' + algoNum35(i.volatility_60d_pct, 1) + '%</td><td class="r">' + algoNum35(i.rsi_2, 0) + '</td><td class="r ' + algoCls35(i.from_52w_high_pct) + '">' + algoSign35(i.from_52w_high_pct) + '</td>' +
+      '<td class="r">' + (tw[tk] ? algoPct35(tw[tk], 0) : '<span class="dim">–</span>') + '</td>';
+    tr.querySelector('b').textContent = tk; tr.querySelector('.dim').textContent = i.name || ''; body.appendChild(tr);
+  });
+  tb.appendChild(body); box.appendChild(tb);
+  box.appendChild(noteDiv('Closing prices from ' + algoDate35(v.prices_as_of) + '. Volatility: last 60 days, per year. Click a fund to open it.'));
+}
+function algoBt35(box, v) {
+  box.innerHTML = ''; const b = v.backtest || {}, s = b.strategy || {}, m = b.spy_buy_and_hold || {};
+  const tb = ce('table', 'al35tbl al35bt');
+  tb.innerHTML = '<thead><tr><th></th><th class="r">ALGORITHM</th><th class="r">S&P 500</th></tr></thead>';
+  const body = ce('tbody');
+  [['Growth per year', algoPct35(s.cagr), algoPct35(m.cagr), s.cagr >= m.cagr],
+    ['Worst fall (peak to bottom)', algoPct35(s.max_drawdown), algoPct35(m.max_drawdown), s.max_drawdown >= m.max_drawdown],
+    ['Worst calendar year', algoPct35(s.worst_year), algoPct35(m.worst_year), s.worst_year >= m.worst_year],
+    ['Ups and downs (volatility)', algoPct35(s.vol), algoPct35(m.vol), s.vol <= m.vol],
+    ['Return per unit of risk (Sharpe)', algoNum35(s.sharpe), algoNum35(m.sharpe), s.sharpe >= m.sharpe]]
+    .forEach(([k, a, c, win]) => { const tr = ce('tr'); tr.innerHTML = '<td></td><td class="r' + (win ? ' win' : '') + '">' + a + '</td><td class="r' + (win ? '' : ' win') + '">' + c + '</td>'; tr.firstChild.textContent = k; body.appendChild(tr); });
+  tb.appendChild(body); box.appendChild(tb);
+  // the honest summary, worked out from the numbers rather than written in
+  const slower = s.cagr < m.cagr, safer = s.max_drawdown > m.max_drawdown;
+  const sum = ce('div', 'al35sum');
+  sum.textContent = (slower ? 'It grew slower than simply holding the S&P 500 (' + algoPct35(s.cagr) + ' vs ' + algoPct35(m.cagr) + ' a year)' : 'It grew faster than holding the S&P 500 (' + algoPct35(s.cagr) + ' vs ' + algoPct35(m.cagr) + ' a year)') +
+    (safer ? ', but its worst fall was much smaller (' + algoPct35(s.max_drawdown, 0) + ' vs ' + algoPct35(m.max_drawdown, 0) + ').' : ', and its worst fall was ' + algoPct35(s.max_drawdown, 0) + ' vs ' + algoPct35(m.max_drawdown, 0) + '.') +
+    (slower ? ' It does not beat the market; it loses less in crashes.' : '');
+  box.appendChild(sum);
+  box.appendChild(noteDiv((b.from ? algoDate35(b.from) + ' to ' + algoDate35(b.to) : '') + ' · after trading costs of ' + (b.cost_bps != null ? b.cost_bps : '–') + ' basis points per trade. ' + (v.disclaimer || '')));
+}
+v33Tab('algo', 'ALGO', 'paper', renderAlgo35);
+v33Cmd(['ALGO', 'SIGNAL'], 'The trading algorithm\'s signal: what it holds now, the last change, past results', () => { dirty.add('algo'); show('algo'); });
+// check in the background: soon after start, then every hour (the signal changes once a day, after the US close)
+setTimeout(() => algoLoad35().then(() => { if (state.screen === 'algo') renderAlgo35(); }), 20000);
+setInterval(() => algoLoad35(true).then(() => { if (state.screen === 'algo') renderAlgo35(); else dirty.add('algo'); }), 60 * 60000);
+DC34.push(['Trading algorithm signal', 'GitHub (binder-terminal-updates/algo)', async () => {
+  ALGO35.at = 0; const v = await algoLoad35(true); if (ALGO35.err) throw new Error(ALGO35.err);
+  return 'stance ' + v.stance.label + ' · prices from ' + v.prices_as_of;
 }]);
 
 /* ===== v3.3 end ===== */
