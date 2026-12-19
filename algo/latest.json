@@ -1,67 +1,61 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T07:45:20Z",
+  "generated_at": "2026-12-19T07:59:39Z",
   "prices_as_of": "2026-12-18",
   "strategy": {
-    "name": "ensemble",
-    "label": "Ensemble",
-    "rule": "Equal blend of five rules (trend filter, dual momentum, asset-class trend, momentum rotation, trend + volatility target). Then stocks, real estate and commodities are cut by up to half as more of nine market-stress readings switch on; the freed money waits in cash."
+    "name": "growth",
+    "label": "Half S&P 500, half ensemble",
+    "rule": "Half the money is always in the S&P 500. The other half follows the ensemble, which moves between stocks, bonds, gold, commodities, real estate and cash."
   },
   "target_weights": {
-    "SPY": 0.0782,
-    "IWM": 0.0151,
-    "EFA": 0.0542,
-    "EEM": 0.0037,
-    "VNQ": 0.0671,
-    "DBC": 0.0626,
-    "IEF": 0.2524,
-    "SHY": 0.4667
+    "SPY": 0.5391,
+    "IWM": 0.0075,
+    "EFA": 0.0271,
+    "EEM": 0.0019,
+    "VNQ": 0.0335,
+    "DBC": 0.0313,
+    "IEF": 0.1262,
+    "SHY": 0.2333
   },
   "target_set_on": "2026-12-14",
   "rebalance_today": false,
   "changes_at_last_rebalance": [
     {
       "ticker": "IEF",
-      "from": 0.1911,
-      "to": 0.2524,
+      "from": 0.0955,
+      "to": 0.1262,
       "action": "buy"
     },
     {
       "ticker": "SPY",
-      "from": 0.1276,
-      "to": 0.0782,
+      "from": 0.5638,
+      "to": 0.5391,
       "action": "sell"
     },
     {
       "ticker": "SHY",
-      "from": 0.4322,
-      "to": 0.4667,
+      "from": 0.2161,
+      "to": 0.2333,
       "action": "buy"
     },
     {
       "ticker": "EFA",
-      "from": 0.0783,
-      "to": 0.0542,
+      "from": 0.0391,
+      "to": 0.0271,
       "action": "sell"
     },
     {
       "ticker": "DBC",
-      "from": 0.0741,
-      "to": 0.0626,
-      "action": "sell"
-    },
-    {
-      "ticker": "VNQ",
-      "from": 0.0766,
-      "to": 0.0671,
+      "from": 0.0371,
+      "to": 0.0313,
       "action": "sell"
     }
   ],
   "next_scheduled_rebalance": "2026-12-31",
   "stance": {
-    "stocks_and_commodities": 0.2809,
-    "bonds_and_cash": 0.7191,
-    "label": "defensive"
+    "stocks_and_commodities": 0.6405,
+    "bonds_and_cash": 0.3595,
+    "label": "risk-on"
   },
   "members": {
     "trend": {
@@ -248,11 +242,11 @@
     "to": "2026-12-18",
     "cost_bps": 5.0,
     "strategy": {
-      "cagr": 0.068,
-      "vol": 0.086,
-      "sharpe": 0.5978,
-      "max_drawdown": -0.1557,
-      "worst_year": -0.1411
+      "cagr": 0.0902,
+      "vol": 0.1265,
+      "sharpe": 0.5865,
+      "max_drawdown": -0.3011,
+      "worst_year": -0.1603
     },
     "spy_buy_and_hold": {
       "cagr": 0.1067,
@@ -265,11 +259,11 @@
   "risk_scale": {
     "applied": 0.6111,
     "at_todays_readings": 0.7222,
-    "meaning": "Share of each rule's stocks, real estate and commodities that is kept after the market-stress cut: 1 = nothing cut, 0.5 = cut by half. 'applied' is what the current target uses (set at the last trade); 'at_todays_readings' is what today's readings imply and takes effect at the next rebalance, or at once if it differs by 0.25 or more. Member weights are shown before this cut."
+    "meaning": "Share of each rule's stocks, real estate and commodities that is kept after the market-stress cut: 1 = nothing cut, 0.5 = cut by half. 'applied' is what the current target uses (set at the last trade); 'at_todays_readings' is what today's readings imply and takes effect at the next rebalance, or at once if it differs by 0.25 or more. Member weights are shown before this cut. The cut applies only to the part of the portfolio that follows the rules; the S&P 500 part is never cut."
   },
   "regime": {
     "used_by_algorithm": true,
-    "note": "Nine market-stress readings. The more are on, the more the algorithm cuts stocks, real estate and commodities (by up to half).",
+    "note": "Nine market-stress readings. The more are on, the more the algorithm cuts stocks, real estate and commodities (by up to half) in the part of the portfolio that follows the rules. The S&P 500 part is never cut.",
     "as_of": "2026-12-18",
     "flags_on": 5,
     "flags_total": 9,
@@ -349,6 +343,40 @@
       }
     ],
     "missing_inputs": []
+  },
+  "profile": {
+    "name": "growth",
+    "label": "Half S&P 500, half ensemble",
+    "rule": "Half the money is always in the S&P 500. The other half follows the ensemble, which moves between stocks, bonds, gold, commodities, real estate and cash.",
+    "parts": [
+      {
+        "key": "core",
+        "label": "S&P 500, buy and hold",
+        "share": 0.5,
+        "rule": "100% SPY, never sold.",
+        "weights": {
+          "SPY": 1.0
+        },
+        "set_on": "2026-11-30"
+      },
+      {
+        "key": "ensemble",
+        "label": "Ensemble",
+        "share": 0.5,
+        "rule": "Equal blend of five rules (trend filter, dual momentum, asset-class trend, momentum rotation, trend + volatility target). Then stocks, real estate and commodities are cut by up to half as more of nine market-stress readings switch on; the freed money waits in cash.",
+        "weights": {
+          "SPY": 0.0782,
+          "IWM": 0.0151,
+          "EFA": 0.0542,
+          "EEM": 0.0037,
+          "VNQ": 0.0671,
+          "DBC": 0.0626,
+          "IEF": 0.2524,
+          "SHY": 0.4667
+        },
+        "set_on": "2026-12-14"
+      }
+    ]
   },
   "disclaimer": "Rule-based model output on delayed data. Not investment advice. Backtested results are hypothetical and do not predict future returns."
 }
