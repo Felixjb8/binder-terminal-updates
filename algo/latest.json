@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T07:11:32Z",
+  "generated_at": "2026-12-19T07:20:19Z",
   "prices_as_of": "2026-12-18",
   "strategy": {
     "name": "ensemble",
@@ -8,116 +8,116 @@
     "rule": "Equal blend of: Trend filter, Dual momentum, Asset-class trend (GTAA), Momentum rotation, Trend + volatility target."
   },
   "target_weights": {
-    "SPY": 0.2521,
-    "IWM": 0.0227,
-    "EFA": 0.2275,
-    "EEM": 0.0145,
-    "VNQ": 0.1247,
-    "DBC": 0.0925,
-    "SHY": 0.2659
+    "SPY": 0.128,
+    "IWM": 0.0247,
+    "EFA": 0.0887,
+    "EEM": 0.0061,
+    "VNQ": 0.1098,
+    "DBC": 0.1025,
+    "IEF": 0.2524,
+    "SHY": 0.2879
   },
-  "target_set_on": "2026-11-30",
+  "target_set_on": "2026-12-14",
   "rebalance_today": false,
   "changes_at_last_rebalance": [
     {
+      "ticker": "SPY",
+      "from": 0.1914,
+      "to": 0.128,
+      "action": "sell"
+    },
+    {
+      "ticker": "IEF",
+      "from": 0.1911,
+      "to": 0.2524,
+      "action": "buy"
+    },
+    {
       "ticker": "SHY",
-      "from": 0.0857,
-      "to": 0.2659,
+      "from": 0.2439,
+      "to": 0.2879,
       "action": "buy"
     },
     {
       "ticker": "EFA",
-      "from": 0.3359,
-      "to": 0.2275,
+      "from": 0.1174,
+      "to": 0.0887,
       "action": "sell"
     },
     {
-      "ticker": "SPY",
-      "from": 0.3399,
-      "to": 0.2521,
+      "ticker": "DBC",
+      "from": 0.1112,
+      "to": 0.1025,
       "action": "sell"
     },
     {
       "ticker": "VNQ",
-      "from": 0.0621,
-      "to": 0.1247,
-      "action": "buy"
-    },
-    {
-      "ticker": "DBC",
-      "from": 0.1214,
-      "to": 0.0925,
-      "action": "sell"
-    },
-    {
-      "ticker": "IWM",
-      "from": 0.0334,
-      "to": 0.0227,
-      "action": "sell"
-    },
-    {
-      "ticker": "EEM",
-      "from": 0.0216,
-      "to": 0.0145,
+      "from": 0.1149,
+      "to": 0.1098,
       "action": "sell"
     }
   ],
   "next_scheduled_rebalance": "2026-12-31",
   "stance": {
-    "stocks_and_commodities": 0.7341,
-    "bonds_and_cash": 0.2659,
-    "label": "risk-on"
+    "stocks_and_commodities": 0.4597,
+    "bonds_and_cash": 0.5403,
+    "label": "mixed"
   },
   "members": {
     "trend": {
       "label": "Trend filter",
-      "rule": "SPY while above its 10-month average, else IEF.",
+      "rule": "SPY while above its 6/8/10/12-month average, else IEF. Split into 4 parts that rebalance in different weeks.",
       "weights": {
-        "SPY": 1.0
+        "SPY": 0.125,
+        "IEF": 0.875
       },
-      "set_on": "2026-11-30"
+      "set_on": "2026-12-14"
     },
     "dual_momentum": {
       "label": "Dual momentum",
-      "rule": "If SPY beat cash over 12 months, hold the stronger of SPY and EFA; otherwise IEF.",
+      "rule": "If SPY beat cash over 6/9/12 months, hold the stronger of SPY and EFA; otherwise IEF. Split into 4 parts that rebalance in different weeks.",
       "weights": {
-        "EFA": 1.0
+        "SPY": 0.3333,
+        "EFA": 0.3333,
+        "IEF": 0.3333
       },
-      "set_on": "2026-11-30"
+      "set_on": "2026-12-14"
     },
     "gtaa": {
       "label": "Asset-class trend (GTAA)",
-      "rule": "Equal slices of 7 asset classes; each slice is held only while above its 10-month average, otherwise that slice sits in cash.",
+      "rule": "Equal slices of 7 asset classes; each slice is held only while above its 6/8/10/12-month average, otherwise that slice sits in cash. Split into 4 parts that rebalance in different weeks.",
       "weights": {
-        "SPY": 0.1429,
-        "VNQ": 0.1429,
-        "SHY": 0.7143
+        "SPY": 0.0179,
+        "VNQ": 0.0982,
+        "DBC": 0.0268,
+        "IEF": 0.0536,
+        "SHY": 0.8036
       },
-      "set_on": "2026-11-30"
+      "set_on": "2026-12-14"
     },
     "rotation": {
       "label": "Momentum rotation",
-      "rule": "Top 3 of 9 assets by average 1/3/6/12-month return; a pick that trails cash is replaced by cash.",
+      "rule": "Top 3 of 9 assets by average 1/3/6/12-month return; a pick that trails cash is replaced by cash. Split into 4 parts that rebalance in different weeks.",
       "weights": {
-        "VNQ": 0.3333,
+        "VNQ": 0.25,
         "DBC": 0.3333,
-        "SHY": 0.3333
+        "SHY": 0.4167
       },
-      "set_on": "2026-11-30"
+      "set_on": "2026-12-14"
     },
     "tsmom": {
       "label": "Trend + volatility target",
-      "rule": "Every asset that beat cash over 12 months, weighted by inverse volatility, then scaled down (never up) to about 10% portfolio volatility.",
+      "rule": "Every asset that beat cash over 6/9/12 months, weighted by inverse volatility, then scaled down (never up) to about 10% portfolio volatility. Split into 4 parts that rebalance in different weeks.",
       "weights": {
-        "SPY": 0.1177,
-        "IWM": 0.1134,
-        "EFA": 0.1375,
-        "EEM": 0.0727,
-        "VNQ": 0.1475,
-        "DBC": 0.1291,
-        "SHY": 0.282
+        "SPY": 0.164,
+        "IWM": 0.1235,
+        "EFA": 0.1102,
+        "EEM": 0.0303,
+        "VNQ": 0.2006,
+        "DBC": 0.1522,
+        "SHY": 0.2193
       },
-      "set_on": "2026-11-30"
+      "set_on": "2026-12-14"
     }
   },
   "indicators": {
@@ -248,18 +248,18 @@
     "to": "2026-12-18",
     "cost_bps": 5.0,
     "strategy": {
-      "cagr": 0.0685,
-      "vol": 0.1031,
-      "sharpe": 0.5142,
-      "max_drawdown": -0.1772,
-      "worst_year": -0.1635
+      "cagr": 0.0693,
+      "vol": 0.1012,
+      "sharpe": 0.5294,
+      "max_drawdown": -0.2012,
+      "worst_year": -0.1605
     },
     "spy_buy_and_hold": {
       "cagr": 0.1067,
       "vol": 0.1964,
       "sharpe": 0.5095,
       "max_drawdown": -0.5519,
-      "worst_year": -0.3679
+      "worst_year": -0.368
     }
   },
   "disclaimer": "Rule-based model output on delayed data. Not investment advice. Backtested results are hypothetical and do not predict future returns."
