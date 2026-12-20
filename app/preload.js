@@ -19,6 +19,10 @@ contextBridge.exposeInMainWorld('binder', {
   updateInstall: () => ipcRenderer.invoke('binder-update-install'),
   updateKey: (k) => ipcRenderer.invoke('binder-update-key', String(k || '')),
   onUpdate: (fn) => { ipcRenderer.on('binder-update', (_e, info) => fn(info)); },
+  // 3.6: private research data (STOCKS, ANALYST); the key itself never reaches the page
+  privateGet: (url) => ipcRenderer.invoke('binder-private-get', String(url || '')),
+  dataKey: (k) => ipcRenderer.invoke('binder-data-key', String(k || '')),
+  dataKeyStatus: () => ipcRenderer.invoke('binder-data-key-status'),
   webview: true,
-  version: '3.5.3'
+  version: '3.6.0'
 });

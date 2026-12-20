@@ -772,6 +772,74 @@ html.ios .al35ind td .dim{display:none}
 .al35str .fl.on .mn{color:var(--dim)}
 html.ios .al35str .n b{font-size:28px}
 html.ios .al35str .fl{font-size:13px}
+/* v3.6 STOCKS and ANALYST */
+#key36{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:46;padding:16px}
+#key36.on{display:flex}
+#key36 .box{background:#070707;border:1px solid var(--amber);max-width:640px;width:100%;max-height:90vh;overflow:auto}
+#key36 .hd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+#key36 .hd b{color:var(--amber);letter-spacing:.08em;margin-right:auto}
+#key36 .bd{padding:12px 16px;line-height:1.6;font-size:12.5px}
+#key36 .bd p{margin:0 0 8px}#key36 .bd ol{margin:0 0 10px 18px;padding:0}#key36 .bd li{margin:3px 0}#key36 .bd b{color:var(--txt)}
+#key36 .ft{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line)}
+#key36 .upkey34{width:100%;height:30px;background:#000;border:1px solid var(--amber-dim);color:var(--txt);padding:0 8px;font:inherit;margin-top:6px;box-sizing:border-box}
+.stk36msg{padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:640px}
+.stk36msg b{color:var(--amber);font-size:14px}.stk36msg p{margin:0;line-height:1.6;color:var(--txt)}.stk36msg .btn{height:26px;padding:0 14px;font-size:11px}
+.stk36top{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.stk36top .line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stk36top .big{color:var(--txt);font-size:13px;margin-right:auto}
+.stk36top .chip{background:#000;border:1px solid var(--line2);color:var(--dim);height:22px;padding:0 10px;font:inherit;font-size:11px;cursor:pointer}
+.stk36top .chip.buy{color:var(--up)}.stk36top .chip.avoid{color:var(--down)}.stk36top .chip.hold{color:var(--amber)}
+.stk36top .chip.sel{border-color:currentColor;background:#111;font-weight:700}
+.stk36warn{color:#000;background:var(--amber);padding:6px 10px;font-size:12px;line-height:1.5;font-weight:600}
+.stk36fv,.stk36disc{font-size:11px;line-height:1.5;color:var(--dim)}
+.stk36disc{border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+.stk36test td.r.dn{font-weight:700}.stk36test td.r.up{font-weight:700}
+.stk36sel{background:#000;border:1px solid var(--line2);color:var(--amber);height:20px;font:inherit;font-size:10.5px;margin-left:10px}
+.stk36q{background:#000;border:1px solid var(--amber-dim);color:var(--txt);height:20px;padding:0 8px;font:inherit;font-size:11px;min-width:200px;margin-left:8px}
+.stk36wrap{overflow:auto}
+.stk36tbl th.sort{cursor:pointer;user-select:none}.stk36tbl th.sort:hover{color:var(--amber)}
+.stk36tbl tbody tr{cursor:pointer}
+.stk36tbl td{padding:4px 8px;white-space:nowrap}.stk36tbl td.nm{max-width:220px;overflow:hidden;text-overflow:ellipsis}.stk36tbl td.sec{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.stk36tbl td.tot{color:var(--txt);font-weight:700}
+.stk36tbl td.sc .bar{display:inline-block;width:30px;height:6px;background:#1a1a1a;margin-right:6px;vertical-align:1px}.stk36tbl td.sc .bar i{display:block;height:100%;background:var(--amber);opacity:.8}
+.callb{font-size:10px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border:1px solid currentColor}
+.callb.buy{color:var(--up)}.callb.hold{color:var(--amber)}.callb.avoid{color:var(--down)}.callb.none{color:var(--dim)}
+.stk36tbl .tp{font-size:9.5px;color:#000;background:var(--amber-dim);padding:0 4px;margin-left:4px}
+.stk36side{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.stk36side h4{margin:4px 0 0;color:var(--amber);font-size:11px;letter-spacing:.08em;font-weight:600}
+.stk36side p{margin:0;font-size:11.5px;line-height:1.5}
+.stk36side .al35kv{font-size:12px}
+.stk36sug{display:flex;gap:4px;flex-wrap:wrap;margin-left:8px}.stk36sug .btn{height:20px;font-size:10.5px}
+.stk36head{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:12px 14px 6px}
+.stk36head .who{display:flex;flex-direction:column;gap:3px;min-width:260px;flex:1}
+.stk36head .nm{font-size:22px;color:var(--txt)}.stk36head .tk{color:var(--amber);font-size:12px}.stk36head .px{color:var(--dim);font-size:12px}
+.stk36head .callbox{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid currentColor;padding:8px 18px;min-width:120px}
+.stk36head .callbox small{font-size:9.5px;letter-spacing:.12em;color:var(--dim)}.stk36head .callbox b{font-size:24px;letter-spacing:.05em}.stk36head .callbox span{font-size:11px;color:var(--txt)}
+.stk36head .callbox.buy{color:var(--up)}.stk36head .callbox.hold{color:var(--amber)}.stk36head .callbox.avoid{color:var(--down)}.stk36head .callbox.none{color:var(--dim)}
+.stk36head .rank{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--txt)}
+.stk36reason{padding:0 14px 8px;font-size:12.5px;color:var(--txt)}
+.stk36head + .stk36reason + .stk36warn,.panel .stk36warn{margin:0 14px 12px}
+.stk36scores{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.stk36scores .row{display:grid;grid-template-columns:90px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:12px}
+.stk36scores .bar{height:10px;background:#1a1a1a;min-width:0}.stk36scores .bar i{display:block;height:100%;background:var(--amber)}
+.stk36scores b{text-align:right;color:var(--txt)}
+.stk36fair{padding:12px;display:flex;flex-direction:column;gap:10px}
+.stk36fair .rng{position:relative;height:16px;background:#141414;border:1px solid var(--line2);margin:6px 8px}
+.stk36fair .rng .band{position:absolute;top:0;bottom:0;background:rgba(92,184,255,.28);border-left:2px solid #5cb8ff;border-right:2px solid #5cb8ff}
+.stk36fair .rng .mid{position:absolute;top:-4px;bottom:-4px;width:2px;background:#5cb8ff;margin-left:-1px}
+.stk36fair .rng .now{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--amber);margin-left:-1px}
+.stk36fair .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}.stk36fair .lg b{color:var(--txt)}.stk36fair .lg .nowl b{color:var(--amber)}
+.stk36sect{font-size:12px;line-height:1.55}.stk36sect b{color:var(--amber);display:block;margin-bottom:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.stk36sect p{margin:0;color:var(--txt)}.stk36sect.warn p,.stk36sect.warn li{color:var(--amber)}.stk36sect ul{margin:2px 0 0 18px;padding:0}
+.stk36rep{padding:12px;display:flex;flex-direction:column;gap:12px}
+.stk36cl{font-size:10.5px;color:var(--dim);padding:6px 10px 0;letter-spacing:.05em}
+.stk36chart{height:150px;margin:0 6px}
+.stk36figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 12px;padding:4px}
+.stk36figs .al35tbl td{padding:3px 8px}
+html.ios .stk36tbl .sc,html.ios .stk36tbl .sec,html.ios .stk36tbl th:nth-child(4),html.ios .stk36tbl th:nth-child(7),html.ios .stk36tbl th:nth-child(8),html.ios .stk36tbl th:nth-child(9),html.ios .stk36tbl th:nth-child(10){display:none}
+html.ios .stk36q{min-width:0;flex:1}
+html.ios .stk36head .nm{font-size:24px}
+.stk36scroll{overflow-x:auto}
 
 /* ===== v3.3 css end ===== */
 </style>
@@ -7430,7 +7498,7 @@ function run(text) {
   const up = raw.toUpperCase();
   const [first, ...rest] = up.split(/\s+/);
   if (FN_NAMES[up]) return setFn(null, up);
-  if (rest.length && FN_NAMES[rest[rest.length - 1]] && !/^(ADD|DEL|REMOVE|RM|WATCH|ALERTS?|COMPARE|CMP|VS|BUY|SELL|TICKER|HOLD|UNHOLD)$/.test(first)) return setFn(raw.split(/\s+/).slice(0, -1).join(''), rest[rest.length - 1]);
+  if (rest.length && FN_NAMES[rest[rest.length - 1]] && !/^(ADD|DEL|REMOVE|RM|WATCH|ALERTS?|COMPARE|CMP|VS|BUY|SELL|TICKER|HOLD|UNHOLD|ANALYST|ANALYZE|ANALYSE)$/.test(first)) return setFn(raw.split(/\s+/).slice(0, -1).join(''), rest[rest.length - 1]);
   const ECMAP = { HOUSING: 'HOUSING', INFLATION: 'INFLATION', CPI: 'INFLATION', JOBS: 'JOBS', UNEMPLOYMENT: 'JOBS', GDP: 'GROWTH', GROWTH: 'GROWTH', MONEY: 'RATES', FED: 'RATES', RATES2: 'RATES', ECST: 'COUNTRIES', COUNTRIES: 'COUNTRIES', ECON: null, ECONOMY: null };
   if (up in ECMAP) { if (ECMAP[up]) { state.ecCat = ECMAP[up]; store.set('ecCat', ECMAP[up]); const f1 = ECON_CAT.find(c => c[2] === ECMAP[up]); if (f1 && ECMAP[up] !== 'COUNTRIES') { state.ecSel = f1[0]; store.set('ecSel', f1[0]); } } dirty.add('econ'); return show('econ'); }
   const GLMAP = { GLOBAL: 'WORLD', WORLD: 'WORLD', SECTORS: 'SECTORS', REITS: 'REAL', COMMODITIES: 'COMMS', COMMODS: 'COMMS', FEAR: 'VOL', VOLATILITY: 'VOL', BREADTH: 'BREADTH', CREDIT: 'CREDIT', MEMBERS: 'MEMBERS', CROSS: 'CROSS', CROSSASSET: 'CROSS', XA: 'CROSS', MAP: 'MAP', WORLDMAP: 'MAP', WEATHER: 'WEATHER', WETR: 'WEATHER', WX: 'WEATHER' };
@@ -10515,6 +10583,391 @@ setInterval(() => algoLoad35(true).then(() => { if (state.screen === 'algo') ren
 DC34.push(['Trading algorithm signal', 'GitHub (binder-terminal-updates/algo)', async () => {
   ALGO35.at = 0; const v = await algoLoad35(true); if (ALGO35.err) throw new Error(ALGO35.err);
   return 'stance ' + v.stance.label + ' · prices from ' + v.prices_as_of;
+}]);
+
+/* ================= v3.6: STOCKS and ANALYST: the stock model's scores and reports ================= */
+// Felix's research project (Felixjb8/binder-algo, private) scores every S&P 500 company 0-100 on value, quality, momentum
+// and low risk each weekday, writes a one-page report per company, and runs a pretend-money account that swaps the
+// S&P 500 half of the allocation for the 50 best-scoring stocks. STOCKS lists them all; ANALYST shows one report
+// (type ANALYST CIGNA or ANALYST CI). The model did NOT pass its own test on 2019-2026 data, so its note, the full
+// "Fair value" and "How far to trust this" texts, the warnings and the disclaimer are always shown next to a call or
+// a fair-value range, and nothing is called a "price target".
+// The data is read with a read-only GitHub key saved on this device (STOCKS KEY): the Mac keeps it encrypted with the
+// Keychain, the iPhone in its Keychain. The page never sees the key. The address is a setting (STOCKS SOURCE).
+const STK36 = {
+  PRIVATE: 'https://api.github.com/repos/Felixjb8/binder-algo/contents/{path}?ref=stock-data',
+  PUBLIC: 'https://raw.githubusercontent.com/Felixjb8/binder-terminal-updates/algo-data/{path}',
+  list: null, at: 0, err: null, reports: {}, cur: null,
+  sort: store.get('stkSort', ['rank', 1]), sector: store.get('stkSector', ''), call: store.get('stkCall', ''), q: '',
+};
+const stkBase36 = () => store.get('stkBase', STK36.PRIVATE);
+const stkPrivate36 = () => /^https:\/\/api\.github\.com\//.test(stkBase36());
+const stkErr36 = e => { const m = String(e && e.message || e); return (m.match(/no-key|key-rejected|not-found|needs-app/) || [m.replace(/^Error invoking remote method '[^']+': (Error: )?/, '')])[0]; };
+async function stkFetch36(path) {
+  const url = stkBase36().replace('{path}', path);
+  if (stkPrivate36()) {
+    if (!window.binder || !window.binder.privateGet) throw new Error('needs-app');
+    return JSON.parse(String(await window.binder.privateGet(url)).replace(/^\uFEFF/, ''));
+  }
+  if (hasApp()) return JSON.parse(String(await window.binder.get(url)).replace(/^\uFEFF/, ''));
+  const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status === 404 ? 'not-found' : 'http ' + r.status); return r.json();
+}
+async function stkList36(force) {
+  if (!force && STK36.list && Date.now() - STK36.at < 30 * 60000) return STK36.list;
+  try {
+    const v = await stkFetch36('stocks.json');
+    if (!v || !Array.isArray(v.stocks)) throw new Error('not a stocks file');
+    if (v.schema_version !== 1) throw new Error('stock data format ' + v.schema_version + ' is newer than this Binder understands: update Binder');
+    STK36.list = v; STK36.at = Date.now(); STK36.err = null;
+  } catch (e) { STK36.err = stkErr36(e); }
+  return STK36.list;
+}
+async function stkReport36(tk, force) {
+  const c = STK36.reports[tk]; if (!force && c && Date.now() - c.at < 30 * 60000) return c.v;
+  const v = await stkFetch36('analyst/' + encodeURIComponent(tk) + '.json');
+  if (!v || v.schema_version !== 1) throw new Error(v ? 'report format ' + v.schema_version + ' is newer than this Binder understands' : 'empty report');
+  STK36.reports[tk] = { at: Date.now(), v }; return v;
+}
+// formatting: fractions are shares (0.25 = 25%); any figure can be missing
+const stkPct36 = (f, d) => f == null || !isFinite(f) ? '–' : (f * 100).toFixed(d == null ? 1 : d) + '%';
+const stkSgn36 = (f, d) => f == null || !isFinite(f) ? '–' : (f > 0 ? '+' : '') + (f * 100).toFixed(d == null ? 1 : d) + '%';
+const stkNum36 = (v, d) => v == null || !isFinite(v) ? '–' : (+v).toFixed(d == null ? 1 : d);
+const stkUsd36 = v => v == null || !isFinite(v) ? '–' : '$' + (+v).toFixed(2);
+const stkBig36 = v => { if (v == null || !isFinite(v)) return '–'; const a = Math.abs(v), s = v < 0 ? '-' : ''; return a >= 1e12 ? s + '$' + (a / 1e12).toFixed(2) + 'T' : a >= 1e9 ? s + '$' + (a / 1e9).toFixed(1) + 'B' : a >= 1e6 ? s + '$' + (a / 1e6).toFixed(0) + 'M' : s + '$' + a.toFixed(0); };
+const stkCls36 = v => v > 0 ? 'up' : v < 0 ? 'dn' : '';
+const stkCallCls36 = c => ({ Buy: 'buy', Hold: 'hold', Avoid: 'avoid' })[c] || 'none';
+const stkDate36 = s => { if (!s) return '–'; const d = new Date(String(s).length <= 10 ? s + 'T12:00:00Z' : s); return isNaN(d) ? s : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const stkNote36 = () => (STK36.list && STK36.list.model && STK36.list.model.note) || 'The scoring rules did not pass their own test on past data. Read the call as a structured summary of the figures, not as a proven signal.';
+const stkDisc36 = v => (v && v.disclaimer) || (STK36.list && STK36.list.disclaimer) || 'Rule-based research on public data. Not investment advice.';
+// "CI", "brk.b", "Cigna", "cig" -> a ticker in the list (or a short list of matches)
+function stkFind36(q) {
+  const L = STK36.list && STK36.list.stocks || []; const s = String(q || '').trim(); if (!s) return { hits: [] };
+  const t = s.toUpperCase().replace(/\./g, '-');
+  const ex = L.find(x => x.ticker === t); if (ex) return { tk: ex.ticker, hits: [ex] };
+  const lo = s.toLowerCase();
+  const starts = L.filter(x => (x.name || '').toLowerCase().startsWith(lo)), has = L.filter(x => (x.name || '').toLowerCase().includes(lo) && !starts.includes(x));
+  const hits = starts.concat(has).slice(0, 8);
+  return { tk: hits.length === 1 || (starts.length && starts[0].name.toLowerCase() === lo) ? hits[0].ticker : starts.length === 1 && !has.length ? starts[0].ticker : null, hits };
+}
+
+/* ---------- the key: a short guided dialog ---------- */
+function stkKeyDialog36(after) {
+  let d = $('#key36');
+  if (!d) {
+    d = ce('div'); d.id = 'key36'; d.setAttribute('role', 'dialog');
+    d.innerHTML = '<div class="box"><div class="hd"><b>STOCKS KEY</b><button class="btn" data-k="x">✕</button></div><div class="bd"></div><div class="ft"></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || (e.target.dataset && e.target.dataset.k === 'x')) d.classList.remove('on'); });
+  }
+  const bd = d.querySelector('.bd'), ft = d.querySelector('.ft'); bd.innerHTML = ''; ft.innerHTML = '';
+  if (!window.binder || !window.binder.dataKey) { bd.appendChild(ce('p', '', 'The STOCKS and ANALYST screens work in the Binder Terminal app on the Mac and the iPhone.')); const b = ce('button', 'btn on', 'OK'); b.onclick = () => d.classList.remove('on'); ft.appendChild(b); d.classList.add('on'); return; }
+  bd.innerHTML = '<p>The STOCKS and ANALYST screens read your private research data on GitHub (<b>Felixjb8/binder-algo</b>). They need a read-only key, made once:</p>' +
+    '<ol><li>On github.com: your picture › <b>Settings</b> › <b>Developer settings</b> › <b>Personal access tokens</b> › <b>Fine-grained tokens</b> › <b>Generate new token</b>.</li>' +
+    '<li>Name: <b>Binder Terminal stocks</b>. Expiration: up to a year (Binder tells you when it stops working).</li>' +
+    '<li>Repository access: <b>Only select repositories</b> › <b>binder-algo</b>.</li>' +
+    '<li>Permissions › Repository permissions › <b>Contents: Read-only</b>. Nothing else.</li>' +
+    '<li><b>Generate token</b>, copy it and paste it below.</li></ol>' +
+    '<p class="dim">The key is kept only on this device (' + (window.binder.ios ? 'in the iPhone Keychain' : 'encrypted with your Mac Keychain') + ') and is only ever sent to GitHub, for that one repository. Never paste it into a chat.</p>';
+  const inp = ce('input'); inp.type = 'password'; inp.placeholder = 'github_pat_…'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.className = 'upkey34'; bd.appendChild(inp);
+  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') save.click(); });
+  const btn = (t, cls, fn) => { const b = ce('button', 'btn' + (cls ? ' ' + cls : ''), t); b.onclick = fn; ft.appendChild(b); return b; };
+  const save = btn('SAVE KEY', 'on', async () => {
+    const r = await window.binder.dataKey(inp.value).catch(e => ({ status: 'error', error: stkErr36(e) })); inp.value = '';
+    if (r && r.status === 'error') { toast('Stocks key: ' + r.error); return; }
+    d.classList.remove('on'); toast('Stocks key saved: loading the research data…');
+    STK36.list = null; STK36.reports = {}; await stkList36(true);
+    if (STK36.err) toast('Stocks: ' + stkMsg36(STK36.err)); else toast('Stocks: ' + STK36.list.counts.scored + ' companies loaded');
+    if (after) after();
+  });
+  btn('REMOVE KEY', '', async () => { await window.binder.dataKey(''); d.classList.remove('on'); STK36.list = null; STK36.reports = {}; toast('Stocks key removed'); if (after) after(); });
+  btn('CANCEL', '', () => d.classList.remove('on'));
+  d.classList.add('on'); setTimeout(() => inp.focus(), 50);
+}
+function stkMsg36(err) {
+  return ({ 'no-key': 'no key saved on this device yet', 'key-rejected': 'GitHub did not accept the key (it may have expired or lack access to binder-algo)',
+    'not-found': 'GitHub found no research data for this key: the key may not include the binder-algo repository, or the daily run has not written the data yet', 'needs-app': 'this works in the Binder Terminal app' })[err] || err;
+}
+// what a screen shows when the data cannot be read
+function stkBlocked36(box, rerender) {
+  box.innerHTML = ''; const w = ce('div', 'stk36msg');
+  const e = STK36.err;
+  w.appendChild(ce('b', '', e === 'no-key' ? 'One step first: a key for your private research data' : e === 'key-rejected' ? 'The stocks key no longer works' : 'The stock research could not be loaded'));
+  w.appendChild(ce('p', '', e === 'no-key' ? 'STOCKS and ANALYST read the scores and reports from your private repository binder-algo on GitHub. Make a read-only key once and paste it here; it stays on this device.' : 'Reason: ' + stkMsg36(e) + '.'));
+  if (e === 'no-key' || e === 'key-rejected' || e === 'not-found') { const b = ce('button', 'btn on', e === 'no-key' ? 'SET UP THE KEY' : 'ENTER A NEW KEY'); b.onclick = () => stkKeyDialog36(rerender); w.appendChild(b); }
+  if (e !== 'no-key' && e !== 'key-rejected') { const b = ce('button', 'btn', 'TRY AGAIN'); b.onclick = () => { STK36.at = 0; rerender(); }; w.appendChild(b); }
+  box.appendChild(w);
+}
+
+/* ---------- STOCKS: every company, its scores and call ---------- */
+const STK_COLS36 = [['rank', '#', 'r'], ['ticker', 'TICKER'], ['name', 'COMPANY'], ['sector', 'SECTOR', 'sec'], ['price', 'PRICE', 'r'], ['total_score', 'SCORE', 'r'],
+  ['value', 'VAL', 'r sc'], ['quality', 'QUAL', 'r sc'], ['momentum', 'MOM', 'r sc'], ['low_risk', 'RISK', 'r sc'], ['call', 'CALL'],
+  ['fair_middle', 'FAIR-VALUE RANGE', 'r fv'], ['upside', 'VS MIDDLE', 'r fv'], ['return_1y', '1 YEAR', 'r'], ['price_to_profit', 'P/E', 'r']];
+function renderStocks36() {
+  const grid = $('#stocks-grid'); if (!grid) return;
+  const ios = document.documentElement.classList.contains('ios');
+  const [[top, topH], [tbl, tblH], [side]] = vpanels(grid, ios ? '"top" "tbl" "side"' : '"top top" "tbl side"', ios ? '1fr' : 'minmax(0,1fr) 360px', ios ? 'auto' : 'auto minmax(0,1fr)',
+    [['STOCK MODEL · S&P 500 SCORES', 'top'], ['ALL COMPANIES', 'tbl'], ['PRETEND-MONEY ACCOUNT · SECTORS', 'side']]);
+  const kb = cbtn(topH, 'KEY', false, () => stkKeyDialog36(renderStocks36), 'The key for your private research data'); kb.style.marginLeft = 'auto';
+  const rb = cbtn(topH, '↻', false, () => { rb.textContent = '…'; stkList36(true).then(renderStocks36); }, 'Load the newest data');
+  [top, tbl, side].forEach(b => emptyMsg(b, 'Loading the stock research…'));
+  stkList36().then(v => {
+    if (!v) { stkBlocked36(top, renderStocks36); emptyMsg(tbl, ''); emptyMsg(side, ''); return; }
+    stkTop36(top, v); stkTable36(tbl, tblH, v); stkSide36(side, v);
+  });
+}
+function stkTop36(box, v) {
+  box.innerHTML = ''; const w = ce('div', 'stk36top'), c = v.counts || {}, m = v.model || {};
+  const line = ce('div', 'line');
+  line.appendChild(ce('span', 'big', (m.version || 'stock model') + ' · ' + (c.scored || 0) + ' of ' + (c.members || 0) + ' companies scored · prices from ' + stkDate36(v.prices_as_of)));
+  [['Buy', c.buy], ['Hold', c.hold], ['Avoid', c.avoid], ['No call', c.no_call]].forEach(([k, n]) => {
+    const b = ce('button', 'chip ' + stkCallCls36(k) + (STK36.call === k ? ' sel' : ''), k + ' ' + (n || 0)); b.title = 'Show only ' + k;
+    b.onclick = () => { STK36.call = STK36.call === k ? '' : k; store.set('stkCall', STK36.call); renderStocks36(); }; line.appendChild(b);
+  });
+  w.appendChild(line);
+  w.appendChild(ce('div', 'stk36warn', '⚠ ' + stkNote36()));
+  // the test on past data, both periods, with the four marks
+  const P = m.periods || {}, tb = ce('table', 'al35tbl stk36test');
+  tb.innerHTML = '<thead><tr><th>TEST ON PAST DATA</th><th class="r">TOP-50 TEST PORTFOLIO</th><th class="r">AVERAGE STOCK</th><th class="r">S&P 500 FUND</th><th class="r">BUY GROUP</th><th class="r">AVOID GROUP</th><th class="r">WORST FALL</th><th class="r">RESULT</th></tr></thead>';
+  const body = ce('tbody');
+  Object.entries(P).forEach(([per, p]) => {
+    const tr = ce('tr'); tr.innerHTML = '<td></td><td class="r">' + stkPct36(p.test_portfolio_return_per_year) + ' a year</td><td class="r">' + stkPct36(p.average_stock_return_per_year) + '</td><td class="r">' + stkPct36(p.sp500_fund_return_per_year) +
+      '</td><td class="r">' + stkPct36(p.buy_group_return_per_year) + '</td><td class="r">' + stkPct36(p.avoid_group_return_per_year) + '</td><td class="r">' + stkPct36(p.test_portfolio_worst_fall, 0) + '</td><td class="r ' + (p.passed ? 'up' : 'dn') + '">' + (p.passed ? 'passed' : 'FAILED') + '</td>';
+    tr.firstChild.textContent = per; body.appendChild(tr);
+  });
+  tb.appendChild(body); const tw = ce('div', 'stk36scroll'); tw.appendChild(tb); w.appendChild(tw);
+  const fr = m.fair_value_record;
+  if (fr) w.appendChild(ce('div', 'stk36fv', 'Fair-value range, tested: shares priced below their middle estimate beat the middle stock over the next 12 months in ' + stkPct36(fr.beat_the_middle_stock_when_upside_positive, 0) +
+    ' of cases, those priced above it in ' + stkPct36(fr.beat_the_middle_stock_when_upside_negative, 0) + '. A coin flip is 50%: the range is a statement about valuation, not a forecast.'));
+  w.appendChild(ce('div', 'stk36disc', stkDisc36(v)));
+  box.appendChild(w);
+}
+function stkTable36(box, head, v) {
+  box.innerHTML = '';
+  // filters: sector, search; the call filter is on the chips above
+  const sel = document.createElement('select'); sel.className = 'stk36sel';
+  sel.innerHTML = '<option value="">All sectors</option>'; [...new Set(v.stocks.map(s => s.sector).filter(Boolean))].sort().forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  sel.value = STK36.sector; sel.onchange = () => { STK36.sector = sel.value; store.set('stkSector', sel.value); draw(); };
+  const inp = ce('input'); inp.placeholder = 'Find a company…'; inp.value = STK36.q; inp.className = 'stk36q';
+  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { const f = stkFind36(inp.value); if (f.tk) stkOpen36(f.tk); } });
+  inp.addEventListener('input', () => { STK36.q = inp.value; draw(); });
+  head.appendChild(sel); head.appendChild(inp);
+  const cnt = ce('span', 'hint'); head.appendChild(cnt);
+  const wrap = ce('div', 'stk36wrap'); box.appendChild(wrap);
+  function draw() {
+    const q = STK36.q.trim().toLowerCase(), [sk, dir] = STK36.sort;
+    let rows = v.stocks.filter(s => (!STK36.sector || s.sector === STK36.sector) && (!STK36.call || s.call === STK36.call) && (!q || s.ticker.toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q)));
+    rows = rows.slice().sort((a, b) => {
+      const x = a[sk], y = b[sk]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir;
+    });
+    cnt.textContent = rows.length + ' of ' + v.stocks.length + ' · click a company for its report';
+    const tb = ce('table', 'al35tbl stk36tbl'); const tr0 = ce('tr');
+    STK_COLS36.forEach(([k, l, cls]) => {
+      const th = ce('th', (cls || '') + ' sort', l + (sk === k ? (dir > 0 ? ' ▲' : ' ▼') : '')); th.title = 'Sort by ' + l.toLowerCase();
+      th.onclick = () => { STK36.sort = sk === k ? [k, -dir] : [k, ['rank', 'ticker', 'name', 'sector', 'call'].includes(k) ? 1 : -1]; store.set('stkSort', STK36.sort); draw(); };
+      tr0.appendChild(th);
+    });
+    const th = ce('thead'); th.appendChild(tr0); tb.appendChild(th);
+    const body = ce('tbody');
+    rows.forEach(s => {
+      const tr = ce('tr'); tr.onclick = () => stkOpen36(s.ticker); tr.title = 'Open the report on ' + s.name;
+      const sc = k => '<td class="r sc"><span class="bar"><i style="width:' + Math.max(0, Math.min(100, s[k] || 0)) + '%"></i></span>' + stkNum36(s[k], 0) + '</td>';
+      tr.innerHTML = '<td class="r dim">' + (s.rank || '–') + '</td><td><b></b></td><td class="nm"></td><td class="sec dim"></td><td class="r">' + stkUsd36(s.price) + '</td>' +
+        '<td class="r tot">' + stkNum36(s.total_score, 0) + '</td>' + sc('value') + sc('quality') + sc('momentum') + sc('low_risk') +
+        '<td><span class="callb ' + stkCallCls36(s.call) + '"></span>' + (s.in_test_portfolio ? ' <span class="tp" title="In the top-50 test portfolio">50</span>' : '') + '</td>' +
+        '<td class="r fv">' + (s.fair_low != null ? stkUsd36(s.fair_low).replace('$', '') + '–' + stkUsd36(s.fair_high).replace('$', '') : '–') + '</td>' +
+        '<td class="r fv ' + stkCls36(s.upside) + '">' + stkSgn36(s.upside, 0) + '</td><td class="r ' + stkCls36(s.return_1y) + '">' + stkSgn36(s.return_1y, 0) + '</td><td class="r">' + stkNum36(s.price_to_profit, 1) + '</td>';
+      tr.querySelector('b').textContent = s.ticker; tr.querySelector('.nm').textContent = s.name || ''; tr.querySelector('.sec').textContent = s.sector || '';
+      tr.querySelector('.callb').textContent = s.call || '–';
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); wrap.innerHTML = ''; wrap.appendChild(tb);
+    wrap.appendChild(noteDiv('Scores are 0 to 100 against the other S&P 500 companies (higher is better; "low risk" high means calmer). Buy at a total of ' + (v.rules && v.rules.buy_at || 80) + ' or more, Avoid at ' + (v.rules && v.rules.avoid_at || 20) +
+      ' or less. "50" marks the top-50 test portfolio. Fair-value range and "vs middle" are statements about valuation, not forecasts. ' + stkNote36()));
+  }
+  draw();
+}
+function stkSide36(box, v) {
+  box.innerHTML = ''; const w = ce('div', 'stk36side');
+  const p = v.paper, mg = v.merged || {};
+  w.appendChild(ce('h4', '', 'Pretend money: allocation + top-50 stocks'));
+  if (p) {
+    const kv = ce('div', 'al35kv');
+    [['Started', stkDate36(p.started_on) + ' with $' + Math.round(p.starting_capital).toLocaleString('en-US')], ['Value on ' + stkDate36(p.as_of), '$' + (+p.value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })],
+      ['Since start', stkSgn36(p.return_since_start, 2)], ['Same days, your live algorithm', stkSgn36(p.live_account_return_same_days, 2)], ['Costs paid', '$' + stkNum36(p.costs_paid, 2)],
+      ['Holds', p.stocks_held + ' stocks (' + stkPct36(p.stock_share, 0) + ') + cash ' + stkPct36(p.cash_share, 0)]]
+      .forEach(([k, val]) => { kv.appendChild(ce('span', 'k', k)); kv.appendChild(ce('span', 'v', val)); });
+    w.appendChild(kv);
+  } else w.appendChild(ce('p', 'dim', 'The pretend-money account has no figures yet.'));
+  w.appendChild(ce('p', 'dim', 'It follows your live algorithm but swaps its S&P 500 fund for the 50 best-scoring stocks (equal shares, set at month-end' + (mg.allocation_set_on ? '; allocation set ' + stkDate36(mg.allocation_set_on) : '') + '). ' +
+    (v.model && v.model.merged_offered_as_live_signal === false ? 'It is not offered as the live signal: the stock model did not pass its test.' : '')));
+  w.appendChild(ce('h4', '', 'Sectors'));
+  const tb = ce('table', 'al35tbl'); tb.innerHTML = '<thead><tr><th>SECTOR</th><th class="r">AVG SCORE</th><th class="r">BUY</th><th class="r">AVOID</th><th class="r">P/E</th></tr></thead>';
+  const body = ce('tbody');
+  (v.sectors || []).slice().sort((a, b) => (b.average_total_score || 0) - (a.average_total_score || 0)).forEach(s => {
+    const tr = ce('tr'); tr.style.cursor = 'pointer'; tr.title = 'Show only ' + s.sector;
+    tr.onclick = () => { STK36.sector = s.sector; store.set('stkSector', s.sector); renderStocks36(); };
+    tr.innerHTML = '<td></td><td class="r">' + stkNum36(s.average_total_score, 0) + '</td><td class="r up">' + (s.buy || 0) + '</td><td class="r dn">' + (s.avoid || 0) + '</td><td class="r">' + stkNum36(s.median_price_to_profit, 1) + '</td>';
+    tr.firstChild.textContent = s.sector + ' (' + s.members + ')'; body.appendChild(tr);
+  });
+  tb.appendChild(body); w.appendChild(tb);
+  w.appendChild(ce('div', 'stk36disc', stkDisc36(v)));
+  box.appendChild(w);
+}
+
+/* ---------- ANALYST: one company's report ---------- */
+function stkOpen36(tk) { STK36.cur = tk; store.set('stkCur', tk); dirty.add('analyst'); show('analyst'); }
+function renderAnalyst36() {
+  const grid = $('#analyst-grid'); if (!grid) return;
+  const ios = document.documentElement.classList.contains('ios');
+  const P = vpanels(grid, ios ? '"head" "fv" "rep" "sc" "hist" "fig" "peer"' : '"head head head" "sc fv rep" "hist fig rep" "peer fig rep"',
+    ios ? '1fr' : '1fr 1fr 1.15fr', ios ? 'auto' : 'minmax(215px,auto) minmax(250px,auto) minmax(220px,1fr) minmax(170px,auto)',
+    [['ANALYST', 'head'], ['SCORES', 'sc'], ['FAIR-VALUE RANGE', 'fv'], ['REPORT', 'rep'], ['SCORE AND PRICE, 5 YEARS', 'hist'], ['FIGURES', 'fig'], ['PEERS', 'peer']]);
+  const [[head, headH], [sc], [fv], [rep], [hist], [fig], [peer]] = P;
+  if (ios) [sc, fv, fig].forEach(b => b.classList.add('ios-long'));
+  // the search box in the header: a ticker or a company name
+  const inp = ce('input'); inp.placeholder = 'Company or ticker: Cigna, CI, Apple…'; inp.className = 'stk36q'; inp.style.marginLeft = '10px';
+  const sug = ce('div', 'stk36sug');
+  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { const f = stkFind36(inp.value); if (f.tk) stkOpen36(f.tk); else if (f.hits.length) stkOpen36(f.hits[0].ticker); else toast('No S&P 500 company matches "' + inp.value + '"'); } });
+  inp.addEventListener('input', () => { sug.innerHTML = ''; stkFind36(inp.value).hits.slice(0, 6).forEach(h => { const b = ce('button', 'btn', h.ticker + ' · ' + h.name); b.onclick = () => stkOpen36(h.ticker); sug.appendChild(b); }); });
+  headH.appendChild(inp); headH.appendChild(sug);
+  const kb = cbtn(headH, 'KEY', false, () => stkKeyDialog36(renderAnalyst36), 'The key for your private research data'); kb.style.marginLeft = 'auto';
+  P.forEach(([b]) => emptyMsg(b, 'Loading…'));
+  stkList36().then(async v => {
+    if (!v) { stkBlocked36(head, renderAnalyst36); P.slice(1).forEach(([b]) => emptyMsg(b, '')); return; }
+    let tk = STK36.cur || store.get('stkCur', '');
+    if (!tk || !v.stocks.some(s => s.ticker === tk)) { tk = ''; emptyMsg(head, 'Type a company or ticker above (for example Cigna), or click a company on the STOCKS screen.'); P.slice(1).forEach(([b]) => emptyMsg(b, '')); setTimeout(() => inp.focus(), 50); return; }
+    let r; try { r = await stkReport36(tk); } catch (e) { STK36.err = stkErr36(e); if (/no-key|key-rejected/.test(STK36.err)) stkBlocked36(head, renderAnalyst36); else emptyMsg(head, 'The report on ' + tk + ' could not be loaded: ' + stkMsg36(STK36.err) + '.'); P.slice(1).forEach(([b]) => emptyMsg(b, '')); return; }
+    stkHead36(head, r); stkScores36(sc, r); stkFair36(fv, r); stkReportText36(rep, r); stkHist36(hist, r); stkFigs36(fig, r); stkPeers36(peer, r);
+  });
+}
+const stkSec36 = (r, t) => ((r.sections || []).find(s => s.title === t) || {}).text || '';
+function stkHead36(box, r) {
+  box.innerHTML = ''; const w = ce('div', 'stk36head');
+  const a = ce('div', 'who'); a.appendChild(ce('b', 'nm', r.name || r.ticker));
+  a.appendChild(ce('span', 'tk', r.ticker + ' · ' + [r.sector, r.sub_industry].filter(Boolean).join(' · ')));
+  a.appendChild(ce('span', 'px', stkUsd36(r.price) + ' · prices from ' + stkDate36(r.as_of) + ' · market value ' + stkBig36(r.market_value)));
+  w.appendChild(a);
+  const c = ce('div', 'callbox ' + stkCallCls36(r.call)); c.appendChild(ce('small', '', 'MODEL CALL')); c.appendChild(ce('b', '', String(r.call || 'No call').toUpperCase()));
+  c.appendChild(ce('span', '', 'score ' + stkNum36(r.total_score, 0) + ' of 100')); w.appendChild(c);
+  const rk = ce('div', 'rank');
+  rk.appendChild(ce('span', '', r.rank ? 'Number ' + r.rank + ' of ' + r.ranked + ' in the S&P 500' : 'Not ranked'));
+  if (r.sector_rank) rk.appendChild(ce('span', '', 'number ' + r.sector_rank + ' of ' + r.sector_size + ' in ' + r.sector));
+  rk.appendChild(ce('span', 'dim', 'accounts to ' + stkDate36(r.accounts_to) + (r.accounts_filed ? ', filed ' + stkDate36(r.accounts_filed) : '')));
+  if (r.scores_from) rk.appendChild(ce('span', 'dim', 'scores shown are those of ' + r.scores_from + ' (the other share class)'));
+  w.appendChild(rk); box.appendChild(w);
+  if (r.call_reason) box.appendChild(ce('div', 'stk36reason', r.call_reason));
+  box.appendChild(ce('div', 'stk36warn', '⚠ ' + (stkSec36(r, 'How far to trust this') || stkNote36())));
+}
+function stkScores36(box, r) {
+  box.innerHTML = ''; const s = r.scores || {}, w = ce('div', 'stk36scores');
+  [['value', 'Value', 'cheap against its sector'], ['quality', 'Quality', 'profitable, cash-backed, low debt'], ['momentum', 'Momentum', 'share price trend'], ['low_risk', 'Low risk', 'calm share price']].forEach(([k, l, hint]) => {
+    const row = ce('div', 'row'); row.innerHTML = '<span class="l"></span><span class="bar"><i style="width:' + Math.max(0, Math.min(100, s[k] || 0)) + '%"></i></span><b>' + stkNum36(s[k], 0) + '</b>';
+    row.querySelector('.l').textContent = l; row.title = l + ': ' + hint; w.appendChild(row);
+  });
+  box.appendChild(w);
+  const sp = r.score_parts || {};
+  ['value', 'quality'].forEach(k => {
+    if (!sp[k] || !sp[k].length) return;
+    const tb = ce('table', 'al35tbl'); tb.innerHTML = '<thead><tr><th>' + k.toUpperCase() + ' PARTS</th><th class="r">FIGURE</th><th class="r">RANK IN SECTOR</th></tr></thead>'; const body = ce('tbody');
+    sp[k].forEach(p => { const tr = ce('tr'); tr.innerHTML = '<td></td><td class="r">' + (p.value == null ? '–' : /yield|equity|assets|backing|debt/.test(p.key) && Math.abs(p.value) < 5 ? stkPct36(p.value, 1) : stkNum36(p.value, 2)) + '</td><td class="r">' + stkNum36(p.rank, 0) + '</td>'; tr.firstChild.textContent = p.label; body.appendChild(tr); });
+    tb.appendChild(body); box.appendChild(tb);
+  });
+  box.appendChild(noteDiv('Each score is 0 to 100 against the other companies; the total is the rank of their average. ' + stkNote36()));
+}
+function stkFair36(box, r) {
+  box.innerHTML = ''; const f = r.fair_value || {}, w = ce('div', 'stk36fair');
+  if (f.low == null) w.appendChild(ce('p', 'dim', 'No fair-value range: fewer than three estimates are available for this company.'));
+  else {
+    const lo = Math.min(f.low, r.price), hi = Math.max(f.high, r.price), pos = x => ((x - lo) / (hi - lo || 1) * 100).toFixed(2) + '%';
+    const bar = ce('div', 'rng');
+    bar.innerHTML = '<span class="band" style="left:' + pos(f.low) + ';width:calc(' + pos(f.high) + ' - ' + pos(f.low) + ')"></span><span class="mid" style="left:' + pos(f.middle) + '"></span><span class="now" style="left:' + pos(r.price) + '"></span>';
+    w.appendChild(bar);
+    const lg = ce('div', 'lg'); lg.innerHTML = '<span>Range <b>' + stkUsd36(f.low) + ' – ' + stkUsd36(f.high) + '</b></span><span>middle <b>' + stkUsd36(f.middle) + '</b></span><span class="nowl">today <b>' + stkUsd36(r.price) + '</b></span><span class="' + stkCls36(f.upside) + '">middle vs today ' + stkSgn36(f.upside, 0) + '</span>';
+    w.appendChild(lg);
+    if (f.estimates && f.estimates.length) {
+      const tb = ce('table', 'al35tbl'); tb.innerHTML = '<thead><tr><th>ESTIMATE, IF VALUED LIKE…</th><th class="r">PRICE</th></tr></thead>'; const body = ce('tbody');
+      f.estimates.forEach(e => { const tr = ce('tr'); tr.innerHTML = '<td></td><td class="r">' + stkUsd36(e.price) + '</td>'; tr.firstChild.textContent = e.basis; body.appendChild(tr); });
+      tb.appendChild(body); w.appendChild(tb);
+    }
+  }
+  // the two texts that must sit next to the range, in full
+  ['Fair value', 'How far to trust this'].forEach(t => { const tx = stkSec36(r, t); if (tx) { const d = ce('div', 'stk36sect'); d.appendChild(ce('b', '', t)); d.appendChild(ce('p', '', tx)); w.appendChild(d); } });
+  box.appendChild(w);
+}
+function stkReportText36(box, r) {
+  box.innerHTML = ''; box.classList.add('ios-long'); const w = ce('div', 'stk36rep');
+  (r.sections || []).forEach(s => { const d = ce('div', 'stk36sect' + (s.title === 'How far to trust this' ? ' warn' : '')); d.appendChild(ce('b', '', s.title)); d.appendChild(ce('p', '', s.text || '')); w.appendChild(d); });
+  if (r.warnings && r.warnings.length) { const d = ce('div', 'stk36sect warn'); d.appendChild(ce('b', '', 'Warnings')); const ul = ce('ul'); r.warnings.forEach(x => ul.appendChild(ce('li', '', x))); d.appendChild(ul); w.appendChild(d); }
+  w.appendChild(ce('div', 'stk36disc', stkDisc36(r)));
+  box.appendChild(w);
+}
+function stkHist36(box, r) {
+  box.innerHTML = ''; const h = r.history || {}, d = h.dates || [];
+  if (d.length < 2) { emptyMsg(box, 'No history.'); return; }
+  const a = ce('div', 'stk36chart'), b = ce('div', 'stk36chart'); box.appendChild(ce('div', 'stk36cl', 'Share price ($)')); box.appendChild(a); box.appendChild(ce('div', 'stk36cl', 'Total score (0-100)')); box.appendChild(b);
+  const pts = k => d.map((x, i) => [x, (h[k] || [])[i]]).filter(p => p[1] != null);
+  requestAnimationFrame(() => {
+    multiLine(a, [{ pts: pts('price'), color: '#ff9f1c', label: 'Price', fill: 'rgba(255,159,28,0.07)' }], { fmt: x => '$' + x.toFixed(0) });
+    multiLine(b, [{ pts: pts('total_score'), color: '#5cb8ff', label: 'Score' }], { fmt: x => x.toFixed(0) });
+  });
+}
+const STK_FIGS36 = [
+  ['Valuation', 'valuation', [['price_to_profit', 'Price / profit', 'x'], ['sector_price_to_profit', 'Sector price / profit', 'x'], ['own_5y_price_to_profit', 'Own 5-year price / profit', 'x'], ['price_to_sales', 'Price / sales', 'x'], ['sector_price_to_sales', 'Sector price / sales', 'x'],
+    ['own_5y_price_to_sales', 'Own 5-year price / sales', 'x'], ['price_to_book', 'Price / book value', 'x'], ['sector_price_to_book', 'Sector price / book', 'x'], ['price_to_free_cash_flow', 'Price / free cash flow', 'x'], ['free_cash_flow_yield', 'Free cash flow yield', '%'], ['dividend_yield', 'Dividend yield', '%'], ['buyback_yield', 'Buyback yield', '%']]],
+  ['Quality', 'quality', [['return_on_equity', 'Return on equity', '%'], ['profit_margin', 'Profit margin', '%'], ['operating_margin', 'Operating margin', '%'], ['gross_margin', 'Gross margin', '%'], ['liabilities_to_assets', 'Liabilities / assets', '%'], ['debt_to_equity', 'Debt / equity', 'x'], ['net_debt', 'Net debt', '$'], ['cash_from_operations_to_profit', 'Cash from operations / profit', 'x']]],
+  ['Growth', 'growth', [['sales_1y', 'Sales, 1 year', '±'], ['sales_3y_per_year', 'Sales, 3 years (a year)', '±'], ['profit_1y', 'Profit, 1 year', '±'], ['profit_3y_per_year', 'Profit, 3 years (a year)', '±']]],
+  ['Share price', 'share_price', [['return_1m', '1 month', '±'], ['return_3m', '3 months', '±'], ['return_6m', '6 months', '±'], ['return_1y', '1 year', '±'], ['return_3y_per_year', '3 years (a year)', '±'], ['return_5y_per_year', '5 years (a year)', '±'], ['vs_index_1y', 'Against the index, 1 year', '±'],
+    ['from_52w_high', 'From 52-week high', '±'], ['high_52w', '52-week high', 'p'], ['low_52w', '52-week low', 'p'], ['swings_1y', 'Swings (volatility), 1 year', '%'], ['worst_fall_5y', 'Worst fall, 5 years', '±'], ['beta', 'Beta (moves with the market)', 'n']]],
+  ['Last 12 months', 'figures_12m', [['sales', 'Sales', '$'], ['profit', 'Profit', '$'], ['operating_profit', 'Operating profit', '$'], ['operating_cash_flow', 'Cash from operations', '$'], ['capital_spending', 'Capital spending', '$'], ['free_cash_flow', 'Free cash flow', '$'], ['dividends', 'Dividends paid', '$'], ['buybacks', 'Share buybacks', '$']]],
+  ['Balance sheet', 'balance_sheet', [['equity', 'Equity', '$'], ['assets', 'Assets', '$'], ['debt', 'Debt', '$'], ['cash', 'Cash', '$'], ['shares', 'Shares', 'c']]]];
+function stkFigs36(box, r) {
+  box.innerHTML = ''; const w = ce('div', 'stk36figs');
+  STK_FIGS36.forEach(([title, key, rows]) => {
+    const o = r[key] || {}; const tb = ce('table', 'al35tbl'); tb.innerHTML = '<thead><tr><th>' + title.toUpperCase() + '</th><th></th></tr></thead>'; const body = ce('tbody');
+    rows.forEach(([k, l, f]) => {
+      const x = o[k]; const val = f === '%' ? stkPct36(x, 1) : f === '±' ? stkSgn36(x, 1) : f === 'x' ? (x == null ? '–' : stkNum36(x, 2) + '×') : f === '$' ? stkBig36(x) : f === 'p' ? stkUsd36(x) : f === 'c' ? (x == null ? '–' : (x / 1e6).toFixed(0) + ' million') : stkNum36(x, 2);
+      const tr = ce('tr'); tr.innerHTML = '<td></td><td class="r ' + (f === '±' ? stkCls36(x) : '') + '">' + val + '</td>'; tr.firstChild.textContent = l; body.appendChild(tr);
+    });
+    tb.appendChild(body); w.appendChild(tb);
+  });
+  box.appendChild(w);
+}
+function stkPeers36(box, r) {
+  box.innerHTML = ''; const ps = r.peers || [];
+  if (!ps.length) { emptyMsg(box, 'No peers listed.'); return; }
+  const tb = ce('table', 'al35tbl'); tb.innerHTML = '<thead><tr><th>PEER</th><th class="r">SCORE</th><th>CALL</th><th class="r">P/E</th><th class="r">MARKET VALUE</th></tr></thead>'; const body = ce('tbody');
+  ps.forEach(p => {
+    const tr = ce('tr'); tr.style.cursor = 'pointer'; tr.title = 'Open the report on ' + p.name; tr.onclick = () => stkOpen36(p.ticker);
+    tr.innerHTML = '<td><b></b> <span class="dim"></span></td><td class="r">' + stkNum36(p.total_score, 0) + '</td><td><span class="callb ' + stkCallCls36(p.call) + '"></span></td><td class="r">' + stkNum36(p.price_to_profit, 1) + '</td><td class="r">' + stkBig36(p.market_value) + '</td>';
+    tr.querySelector('b').textContent = p.ticker; tr.querySelector('.dim').textContent = p.name || ''; tr.querySelector('.callb').textContent = p.call || '–'; body.appendChild(tr);
+  });
+  tb.appendChild(body); box.appendChild(tb);
+}
+
+/* ---------- tabs, commands, DATA CHECK ---------- */
+v33Tab('stocks', 'STOCKS', 'algo', renderStocks36);
+v33Tab('analyst', 'ANALYST', 'stocks', renderAnalyst36);
+v33Cmd(['STOCKS', 'SCORES'], 'Stock model: every S&P 500 company scored, with Buy / Hold / Avoid (STOCKS KEY to set the key)', (raw, up, first, rest) => {
+  if (rest[0] === 'KEY') { stkKeyDialog36(() => { dirty.add('stocks'); show('stocks'); }); return; }
+  if (rest[0] === 'SOURCE') {
+    const to = rest[1] === 'PUBLIC' ? STK36.PUBLIC : rest[1] === 'PRIVATE' ? STK36.PRIVATE : null;
+    if (!to) { toast('Stock data comes from: ' + (stkPrivate36() ? 'your private repository (with the key)' : 'the public copy') + '. Type STOCKS SOURCE PRIVATE or STOCKS SOURCE PUBLIC.'); return; }
+    store.set('stkBase', to); STK36.list = null; STK36.reports = {}; toast('Stock data now comes from ' + (to === STK36.PRIVATE ? 'your private repository' : 'the public copy'));
+  }
+  dirty.add('stocks'); show('stocks');
+});
+v33Cmd(['ANALYST', 'ANALYZE', 'ANALYSE'], 'Analyst report on a company: ANALYST CIGNA or ANALYST CI', async (raw) => {
+  const q = raw.trim().replace(/^\S+\s*/, '');
+  if (!q) { dirty.add('analyst'); show('analyst'); return; }
+  const v = await stkList36(); if (!v) { STK36.cur = null; dirty.add('analyst'); show('analyst'); return; }
+  const f = stkFind36(q);
+  if (f.tk) stkOpen36(f.tk); else if (f.hits.length) { stkOpen36(f.hits[0].ticker); if (f.hits.length > 1) toast('Showing ' + f.hits[0].name + '. Also matching: ' + f.hits.slice(1, 4).map(h => h.name).join(', ')); }
+  else toast('No S&P 500 company matches "' + q + '"');
+});
+if (typeof DC34 !== 'undefined') DC34.push(['Stock research (STOCKS, ANALYST)', 'GitHub (' + (stkPrivate36() ? 'private: binder-algo' : 'public copy') + ')', async () => {
+  STK36.at = 0; const v = await stkList36(true); if (!v) throw new Error(stkMsg36(STK36.err));
+  return v.counts.scored + ' companies scored · prices from ' + v.prices_as_of;
 }]);
 
 /* ===== v3.3 end ===== */

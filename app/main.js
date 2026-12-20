@@ -1,6 +1,6 @@
 // Binder Terminal: standalone Mac app (Electron).
 // Opens the terminal page in its own window and keeps the news feeds fresh.
-const { app, BrowserWindow, shell, net, nativeTheme, ipcMain, Tray, Menu, nativeImage, session } = require('electron');
+const { app, BrowserWindow, shell, net, nativeTheme, ipcMain, Tray, Menu, nativeImage, session, safeStorage } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
@@ -228,6 +228,38 @@ const errOf = e => ({ status: 'error', error: String((e && e.message) || e) });
 ipcMain.handle('binder-update-check', () => updater.check().then(s => (delete s.info, s), errOf));
 ipcMain.handle('binder-update-install', () => updater.install().catch(errOf));
 ipcMain.handle('binder-update-key', (_e, k) => { try { return updater.setKey(k); } catch (e) { return errOf(e); } });
+
+// 3.6: the STOCKS and ANALYST screens read Felix's private research data (repository Felixjb8/binder-algo) with a
+// read-only GitHub key. The key is encrypted with the Mac's Keychain (Electron safeStorage), kept in a file only
+// you can read, never handed to the page, and only ever sent to that one repository on GitHub.
+const DATA_KEY_FILE = path.join(SUPPORT, 'app', 'data-key.enc');
+const PRIVATE_PREFIX = '/repos/Felixjb8/binder-algo/contents/';
+function dataKey() {
+  try { const buf = fs.readFileSync(DATA_KEY_FILE); return safeStorage.isEncryptionAvailable() ? safeStorage.decryptString(buf) : ''; } catch (e) { return ''; }
+}
+ipcMain.handle('binder-data-key', (_e, k) => {
+  const v = String(k || '').trim();
+  if (!v) { try { fs.unlinkSync(DATA_KEY_FILE); } catch (e) {} return 'removed'; }
+  if (!/^[A-Za-z0-9_]{20,255}$/.test(v)) return { status: 'error', error: 'that does not look like a GitHub key' };
+  if (!safeStorage.isEncryptionAvailable()) return { status: 'error', error: 'the Mac Keychain is not available, so the key cannot be stored safely' };
+  fs.mkdirSync(path.dirname(DATA_KEY_FILE), { recursive: true });
+  fs.writeFileSync(DATA_KEY_FILE, safeStorage.encryptString(v), { mode: 0o600 }); fs.chmodSync(DATA_KEY_FILE, 0o600);
+  return 'saved';
+});
+ipcMain.handle('binder-data-key-status', () => !!dataKey());
+ipcMain.handle('binder-private-get', async (_e, url) => {
+  let u; try { u = new URL(String(url)); } catch (e) { throw new Error('bad url'); }
+  if (u.protocol !== 'https:' || u.hostname !== 'api.github.com' || !u.pathname.startsWith(PRIVATE_PREFIX) || /\.\./.test(u.pathname)) throw new Error('not the private research repository');
+  const k = dataKey(); if (!k) throw new Error('no-key');
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const r = await net.fetch(u.href, { headers: { 'User-Agent': APP_UA, Authorization: 'Bearer ' + k, Accept: 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28' }, signal: ctl.signal, cache: 'no-store' });
+    if (r.status === 401 || r.status === 403) throw new Error('key-rejected');
+    if (r.status === 404) throw new Error('not-found');
+    if (!r.ok) throw new Error('http ' + r.status);
+    return await r.text();
+  } finally { clearTimeout(timer); }
+});
 function updateCheckAuto() {
   updater.check().then(s => { if (s.status === 'available' || s.status === 'installer') { delete s.info; BrowserWindow.getAllWindows().forEach(w => w.webContents.send('binder-update', s)); } }).catch(() => {});
 }
