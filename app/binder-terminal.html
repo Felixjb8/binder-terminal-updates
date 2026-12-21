@@ -865,6 +865,13 @@ html.ios #ac37 .box{max-height:86vh}
 html.ios #ac37 .q37{font-size:16px}
 html.ios #ac37 .ft .btn{height:34px}
 body.ios #iosmenu .mhead button.ask37m{color:#000;background:var(--amber);border-color:var(--amber)}
+/* 3.7.1 chart hover: the details while hovering stay on one line (they used to wrap, the chart shrank and redrew: "twitching") */
+.bc34.hov .bc34-h{flex-wrap:nowrap;white-space:nowrap}
+.bc34.hov .bc34-h .bc34-x{display:none}
+.bc34.hov .bc34-h > span{flex:none}
+.bc34.hov .bc34-h .bc34-n{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bc34.hov .bc34-h .bc34-l{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html.ios .i34-chg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ===== v3.3 css end ===== */
 </style>
@@ -9496,7 +9503,7 @@ function bchart34(el, cfg, kind) {
   const ch = { el, root, head, bar, plot, o, data: null, cmp: [], hover: null, at: 0 };
   root._ch34 = ch; charts34.add(ch);
   toolbar34(ch); load34(ch);
-  new ResizeObserver(() => { if (ch.data) requestAnimationFrame(() => draw34(ch)); }).observe(plot);
+  new ResizeObserver(() => { if (ch.data) requestAnimationFrame(() => resized34(ch)); }).observe(plot);
   return ch;
 }
 function toolbar34(ch) {
@@ -9548,6 +9555,12 @@ function head34(ch, i) {
   h.appendChild(ce('span', 'bc34-l', lab));
   if (i != null && ch.o.style !== 'line' && ch.o.style !== 'area' && b.h !== b.l) h.appendChild(ce('span', 'bc34-l', 'O ' + px34(b.o) + ' H ' + px34(b.h) + ' L ' + px34(b.l)));
   if (i == null && last && ch.o.range !== '1D' && d.meta.price != null && Math.abs(d.meta.price - last.c) / last.c > 0.0005 && d.meta.type !== 'CUSTOM' && d.meta.exchange !== 'FRED') { /* daily bars lag the live price */ }
+}
+// 3.7.1: redraw only when the drawing area really changed (sub-pixel changes made the chart redraw under the mouse)
+function resized34(ch) {
+  const g = ch.geo, w = Math.max(120, Math.round(ch.plot.clientWidth)), h = Math.max(80, Math.round(ch.plot.clientHeight));
+  if (g && g.W === w && g.H === h && ch.plot.querySelector('svg')) return;
+  draw34(ch);
 }
 function draw34(ch) {
   const d = ch.data, o = ch.o; if (!d) return;
@@ -9656,6 +9669,9 @@ function draw34(ch) {
 // crosshair: mouse on the Mac, finger on the iPhone (sideways drag; the page still scrolls up and down)
 function hover34(ch) {
   const s = ch.plot.querySelector('svg'), g = s && s.querySelector('.bc34-x'); if (!g) return;
+  // 3.7.1: the line above the chart keeps its height while you hover (it used to grow a line for the date and
+  // open/high/low, which shrank the chart, which redrew it under the mouse: the "twitching")
+  const lock = on => { const h = ch.head; if (on) { const hh = h.getBoundingClientRect().height; if (!h.style.height && hh) h.style.height = hh + 'px'; } else h.style.height = ''; };
   const show = ev => { const gm = ch.geo, r = s.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
     if (x < 0 || x > gm.W - gm.R) { hide(); return; }
     const i = Math.max(0, Math.min(gm.n - 1, Math.floor(x / gm.bw))), cx = gm.X(i), b = ch.data.bars[i];
@@ -9664,8 +9680,8 @@ function hover34(ch) {
     if (y > gm.T && y < gm.T + gm.mainH) { const pv = gm.hi - (y - gm.T) / gm.mainH * (gm.hi - gm.lo); t += '<line x1="0" x2="' + (gm.W - gm.R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#8a8a8a" stroke-dasharray="3 3"/>';
       if (gm.R > 10) t += '<rect x="' + (gm.W - gm.R + 1) + '" y="' + (y - 8).toFixed(1) + '" width="' + (gm.R - 2) + '" height="16" fill="#333"/><text x="' + (gm.W - gm.R + 6) + '" y="' + (y + 3.6).toFixed(1) + '" fill="#fff" font-size="10.5">' + (gm.pct ? pv.toFixed(1) + '%' : px34(pv)) + '</text>'; }
     t += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3.5" fill="' + C34.amber + '" stroke="#000"/>';
-    g.innerHTML = t; head34(ch, i); ch.root.classList.add('hov'); if (ch.onHover) ch.onHover(i); };
-  const hide = () => { g.innerHTML = ''; head34(ch, null); ch.root.classList.remove('hov'); if (ch.onHover) ch.onHover(null); };
+    g.innerHTML = t; lock(true); ch.root.classList.add('hov'); head34(ch, i); if (ch.onHover) ch.onHover(i); };
+  const hide = () => { g.innerHTML = ''; head34(ch, null); ch.root.classList.remove('hov'); lock(false); if (ch.onHover) ch.onHover(null); };
   s.addEventListener('pointermove', show); s.addEventListener('pointerdown', show); s.addEventListener('pointerleave', hide); s.addEventListener('pointercancel', hide);
   s.addEventListener('pointerup', ev => { if (ev.pointerType !== 'mouse') hide(); });
 }
@@ -9676,7 +9692,7 @@ function mini34(el, sym, range) {
   const head = ce('div', 'bc34-h'), plot = ce('div', 'bc34-p'); root.append(head, plot); el.appendChild(root);
   const ch = { el, root, head, bar: ce('div'), plot, o: { sym, compare: [], range: range || '1D', style: 'area', studies: new Set(), big: false, eth: state.eth !== false, toolbar: false, ranges: false, kind: 'mini' }, data: null, cmp: [] };
   root._ch34 = ch; charts34.add(ch); root.style.cursor = 'pointer'; root.onclick = () => setSym(sym);
-  load34(ch); new ResizeObserver(() => { if (ch.data) requestAnimationFrame(() => draw34(ch)); }).observe(plot);
+  load34(ch); new ResizeObserver(() => { if (ch.data) requestAnimationFrame(() => resized34(ch)); }).observe(plot);
   return ch;
 }
 // intraday charts on screen refresh every minute
