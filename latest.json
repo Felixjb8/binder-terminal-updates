@@ -1,27 +1,26 @@
 {
-  "version": "3.6.0",
-  "date": "2026-12-20",
+  "version": "3.7.0",
+  "date": "2026-12-21",
   "engine": "44.9.2",
   "notes": [
-    "New STOCKS screen: every S&P 500 company scored on value, quality, momentum and low risk, with the stock model's call and its test results",
-    "New ANALYST screen: a full report on one company (type ANALYST CIGNA)",
-    "Needs a read-only GitHub key once (STOCKS KEY); it is kept in your Mac Keychain"
+    "New ASK CLAUDE button (bottom bar, ANALYST screen, or type ASK): sends the figures on screen to Claude and opens it with your question filled in",
+    "Free: your own Claude subscription answers, no key needed; nothing leaves Binder until you press OPEN IN CLAUDE"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "f4a2a7f61be6950ce85edb1813ec35c7571ebb5d7821c35ce5554ad9eb2164ec",
-      "size": 1838075
+      "sha256": "1a665be6ae1ac265e10da245e288db6ee3741758d77ccac18185289c468f551e",
+      "size": 1854866
     },
     "main.js": {
       "sha256": "93c276eb51187415966443397f526bbdf3d58424dd1d1b19a814bd50129fce4c",
       "size": 22303
     },
     "preload.js": {
-      "sha256": "8627be958308c0d357ea0366599e7c03a3ed9694e22e8b5810bf82c579cba0d5",
+      "sha256": "0d25707ded5fe0879eb64a0cdd0e932cd400d9d417cb5848cfe31932f30c8954",
       "size": 1800
     },
     "package.json": {
-      "sha256": "e57cc17c55e8b2e9f1529f428c0ab507ff8ac0372d34b76392ab6ec31c652684",
+      "sha256": "6e748e3fcc89da5b6d90ba659e41ec459e1e0daa7dc5e7afcff5f27483aad938",
       "size": 184
     },
     "feeds.txt": {

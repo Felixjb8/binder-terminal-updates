@@ -840,6 +840,31 @@ html.ios .stk36tbl .sc,html.ios .stk36tbl .sec,html.ios .stk36tbl th:nth-child(4
 html.ios .stk36q{min-width:0;flex:1}
 html.ios .stk36head .nm{font-size:24px}
 .stk36scroll{overflow-x:auto}
+/* v3.7 Ask Claude (free: opens Claude with the screen's figures) */
+#status .ask37{cursor:pointer;color:var(--amber);border:1px solid var(--amber);padding:0 8px;font-weight:700;letter-spacing:.06em;height:16px;display:flex;align-items:center}
+#status .ask37:hover{background:var(--amber);color:#000}
+.ph .btn.ask37b{color:var(--amber);border-color:var(--amber);font-weight:700;margin-left:6px}
+.ph .btn.ask37b:hover{background:var(--amber);color:#000}
+#ac37{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:46;padding:16px}
+#ac37.on{display:flex}
+#ac37 .box{background:#070707;border:1px solid var(--amber);max-width:760px;width:100%;max-height:90vh;display:flex;flex-direction:column}
+#ac37 .hd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+#ac37 .hd b{color:var(--amber);letter-spacing:.08em}
+#ac37 .hd .dim{margin-right:auto}
+#ac37 .bd{padding:12px 16px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#ac37 .pre37{display:flex;gap:6px;flex-wrap:wrap}
+#ac37 .pre37 .btn{height:22px;font-size:11px}
+#ac37 .q37{width:100%;background:#000;border:1px solid var(--amber-dim);color:var(--txt);padding:8px;font:inherit;font-size:13px;resize:vertical;box-sizing:border-box}
+#ac37 .q37:focus{outline:0;border-color:var(--amber)}
+#ac37 .lbl37{color:var(--amber);font-size:10px;letter-spacing:.1em;margin-top:4px}
+#ac37 .ctx37{margin:0;background:#000;border:1px solid var(--line);padding:8px;font-size:10.5px;line-height:1.45;color:var(--dim);max-height:260px;overflow:auto;white-space:pre-wrap}
+#ac37 .ft{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line)}
+#ac37 .ft .note37{margin-right:auto;font-size:10.5px}
+#ac37 .ft .btn{height:26px;font-size:11px;padding:0 12px}
+html.ios #ac37 .box{max-height:86vh}
+html.ios #ac37 .q37{font-size:16px}
+html.ios #ac37 .ft .btn{height:34px}
+body.ios #iosmenu .mhead button.ask37m{color:#000;background:var(--amber);border-color:var(--amber)}
 
 /* ===== v3.3 css end ===== */
 </style>
@@ -10832,12 +10857,13 @@ function renderAnalyst36() {
   inp.addEventListener('input', () => { sug.innerHTML = ''; stkFind36(inp.value).hits.slice(0, 6).forEach(h => { const b = ce('button', 'btn', h.ticker + ' · ' + h.name); b.onclick = () => stkOpen36(h.ticker); sug.appendChild(b); }); });
   headH.appendChild(inp); headH.appendChild(sug);
   const kb = cbtn(headH, 'KEY', false, () => stkKeyDialog36(renderAnalyst36), 'The key for your private research data'); kb.style.marginLeft = 'auto';
+  if (typeof acDialog37 === 'function') { const ab = cbtn(headH, '✦ ASK CLAUDE', false, () => acDialog37(), 'Ask Claude for an in-depth analysis of this company (free: uses your own Claude subscription)'); ab.classList.add('ask37b'); }
   P.forEach(([b]) => emptyMsg(b, 'Loading…'));
   stkList36().then(async v => {
     if (!v) { stkBlocked36(head, renderAnalyst36); P.slice(1).forEach(([b]) => emptyMsg(b, '')); return; }
     let tk = STK36.cur || store.get('stkCur', '');
     if (!tk || !v.stocks.some(s => s.ticker === tk)) { tk = ''; emptyMsg(head, 'Type a company or ticker above (for example Cigna), or click a company on the STOCKS screen.'); P.slice(1).forEach(([b]) => emptyMsg(b, '')); setTimeout(() => inp.focus(), 50); return; }
-    let r; try { r = await stkReport36(tk); } catch (e) { STK36.err = stkErr36(e); if (/no-key|key-rejected/.test(STK36.err)) stkBlocked36(head, renderAnalyst36); else emptyMsg(head, 'The report on ' + tk + ' could not be loaded: ' + stkMsg36(STK36.err) + '.'); P.slice(1).forEach(([b]) => emptyMsg(b, '')); return; }
+    let r; try { r = await stkReport36(tk); } catch (e) { STK36.err = stkErr36(e); if (/no-key|key-rejected/.test(STK36.err)) stkBlocked36(head, renderAnalyst36); else if (STK36.err === 'not-found') { STK36.err = null; emptyMsg(head, 'There is no report on ' + tk + ' in the research data right now: the list of S&P 500 companies may have changed since Binder loaded it. Press ↻ on STOCKS, or try again later.'); } else emptyMsg(head, 'The report on ' + tk + ' could not be loaded: ' + stkMsg36(STK36.err) + '.'); P.slice(1).forEach(([b]) => emptyMsg(b, '')); return; }
     stkHead36(head, r); stkScores36(sc, r); stkFair36(fv, r); stkReportText36(rep, r); stkHist36(hist, r); stkFigs36(fig, r); stkPeers36(peer, r);
   });
 }
@@ -10969,6 +10995,153 @@ if (typeof DC34 !== 'undefined') DC34.push(['Stock research (STOCKS, ANALYST)', 
   STK36.at = 0; const v = await stkList36(true); if (!v) throw new Error(stkMsg36(STK36.err));
   return v.counts.scored + ' companies scored · prices from ' + v.prices_as_of;
 }]);
+
+/* ================= v3.7: Ask Claude, the free way ================= */
+// The ✦ ASK CLAUDE button (bottom bar on every screen, the ANALYST header, or typing ASK / ASK <question>) gathers
+// what is on the screen: on ANALYST the company's whole report, elsewhere the figures in the visible panels. It puts
+// them into a question, copies it and opens Claude (Mac: your browser at claude.ai; iPhone: the Claude app or Safari)
+// with the question filled in. Felix's own Claude subscription answers it, so it costs nothing and needs no key.
+// Nothing leaves Binder until OPEN IN CLAUDE is pressed. (Felix asked for this on 2026-12-21.)
+const AC37 = {
+  urlMax: 7000,   // longer questions go by the clipboard: a very long web address can be refused
+  general: [['EXPLAIN', 'Explain what this screen is telling me, in plain words. What stands out?'],
+    ['WHY MOVING', 'Why is this moving today? Use the news and prices shown.'],
+    ['RISKS', 'What are the main risks here, and what should I watch next?'],
+    ['BULL / BEAR', 'Give me the bull case and the bear case in a few points each.']],
+  company: [['IN-DEPTH', 'Give me an in-depth analysis of this company.'],
+    ['BULL / BEAR', 'Give me the bull case and the bear case for this company, a few strong points each.'],
+    ['RISKS', 'What are the biggest risks for this company and its shares, and what would change your view?'],
+    ['VS PEERS', 'Compare this company with its peers listed below: who is stronger, cheaper or riskier, and why?']],
+};
+const acNames37 = () => Object.fromEntries($$('#tabs button').map(b => [b.dataset.s, b.textContent.trim().replace(/^F\d+\s*/, '')]));
+// "NEXT EARNINGS" followed by "24 Feb 2027" becomes "NEXT EARNINGS: 24 Feb 2027"
+function acPairs37(lines) {
+  const out = [], cap = t => /[A-Z]{2}/.test(t) && !/[a-z·]/.test(t) && t.length < 40;
+  for (let i = 0; i < lines.length; i++) { const a = lines[i], b = lines[i + 1]; if (b != null && cap(a) && /[\da-z]/.test(b) && !cap(b)) { out.push(a + ': ' + b); i++; } else out.push(a); }
+  return out;
+}
+// the figures in the panels you can see on the current screen (buttons and inputs left out)
+function acScreenText37(max) {
+  const sec = $('#s-' + state.screen); if (!sec) return '';
+  const out = [];
+  sec.querySelectorAll('.panel').forEach(p => {
+    if (!p.offsetParent) return;
+    const head = p.querySelector('.ph'), src = p.querySelector('.pb') || p;
+    const title = head ? ((head.childNodes[0] && head.childNodes[0].textContent) || head.textContent).trim() : '';
+    const body = src.cloneNode(true); body.querySelectorAll('button, select, input, textarea, .btn, script, style, svg, canvas').forEach(x => x.remove());
+    body.style.cssText = 'position:fixed;left:-99999px;top:0;width:' + Math.max(300, p.clientWidth) + 'px'; document.body.appendChild(body);
+    let rows = [];
+    body.querySelectorAll('tr').forEach(tr => { const cells = [...tr.children].map(c => c.innerText.trim()).filter(Boolean); if (cells.length) rows.push(cells.join(' | ')); });
+    if (!rows.length) rows = acPairs37((body.innerText || '').split('\n').map(s => s.trim()).filter(Boolean));
+    body.remove();
+    if (rows.length) out.push('## ' + (title || 'Panel') + '\n' + rows.slice(0, 25).join('\n'));
+  });
+  // screens laid out without panels (the iPhone home screen): take the visible text of the whole screen
+  if (!out.length) {
+    const body = sec.cloneNode(true); body.querySelectorAll('button, select, input, textarea, .btn, script, style, svg, canvas, nav').forEach(x => x.remove());
+    body.style.cssText = 'position:fixed;left:-99999px;top:0;display:block;width:' + Math.max(320, sec.clientWidth) + 'px'; document.body.appendChild(body);
+    const lines = acPairs37((body.innerText || '').split('\n').map(x => x.trim()).filter(Boolean)); body.remove();
+    if (lines.length) out.push(lines.join('\n'));
+  }
+  let t = out.join('\n\n'); if (t.length > max) t = t.slice(0, max) + '\n…(cut to fit)';
+  return t;
+}
+// a company report from the ANALYST screen, written out for Claude
+function acReport37(r) {
+  const f = r.fair_value || {}, s = r.scores || {}, v = r.valuation || {}, q = r.quality || {}, g = r.growth || {}, sp = r.share_price || {}, m = r.figures_12m || {}, b = r.balance_sheet || {};
+  const L = [];
+  L.push('Company: ' + r.name + ' (' + r.ticker + '), ' + [r.sector, r.sub_industry].filter(Boolean).join(' · ') + '. Price ' + stkUsd36(r.price) + ', market value ' + stkBig36(r.market_value) + '.');
+  L.push('Prices as of ' + stkDate36(r.as_of) + '; latest accounts to ' + stkDate36(r.accounts_to) + (r.accounts_filed ? ', filed ' + stkDate36(r.accounts_filed) : '') + '.');
+  L.push('Model call: ' + (r.call || 'No call') + ', total score ' + stkNum36(r.total_score, 0) + '/100' + (r.rank ? ' (number ' + r.rank + ' of ' + r.ranked + ' in the S&P 500' + (r.sector_rank ? ', ' + r.sector_rank + ' of ' + r.sector_size + ' in its sector' : '') + ')' : '') + '.');
+  L.push('Scores, 0-100 against the other S&P 500 companies: value ' + stkNum36(s.value, 0) + ', quality ' + stkNum36(s.quality, 0) + ', momentum ' + stkNum36(s.momentum, 0) + ', low risk ' + stkNum36(s.low_risk, 0) + '.');
+  if (f.low != null) L.push('Fair-value range (a statement about valuation, not a forecast): ' + stkUsd36(f.low) + ' to ' + stkUsd36(f.high) + ', middle ' + stkUsd36(f.middle) + ' (' + stkSgn36(f.upside, 0) + ' against today).');
+  (r.sections || []).forEach(x => { if (x.text) L.push(x.title + ': ' + x.text); });
+  const kv = (label, list) => { const parts = list.filter(([, x]) => x != null && x !== '–').map(([k, x]) => k + ' ' + x); if (parts.length) L.push(label + ': ' + parts.join('; ') + '.'); };
+  kv('Valuation', [['P/E', stkNum36(v.price_to_profit, 1)], ['sector P/E', stkNum36(v.sector_price_to_profit, 1)], ['own 5-year P/E', stkNum36(v.own_5y_price_to_profit, 1)], ['price/sales', stkNum36(v.price_to_sales, 2)], ['price/book', stkNum36(v.price_to_book, 2)],
+    ['dividend yield', stkPct36(v.dividend_yield)], ['buyback yield', stkPct36(v.buyback_yield)], ['free cash flow yield', stkPct36(v.free_cash_flow_yield)]]);
+  kv('Quality', [['return on equity', stkPct36(q.return_on_equity)], ['profit margin', stkPct36(q.profit_margin)], ['operating margin', stkPct36(q.operating_margin)], ['gross margin', stkPct36(q.gross_margin)], ['debt/equity', stkNum36(q.debt_to_equity, 2)], ['net debt', stkBig36(q.net_debt)]]);
+  kv('Growth', [['sales 1y', stkSgn36(g.sales_1y)], ['sales 3y a year', stkSgn36(g.sales_3y_per_year)], ['profit 1y', stkSgn36(g.profit_1y)], ['profit 3y a year', stkSgn36(g.profit_3y_per_year)]]);
+  kv('Share price', [['1 month', stkSgn36(sp.return_1m)], ['1 year', stkSgn36(sp.return_1y)], ['vs index 1y', stkSgn36(sp.vs_index_1y)], ['from 52-week high', stkSgn36(sp.from_52w_high)], ['worst fall 5y', stkSgn36(sp.worst_fall_5y)], ['beta', stkNum36(sp.beta, 2)]]);
+  kv('Last 12 months', [['sales', stkBig36(m.sales)], ['profit', stkBig36(m.profit)], ['operating cash flow', stkBig36(m.operating_cash_flow)], ['free cash flow', stkBig36(m.free_cash_flow)], ['dividends', stkBig36(m.dividends)], ['buybacks', stkBig36(m.buybacks)]]);
+  kv('Balance sheet', [['equity', stkBig36(b.equity)], ['debt', stkBig36(b.debt)], ['cash', stkBig36(b.cash)]]);
+  if (r.peers && r.peers.length) L.push('Peers: ' + r.peers.map(p => p.name + ' (' + p.ticker + ') score ' + stkNum36(p.total_score, 0) + ', ' + (p.call || 'no call') + ', P/E ' + stkNum36(p.price_to_profit, 1)).join('; ') + '.');
+  if (r.warnings && r.warnings.length) L.push('Data warnings: ' + r.warnings.join(' '));
+  return L.join('\n');
+}
+// the current security is named only where the screen is about it (on the iPhone the home screen is not)
+const acSymShown37 = () => !!state.sym && (state.screen === 'equity' || (state.screen === 'dash' && !document.documentElement.classList.contains('ios')));
+// what Claude gets: the question, the context and the data
+function acContext37() {
+  const names = acNames37(), when = new Date().toLocaleString('en-GB', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' });
+  const rep = state.screen === 'analyst' && typeof STK36 !== 'undefined' && STK36.cur && STK36.reports[STK36.cur] && STK36.reports[STK36.cur].v;
+  if (rep) return {
+    label: 'ANALYST · ' + rep.ticker, presets: AC37.company, company: rep.name + ' (' + rep.ticker + ')',
+    data: acReport37(rep),
+    intro: 'Context: below is the research report on this company from my own Binder Terminal app, made from public data (SEC filings, Yahoo prices). Use these figures and add what you know: the business, its competitive position, risks, recent news and what the market may be missing. ' +
+      'Important: the Buy/Hold/Avoid call and the fair-value range come from a simple rule-based scoring model that FAILED its own test on 2019-2026 data (its fair-value range did no better than a coin flip). Treat them as a summary of the figures, not as a signal.',
+  };
+  return {
+    label: (names[state.screen] || state.screen) + (acSymShown37() ? ' · ' + short(state.sym) : ''), presets: AC37.general,
+    data: acScreenText37(5000),
+    intro: 'Context: this is from my Binder Terminal market screen "' + (names[state.screen] || state.screen) + '"' + (acSymShown37() ? ', current security ' + short(state.sym) : '') + ', ' + when + ' Berlin time. Prices may be delayed.',
+  };
+}
+function acPrompt37(question, ctx) {
+  return question + '\n\n' + ctx.intro + '\n\n' + (ctx.data || '(this screen has no figures to send)') + '\n\nAnswer in plain language. This is for my own research, not a request for personal investment advice.';
+}
+function acDialog37(q) {
+  let d = $('#ac37');
+  if (!d) {
+    d = ce('div'); d.id = 'ac37'; d.setAttribute('role', 'dialog');
+    d.innerHTML = '<div class="box"><div class="hd"><b>✦ ASK CLAUDE</b><span class="dim" data-k="ctx"></span><button class="btn" data-k="x">✕</button></div>' +
+      '<div class="bd"><div class="pre37"></div><textarea class="q37" rows="2" spellcheck="false"></textarea>' +
+      '<div class="lbl37">WHAT CLAUDE WILL SEE <span class="dim">(nothing leaves Binder until you press OPEN IN CLAUDE)</span></div><pre class="ctx37"></pre></div>' +
+      '<div class="ft"><span class="dim note37">Uses your own Claude subscription · free</span></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || (e.target.dataset && e.target.dataset.k === 'x')) d.classList.remove('on'); });
+    d.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') d.classList.remove('on'); });
+  }
+  const ctx = acContext37();
+  const ta = d.querySelector('.q37'), pre = d.querySelector('.ctx37'), ps = d.querySelector('.pre37'), ft = d.querySelector('.ft');
+  d.querySelector('[data-k="ctx"]').textContent = ctx.label;
+  const fill = t => ctx.company ? t.replace('this company', ctx.company) : t;   // "…analysis of Cigna (CI)."
+  ps.innerHTML = '';
+  ctx.presets.forEach(([lbl, txt], i) => { const b = ce('button', 'btn' + (!q && !i ? ' on' : ''), lbl); b.onclick = () => { ta.value = fill(txt); ps.querySelectorAll('.btn').forEach(x => x.classList.toggle('on', x === b)); ta.focus(); }; ps.appendChild(b); });
+  ta.value = q || fill(ctx.presets[0][1]);
+  pre.textContent = ctx.intro + '\n\n' + (ctx.data || '(this screen has no figures to send)');
+  ft.querySelectorAll('button').forEach(b => b.remove());
+  const btn = (t, cls, fn) => { const b = ce('button', 'btn' + (cls ? ' ' + cls : ''), t); b.onclick = fn; ft.appendChild(b); return b; };
+  btn('COPY ONLY', '', () => { acCopy37(acPrompt37(ta.value.trim(), ctx)); toast('Copied: paste it into Claude'); });
+  btn('OPEN IN CLAUDE ↗', 'on', () => { acSend37(ta.value.trim(), ctx); d.classList.remove('on'); });
+  d.classList.add('on'); setTimeout(() => { ta.focus(); ta.select(); }, 50);
+}
+function acCopy37(t) { try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(() => fallbackCopy34(t, () => {})); else fallbackCopy34(t, () => {}); } catch (e) { fallbackCopy34(t, () => {}); } }
+function acSend37(question, ctx) {
+  const full = acPrompt37(question, ctx); acCopy37(full);
+  const long = encodeURIComponent(full).length > AC37.urlMax;
+  const ask = long ? question + '\n\n(The figures from my Binder Terminal app follow: I will paste them next.)' : full;
+  const url = 'https://claude.ai/new?q=' + encodeURIComponent(ask);
+  if (window.binder && window.binder.openOut) window.binder.openOut(url).catch(() => window.binder.open && window.binder.open(url));
+  else window.open(url, '_blank');
+  toast(long ? 'Opened Claude with your question. The figures are on your clipboard: paste them in (' + (window.binder && window.binder.ios ? 'tap and hold, Paste' : '⌘V') + ').'
+    : 'Opened Claude with your question and the figures filled in (also on your clipboard, in case you need to paste them).');
+}
+// the button in the bottom bar (every screen)
+(function () {
+  const st = $('#status'); if (!st || $('#ask37')) return;
+  const el = ce('span', 'it ask37', '✦ ASK CLAUDE'); el.id = 'ask37'; el.title = 'Ask Claude about this screen (free: uses your own Claude subscription)'; el.onclick = () => acDialog37();
+  st.insertBefore(el, st.firstChild);
+})();
+// iPhone: the bottom bar is hidden there, so the button also sits at the top of the ALL SCREENS menu
+(function addIosButton37(n) {
+  if (!document.body.classList.contains('ios') && !document.documentElement.classList.contains('ios')) { if (n < 40) setTimeout(() => addIosButton37(n + 1), 250); return; }
+  const h = document.querySelector('#iosmenu .mhead'); if (!h) { if (n < 40) setTimeout(() => addIosButton37(n + 1), 250); return; }
+  if (h.querySelector('.ask37m')) return;
+  const close = h.querySelector('button'), b = document.createElement('button'); b.className = 'ask37m'; b.textContent = '✦ ASK CLAUDE';
+  b.onclick = () => { if (typeof iosMenu === 'function') iosMenu(false); setTimeout(() => acDialog37(), 320); };
+  h.insertBefore(b, close); if (close) close.style.marginLeft = '8px';
+})(0);
+v33Cmd(['ASK', 'CLAUDE'], 'Ask Claude about what is on screen, free (ASK why is it down?)', raw => { const q = raw.trim().replace(/^\S+\s*/, ''); acDialog37(q || ''); });
 
 /* ===== v3.3 end ===== */
 (function () { const f = $('#eq-fns'); FUNCS.forEach(([k, d]) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = k; b.title = d; b.onclick = () => setFn(null, k); f.appendChild(b); }); })();
