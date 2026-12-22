@@ -1,25 +1,27 @@
 {
-  "version": "3.7.1",
-  "date": "2026-12-21",
+  "version": "3.7.2",
+  "date": "2026-12-22",
   "engine": "44.9.2",
   "notes": [
-    "Charts no longer twitch or jump when you move the mouse over them (home page and stock pages)."
+    "Every screen checked by eye: cut-off columns, hidden forms and crowded panels fixed",
+    "STOCKS, ENERGY and SHIPPING tables now show all their columns",
+    "Small windows: panels stack at full width instead of being squashed"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "e2536e381febaefea94ba63319c264f5ed1c8ee2d7e2ddfde255cb34f7b5e9a3",
-      "size": 1856165
+      "sha256": "8409f91c350e7ae66f13f87f73f93f208bd1ff94a11592035feec7c17bf1fe48",
+      "size": 1866608
     },
     "main.js": {
       "sha256": "93c276eb51187415966443397f526bbdf3d58424dd1d1b19a814bd50129fce4c",
       "size": 22303
     },
     "preload.js": {
-      "sha256": "3115d90506de7588f8e32b45cd983972fb8064bbde6d799f05cebd9ac7b2cd2f",
+      "sha256": "f8a829593578b226512b550a8bb225b15c93d97d5917759c41c0c2d7920a5bff",
       "size": 1800
     },
     "package.json": {
-      "sha256": "e3b29377582ab60b135ed68982c7d73a82170ab15392d1311ed76a647c6bdda1",
+      "sha256": "b6f978fcfa6707a4d21a15a61faac745b3d147832415f83aaf04566dcb0dd02a",
       "size": 184
     },
     "feeds.txt": {
