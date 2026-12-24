@@ -1,7 +1,7 @@
 {
   "name": "binder-terminal",
   "productName": "Binder Terminal",
-  "version": "3.7.3",
+  "version": "3.7.4",
   "description": "Binder Terminal: markets, news, FX, bonds and crypto",
   "main": "main.js"
 }

@@ -1167,7 +1167,7 @@ html:not(.ios) #eq-info .in34>.in34-e.ss38{grid-column:1/3;margin-top:9px}html:n
     <b>BTC · ETH · SOL</b><span>Crypto</span>
     <b>GOLD · OIL · BRENT</b><span>Commodities (also SILVER, NATGAS, COPPER)</span>
     <b>US2Y · US10Y · US30Y</b><span>Treasury yields (also 2S10S spread, BUND, GILT, TLT)</span>
-    <b>SPX · NDX · DOW</b><span>Indices (also RUT, VIX, DAX, FTSE, CAC, STOXX, NIKKEI, HSI, DXY, US10Y)</span>
+    <b>SPX · NDX · DOW</b><span>Indices (also RUT, SOX, VIX, DAX, FTSE, CAC, STOXX, NIKKEI, HSI, DXY, US10Y)</span>
     <h4>WATCHLIST</h4>
     <b>ADD TSLA</b><span>Add to your watchlist (saved on this computer). Add many at once: ADD AAPL, MSFT, NVDA</span>
     <b>DEL TSLA</b><span>Remove from your watchlist</span>
@@ -1318,7 +1318,7 @@ const chartCfg = (symbol, extra) => Object.assign({
 }, extra || {});
 
 const OVERVIEW_TABS = [
-  { title: 'US', symbols: [['FOREXCOM:SPXUSD', 'S&P 500'], ['FOREXCOM:NSXUSD', 'Nasdaq 100'], ['FOREXCOM:DJI', 'Dow 30'], ['CAPITALCOM:DXY', 'US Dollar Index'], ['FOREXCOM:US2000', 'Russell 2000'], ['CAPITALCOM:VIX', 'VIX Volatility'], ['FRED:DGS10', 'US 10Y Yield (daily)']] },
+  { title: 'US', symbols: [['FOREXCOM:SPXUSD', 'S&P 500'], ['FOREXCOM:NSXUSD', 'Nasdaq 100'], ['FOREXCOM:DJI', 'Dow 30'], ['CAPITALCOM:DXY', 'US Dollar Index'], ['FOREXCOM:US2000', 'Russell 2000'], ['NASDAQ:SOX', 'Phila. Semi'], ['CAPITALCOM:VIX', 'VIX Volatility'], ['FRED:DGS10', 'US 10Y Yield (daily)']] },
   { title: 'Europe', symbols: [['PEPPERSTONE:GER40', 'DAX'], ['FOREXCOM:UKXGBP', 'FTSE 100'], ['PEPPERSTONE:FRA40', 'CAC 40'], ['PEPPERSTONE:EUSTX50', 'Euro Stoxx 50'], ['PEPPERSTONE:SPA35', 'IBEX 35'], ['PEPPERSTONE:SWI20', 'SMI (Swiss)'], ['PEPPERSTONE:NETH25', 'AEX (Dutch)'], ['OANDA:DE10YBEUR', 'Bund 10Y (price)'], ['OANDA:UK10YBGBP', 'Gilt 10Y (price)']] },
   { title: 'Asia', symbols: [['PEPPERSTONE:JPN225', 'Nikkei 225'], ['PEPPERSTONE:HK50', 'Hang Seng'], ['PEPPERSTONE:CN50', 'China A50']] },
   { title: 'FX', symbols: [['FX:EURUSD', 'EUR/USD'], ['FX:GBPUSD', 'GBP/USD'], ['FX:USDJPY', 'USD/JPY'], ['FX:USDCHF', 'USD/CHF'], ['FX:AUDUSD', 'AUD/USD'], ['FX:USDCAD', 'USD/CAD']] },
@@ -1347,7 +1347,7 @@ const MAJORS = ['USD','EUR','JPY','GBP','CHF','AUD','CAD','NZD'];
 const CCY = MAJORS.concat(['CNY','CNH','HKD','SGD','SEK','NOK','DKK','PLN','CZK','HUF','TRY','ZAR','MXN','BRL','INR','KRW','ILS','THB']);
 const ALIAS = {
   SPX: 'FOREXCOM:SPXUSD', SP500: 'FOREXCOM:SPXUSD', 'S&P': 'FOREXCOM:SPXUSD', 'S&P500': 'FOREXCOM:SPXUSD',
-  NDX: 'FOREXCOM:NSXUSD', NASDAQ: 'FOREXCOM:NSXUSD', NAS100: 'FOREXCOM:NSXUSD',
+  NDX: 'FOREXCOM:NSXUSD', NASDAQ: 'FOREXCOM:NSXUSD', NAS100: 'FOREXCOM:NSXUSD', SOX: 'NASDAQ:SOX', PHLX: 'NASDAQ:SOX', PHILADELPHIA: 'NASDAQ:SOX',
   DOW: 'FOREXCOM:DJI', DJI: 'FOREXCOM:DJI', DJIA: 'FOREXCOM:DJI',
   DAX: 'PEPPERSTONE:GER40', DAX40: 'PEPPERSTONE:GER40', FTSE: 'FOREXCOM:UKXGBP', CAC: 'PEPPERSTONE:FRA40', CAC40: 'PEPPERSTONE:FRA40', STOXX: 'PEPPERSTONE:EUSTX50', SX5E: 'PEPPERSTONE:EUSTX50', STOXX50: 'PEPPERSTONE:EUSTX50', IBEX: 'PEPPERSTONE:SPA35', SMI: 'PEPPERSTONE:SWI20', AEX: 'PEPPERSTONE:NETH25', NIKKEI: 'PEPPERSTONE:JPN225', NKY: 'PEPPERSTONE:JPN225', HSI: 'PEPPERSTONE:HK50', HANGSENG: 'PEPPERSTONE:HK50', A50: 'PEPPERSTONE:CN50', CHINA50: 'PEPPERSTONE:CN50', MIB: 'CAPITALCOM:IT40', FTSEMIB: 'CAPITALCOM:IT40', ASX: 'PEPPERSTONE:AUS200', ASX200: 'PEPPERSTONE:AUS200', SENSEX: 'BSE:SENSEX', STI: 'CAPITALCOM:SG25',
   GOLD: 'OANDA:XAUUSD', XAU: 'OANDA:XAUUSD', XAUUSD: 'OANDA:XAUUSD', SILVER: 'OANDA:XAGUSD', XAG: 'OANDA:XAGUSD', XAGUSD: 'OANDA:XAGUSD',
@@ -1370,7 +1370,9 @@ function resolve(raw) {
   }
   return s.replace(/[^A-Z0-9.!_\-]/g, '');
 }
+const NQ_IDX = /^NASDAQ:(NDX|IXIC|SOX)$/;   // 3.7.4: indexes that are listed under NASDAQ: no company page, no earnings dates
 function kindOf(sym) {
+  if (NQ_IDX.test(sym)) return 'macro';
   if (/^(COINBASE|BINANCE|BITSTAMP|KRAKEN|CRYPTO|BITFINEX):/.test(sym)) return 'crypto';
   if (/^(FX|FX_IDC|FOREXCOM:(?!SPX|NSX|DJI|UKX))/.test(sym) && /[A-Z]{6}$/.test(sym)) return 'fx';
   if (/^(FOREXCOM|INDEX|TVC|OANDA|NYMEX|COMEX|CBOT|CME|CME_MINI|CBOT_MINI|EUREX|SSE|SZSE|ICEEUR|ICEUS|ICEENDEX|CBOE|SP|DJ|FRED|CAPITALCOM|PEPPERSTONE|BSE|NSE):/.test(sym)) return 'macro';
@@ -1381,7 +1383,7 @@ const short = (sym) => String(sym).split(':').pop();
 /* ================= State ================= */
 // Watchlist sectors, in display order. Tickers not listed here go under "Other".
 const SECTORS = [
-  ['US Markets', ['FOREXCOM:SPXUSD','FOREXCOM:NSXUSD','FOREXCOM:DJI','FOREXCOM:US2000','CAPITALCOM:VIX']],
+  ['US Markets', ['FOREXCOM:SPXUSD','FOREXCOM:NSXUSD','FOREXCOM:DJI','FOREXCOM:US2000','NASDAQ:SOX','CAPITALCOM:VIX']],
   ['European Indices', ['PEPPERSTONE:GER40','PEPPERSTONE:FRA40','FOREXCOM:UKXGBP','PEPPERSTONE:EUSTX50','PEPPERSTONE:SPA35','CAPITALCOM:IT40','PEPPERSTONE:SWI20','PEPPERSTONE:NETH25']],
   ['Asian Indices', ['PEPPERSTONE:JPN225','PEPPERSTONE:HK50','PEPPERSTONE:CN50','PEPPERSTONE:AUS200','CAPITALCOM:SG25','BSE:SENSEX']],
   ['Commodities & Macro', ['OANDA:XAUUSD','OANDA:XAGUSD','TVC:USOIL','TVC:UKOIL','OANDA:NATGASUSD','OANDA:XCUUSD','CAPITALCOM:DXY','FRED:DGS10','FX:EURUSD','COINBASE:BTCUSD']],
@@ -1465,6 +1467,11 @@ if (!store.get('seeded.v30', false)) {
   const have = new Set(state.watch.map(keyOf));
   SECTORS.filter(([n]) => NEW30.includes(n)).forEach(([, list]) => list.forEach(sym => { if (!have.has(keyOf(sym))) { state.watch.push(sym); have.add(keyOf(sym)); } }));
   store.set('watch', state.watch); store.set('seeded.v30', true);
+}
+// 3.7.4: the Philadelphia Semiconductor Index joins the US indices, added once (removed afterwards stays removed)
+if (!store.get('seeded.v374', false)) {
+  if (!state.watch.some(w => keyOf(w) === 'SOX')) { state.watch.push('NASDAQ:SOX'); store.set('watch', state.watch); }
+  store.set('seeded.v374', true);
 }
 // "TSMC" on its own points to a different company; Taiwan Semiconductor trades as TSM.
 if (state.watch.includes('TSMC')) { state.watch = state.watch.map(x => x === 'TSMC' ? 'NYSE:TSM' : x).filter((x, k, arr) => arr.indexOf(x) === k); store.set('watch', state.watch); }
@@ -1809,7 +1816,9 @@ async function tvScan(market, body) {
 }
 const rowsOf = (res, cols) => (res.data || []).map(x => { const r = Object.assign({ s: x.s }, Object.fromEntries(cols.map((c, i) => [c, x.d[i]])));
   // 3.7.3: the feed updates the change in dollars a little later than the price and the percent: work it out from those two, so they always match
-  if (r.change_abs != null && r.close > 0 && r.change != null && r.change > -100) r.change_abs = r.close - r.close / (1 + r.change / 100); return r; });
+  if (r.change_abs != null && r.close > 0 && r.change != null && r.change > -100) r.change_abs = r.close - r.close / (1 + r.change / 100);
+  if (r.s === 'NASDAQ:SOX' && r.description) r.description = 'Philadelphia Semiconductor';   // 3.7.4: the feed calls it "PHLX Semiconductor"
+  return r; });
 const pct = v => v == null || !isFinite(v) ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%';
 const num = (v, d) => v == null || !isFinite(v) ? '–' : v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 function pxFmt(v) { if (v == null || !isFinite(v)) return '–'; const a = Math.abs(v); return num(v, a >= 1000 ? 2 : a >= 10 ? 2 : a >= 1 ? 3 : a >= 0.01 ? 4 : 6); }
@@ -2092,7 +2101,7 @@ function renderTV(scrollNow) {
   } else { card.textContent = 'Nothing listed right now.'; }
   const btns = document.createElement('div'); btns.className = 'tvbtns';
   const a = document.createElement('a'); a.href = BTV_PAGE; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = '▶ WATCH LIVE'; a.onclick = (e) => { if (canWebview()) { e.preventDefault(); playTV(); } };
-  const rb = document.createElement('button'); rb.className = 'ghost'; rb.textContent = state.tvRemind ? '🔔 Reminders ON for my shows' : '🔕 Reminders OFF';
+  const rb = document.createElement('button'); rb.className = 'ghost bell374'; rb.textContent = state.tvRemind ? '🔔 Reminders ON for my shows' : '🔕 Reminders OFF';
   rb.title = 'A Mac notification 5 minutes before any ★ show starts';
   rb.onclick = () => { state.tvRemind = !state.tvRemind; store.set('tvRemind', state.tvRemind); if (state.tvRemind) askNotify(); renderTV(); };
   btns.append(a, rb); card.appendChild(btns); box.appendChild(card);
@@ -2164,7 +2173,7 @@ function directScan(w) {   // symbols the scanner knows without a name lookup (n
   const k = kindOf(r);
   if (k === 'crypto') return 'COINBASE:' + short(r).replace(/(USD|USDT|USDC)$/, '') + 'USD';
   if (k === 'fx') return 'FX_IDC:' + short(r);
-  if (k === 'macro') return SCAN_MACRO.test(r) ? r : '';
+  if (k === 'macro') return SCAN_MACRO.test(r) || NQ_IDX.test(r) ? r : '';
   return qualified(w) || (r.includes(':') ? r : null);
 }
 async function resolveScan(list) {
@@ -2214,7 +2223,7 @@ function toUSD(cur) {   // value of 1 unit of a currency in US dollars
   const i = quotes['FX_IDC:USD' + cur]; if (i && i.px) return 1 / i.px;
   return null;
 }
-function notify(title, body, screen) {
+function notify(title, body, screen, own) {   // own: the stock of an alert you set yourself (the phone shows only those and 5% moves)
   try {
     if (window.Notification && Notification.permission === 'granted') {
       const n = new Notification(title, { body }); n.onclick = () => { window.focus(); if (screen) show(screen); }; return;
@@ -2238,8 +2247,9 @@ function checkMoveAlerts() {
     const q = quoteOf(w); if (!q || !isFinite(q.ch) || !q.px) return;
     const a = Math.abs(q.ch); if (a < thr) return;
     const level = a >= thr * 2 ? thr * 2 : thr;
-    // previous close identifies the session, so each move alerts once per session and level
-    const key = w + '|' + (q.ch > 0 ? 'up' : 'dn') + '|' + level + '|' + (q.px - (q.abs || 0)).toFixed(4);
+    // 3.7.4: the trading day identifies the session, so each move alerts once per session and level (the previous close, worked out from
+    // price and change, wobbled with every price update: the same alert came again and again)
+    const key = w + '|' + (q.ch > 0 ? 'up' : 'dn') + '|' + level + '|' + (q.day || (q.px - (q.abs || 0)).toFixed(2));
     if (alertKeys.has(key)) return;
     alertKeys.add(key); fresh.push([w, q]);
     alertLog.unshift({ t: Date.now(), w, ch: q.ch, px: q.px, cur: q.cur, desc: q.desc });
@@ -2256,7 +2266,7 @@ function checkMoveAlerts() {
       srt.slice(0, 5).map(([w, q]) => label(w) + ' ' + pct(q.ch)).join(' · ') + (srt.length > 5 ? ' · +' + (srt.length - 5) + ' more' : ''), 'brief');
   }
 }
-onQuotes(checkMoveAlerts);
+onQuotes(() => checkMoveAlerts());
 
 /* ----- 4. Sector scoreboard ----- */
 const MARKET_SECTIONS = ['US Markets', 'European Indices', 'Asian Indices', 'Commodities & Macro', 'Other'];
@@ -2678,7 +2688,7 @@ function renderExt(first) {
   const s = usSession(), now = Date.now();
   if (first) {
     renderExtChart();
-    tv('x-fut', 'market-quotes', { width: '100%', height: '100%', showSymbolLogo: false, symbolsGroups: [{ name: 'US indexes, live', originalName: 'US indexes', symbols: [['FOREXCOM:SPXUSD', 'S&P 500'], ['FOREXCOM:NSXUSD', 'Nasdaq 100'], ['FOREXCOM:DJI', 'Dow 30'], ['FOREXCOM:US2000', 'Russell 2000'], ['CAPITALCOM:VIX', 'VIX'], ['OANDA:XAUUSD', 'Gold'], ['TVC:USOIL', 'WTI oil']].map(([name, displayName]) => ({ name, displayName })) }] });
+    tv('x-fut', 'market-quotes', { width: '100%', height: '100%', showSymbolLogo: false, symbolsGroups: [{ name: 'US indexes, live', originalName: 'US indexes', symbols: [['FOREXCOM:SPXUSD', 'S&P 500'], ['FOREXCOM:NSXUSD', 'Nasdaq 100'], ['FOREXCOM:DJI', 'Dow 30'], ['FOREXCOM:US2000', 'Russell 2000'], ['NASDAQ:SOX', 'Philadelphia Semi'], ['CAPITALCOM:VIX', 'VIX'], ['OANDA:XAUUSD', 'Gold'], ['TVC:USOIL', 'WTI oil']].map(([name, displayName]) => ({ name, displayName })) }] });
   }
   renderEthButtons();
   // session banner
@@ -4800,7 +4810,7 @@ const FN30 = { HP: fnHP, OMON: fnOMON, HDS: fnHDS, CF: fnCF, CORR: fnCORR, SEAS:
 
 /* ================= GLOBAL tab extras: cross-asset returns, world map, weather ================= */
 const XA = [
-  ['Stock indexes', [['SP:SPX', 'S&P 500', 'FOREXCOM:SPXUSD'], ['NASDAQ:NDX', 'Nasdaq 100', 'FOREXCOM:NSXUSD'], ['DJ:DJI', 'Dow Jones', 'FOREXCOM:DJI'], ['TVC:RUT', 'Russell 2000 (small caps)', 'FOREXCOM:US2000'], ['XETR:DAX', 'DAX (Germany)', 'PEPPERSTONE:GER40'],
+  ['Stock indexes', [['SP:SPX', 'S&P 500', 'FOREXCOM:SPXUSD'], ['NASDAQ:NDX', 'Nasdaq 100', 'FOREXCOM:NSXUSD'], ['DJ:DJI', 'Dow Jones', 'FOREXCOM:DJI'], ['TVC:RUT', 'Russell 2000 (small caps)', 'FOREXCOM:US2000'], ['NASDAQ:SOX', 'Philadelphia Semi (chips)', 'NASDAQ:SOX'], ['XETR:DAX', 'DAX (Germany)', 'PEPPERSTONE:GER40'],
     ['TVC:UKX', 'FTSE 100 (UK)', 'FOREXCOM:UKXGBP'], ['EURONEXT:PX1', 'CAC 40 (France)', 'PEPPERSTONE:FRA40'], ['TVC:SX5E', 'Euro Stoxx 50', 'PEPPERSTONE:EUSTX50'], ['TVC:NI225', 'Nikkei 225 (Japan)', 'PEPPERSTONE:JPN225'], ['TVC:HSI', 'Hang Seng (Hong Kong)', 'PEPPERSTONE:HK50'], ['SSE:000001', 'Shanghai Composite', 'SSE:000001']]],
   ['Government bond yields · change in basis points (100 bp = 1%)', [['TVC:US02Y', 'US 2-year', 'FRED:DGS2'], ['TVC:US10Y', 'US 10-year', 'FRED:DGS10'], ['TVC:US30Y', 'US 30-year', 'FRED:DGS30'], ['TVC:DE10Y', 'Germany 10-year', 'OANDA:DE10YBEUR'], ['TVC:GB10Y', 'UK 10-year', 'OANDA:UK10YBGBP'], ['TVC:IT10Y', 'Italy 10-year', 'FRED:IRLTLT01ITM156N'], ['TVC:JP10Y', 'Japan 10-year', 'FRED:IRLTLT01JPM156N']], 'bp'],
   ['Currencies', [['TVC:DXY', 'US dollar index', 'CAPITALCOM:DXY'], ['FX_IDC:EURUSD', 'EUR/USD', 'FX:EURUSD'], ['FX_IDC:GBPUSD', 'GBP/USD', 'FX:GBPUSD'], ['FX_IDC:USDJPY', 'USD/JPY', 'FX:USDJPY'], ['FX_IDC:USDCHF', 'USD/CHF', 'FX:USDCHF'], ['FX_IDC:USDCNY', 'USD/CNY', 'FX_IDC:USDCNY']]],
@@ -5091,12 +5101,12 @@ function checkPriceAlerts() {
     if (a.done) return; const q = quoteOf(a.w); if (!q) return; const [px, when] = extPx34(q); if (!isFinite(px)) return;
     if (a.op === '>' ? px >= a.px : px <= a.px) {
       a.done = true; a.hitAt = Date.now(); a.hitPx = px; hit = true;
-      notify('🔔 ' + label(a.w) + (a.op === '>' ? ' rose to ' : ' fell to ') + pxFmt(a.px), 'Now ' + pxFmt(px) + ' ' + (q.cur || '') + (when ? ' (' + when + ')' : '') + (q.desc ? ' · ' + q.desc : '') + (a.note ? ' · ' + a.note : ''), 'alerts');
+      notify('🔔 ' + label(a.w) + (a.op === '>' ? ' rose to ' : ' fell to ') + pxFmt(a.px), 'Now ' + pxFmt(px) + ' ' + (q.cur || '') + (when ? ' (' + when + ')' : '') + (q.desc ? ' · ' + q.desc : '') + (a.note ? ' · ' + a.note : ''), 'alerts', a.w);
     }
   });
   if (hit) { savePA(); if (state.screen === 'alerts') renderAlerts(); }
 }
-onQuotes(checkPriceAlerts);
+onQuotes(() => checkPriceAlerts());
 function renderAlerts() {
   const grid = $('#al-grid'); if (!grid) return;
   layoutGrid(grid, '"list form kw" "list moves eco" "list tray eco"', '1.3fr 0.95fr 1.25fr', 'minmax(min-content, max-content) minmax(140px, 1fr) minmax(min-content, max-content)');
@@ -5309,7 +5319,7 @@ function monExcelRows() {
 /* ================= v3.1: OVERVIEW (market home page, Koyfin style) ================= */
 // rows: [name, ticker shown, scanner symbol, chart symbol (if different)]
 const OV = {
-  equity: [['Major Indices', [['Russell 2000', 'RTY', 'TVC:RUT', 'FOREXCOM:US2000'], ['Dow Jones', 'INDU', 'DJ:DJI', 'FOREXCOM:DJI'], ['S&P 500', 'SPX', 'SP:SPX', 'FOREXCOM:SPXUSD'], ['Nasdaq 100', 'NDX', 'NASDAQ:NDX', 'FOREXCOM:NSXUSD'], ['Nasdaq Composite', 'COMP', 'NASDAQ:IXIC', 'NASDAQ:IXIC']]],
+  equity: [['Major Indices', [['Russell 2000', 'RTY', 'TVC:RUT', 'FOREXCOM:US2000'], ['Dow Jones', 'INDU', 'DJ:DJI', 'FOREXCOM:DJI'], ['S&P 500', 'SPX', 'SP:SPX', 'FOREXCOM:SPXUSD'], ['Nasdaq 100', 'NDX', 'NASDAQ:NDX', 'FOREXCOM:NSXUSD'], ['Nasdaq Composite', 'COMP', 'NASDAQ:IXIC', 'NASDAQ:IXIC'], ['Philadelphia Semi', 'SOX', 'NASDAQ:SOX', 'NASDAQ:SOX']]],
     ['Volatility Index', [['CBOE VIX', 'VIX', 'CBOE:VIX', 'CAPITALCOM:VIX']]]],
   sectors: [['S&P Sector ETFs', [['Materials', 'XLB', 'AMEX:XLB'], ['Real Estate', 'XLRE', 'AMEX:XLRE'], ['Communications', 'XLC', 'AMEX:XLC'], ['Industrials', 'XLI', 'AMEX:XLI'], ['Energy', 'XLE', 'AMEX:XLE'], ['Financials', 'XLF', 'AMEX:XLF'],
     ['Utilities', 'XLU', 'AMEX:XLU'], ['Cons. Staples', 'XLP', 'AMEX:XLP'], ['Cons. Discretionary', 'XLY', 'AMEX:XLY'], ['Health Care', 'XLV', 'AMEX:XLV'], ['Technology', 'XLK', 'AMEX:XLK']]]],
@@ -5394,7 +5404,7 @@ function ovPerf() {
 const PERF_COLORS = ['#ff9f1c', '#5cb8ff', '#c38bff', '#1fd67f', '#ff4d4d', '#f5e663', '#4dd0e1', '#f48fb1'];
 const RANGE_DAYS = { '1M': 31, '3M': 92, '6M': 183, '1Y': 366, '5Y': 1827, '10Y': 3653 };
 // chart symbol -> [source, id, asset class, note, add today's live price]
-const OV_HIST = { 'FOREXCOM:US2000': ['nq', 'IWM', 'etf', 'Russell 2000 via the IWM fund'], 'FOREXCOM:DJI': ['fred', 'DJIA', '', '', 1], 'FOREXCOM:SPXUSD': ['fred', 'SP500', '', '', 1], 'FOREXCOM:NSXUSD': ['nq', 'NDX', 'index', '', 1], 'NASDAQ:IXIC': ['nq', 'COMP', 'index', '', 1], 'CAPITALCOM:VIX': ['fred', 'VIXCLS', '', '', 1],
+const OV_HIST = { 'FOREXCOM:US2000': ['nq', 'IWM', 'etf', 'Russell 2000 via the IWM fund'], 'FOREXCOM:DJI': ['fred', 'DJIA', '', '', 1], 'FOREXCOM:SPXUSD': ['fred', 'SP500', '', '', 1], 'FOREXCOM:NSXUSD': ['nq', 'NDX', 'index', '', 1], 'NASDAQ:IXIC': ['nq', 'COMP', 'index', '', 1], 'NASDAQ:SOX': ['yh', '^SOX', '', '', 1], 'CAPITALCOM:VIX': ['fred', 'VIXCLS', '', '', 1],
   'COINBASE:BTCUSD': ['nq', 'BTC', 'crypto', '', 1], 'FX:EURUSD': ['fred', 'DEXUSEU', '', '', 1], 'FX:GBPUSD': ['fred', 'DEXUSUK', '', '', 1], 'FX:USDJPY': ['fred', 'DEXJPUS', '', '', 1], 'FX:USDCHF': ['fred', 'DEXSZUS', '', '', 1], 'FX_IDC:USDCNY': ['fred', 'DEXCHUS', '', '', 1], 'FX:AUDUSD': ['fred', 'DEXUSAL', '', '', 1],
   'CAPITALCOM:DXY': ['nq', 'UUP', 'etf', 'dollar index via the UUP fund'], 'TVC:UKOIL': ['fred', 'DCOILBRENTEU', '', 'oil and gas: spot prices, a few days behind'], 'TVC:USOIL': ['fred', 'DCOILWTICO', '', 'oil and gas: spot prices, a few days behind'], 'OANDA:NATGASUSD': ['fred', 'DHHNGSP', '', 'oil and gas: spot prices, a few days behind'],
   'OANDA:XAUUSD': ['nq', 'GLD', 'etf', 'gold via the GLD fund'], 'OANDA:XAGUSD': ['nq', 'SLV', 'etf', 'silver via the SLV fund'], 'OANDA:XCUUSD': ['nq', 'CPER', 'etf', 'copper via the CPER fund'], 'OANDA:WHEATUSD': ['nq', 'WEAT', 'etf', 'wheat via the WEAT fund'], 'OANDA:CORNUSD': ['nq', 'CORN', 'etf', 'corn via the CORN fund'] };
@@ -5409,6 +5419,7 @@ async function histOf(cs, days) {
   const key = cs + '|' + days, c = histC[key]; if (c && Date.now() - c.at < 20 * 60000) return c.v;
   const to = isoToday(), from = addDays(to, -days - 10); let pts = [];
   if (src[0] === 'fred') { const t = await window.binder.get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + src[1] + '&cosd=' + from); String(t || '').trim().split(/\r?\n/).slice(1).forEach(l => { const [d, v] = l.split(','); const x = parseFloat(v); if (d && isFinite(x)) pts.push([d, x]); }); }
+  else if (src[0] === 'yh') { const j = await yhGet('https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(src[1]) + '?range=' + (days > 1840 ? '10y' : days > 720 ? '5y' : '2y') + '&interval=1d', 3600000), r = j.chart.result[0], cl = r.indicators.quote[0].close; pts = r.timestamp.map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), cl[i]]).filter(p => p[1] != null && p[0] >= from); }
   else if (src[2] === 'auto') pts = (await nqHist(src[1], days + 10)).map(r => [r.date, r.close]);
   else { const j = await nqMem('oh|' + src[1] + '|' + src[2] + '|' + days, 'quote/' + encodeURIComponent(src[1]) + '/historical?assetclass=' + src[2] + '&fromdate=' + from + '&limit=9999&todate=' + to, 3 * 3600000); pts = ((j && j.data && j.data.tradesTable && j.data.tradesTable.rows) || []).map(r => [mdyToIso(r.date), parseNum(r.close)]).filter(p => p[0] && p[1] != null).sort((a, b) => a[0] < b[0] ? -1 : 1); }
   const v = { pts, note: src[3] || '', live: !!src[4] }; histC[key] = { at: Date.now(), v }; return v;
@@ -5434,7 +5445,7 @@ async function drawPerf(box, syms, rangeLabel, noteEl) {
   if (!ser.some(Boolean)) { compareChart(box, syms, rangeLabel); return; }
   perfChart(box, ser.filter(Boolean));
   const miss = syms.filter((s, i) => !ser[i]).map(ovName), notes = [...new Set(ser.filter(Boolean).map(s => s.note).filter(Boolean))];
-  if (noteEl) noteEl.textContent = (notes.length ? 'Note: ' + notes.join(' · ') + '. ' : '') + (miss.length ? 'No daily history for ' + miss.join(', ') + '. ' : '') + 'Daily closes from Nasdaq and FRED' + (ser.some(s => s && s.livePt) ? ', with today\'s live price.' : '.');
+  if (noteEl) noteEl.textContent = (notes.length ? 'Note: ' + notes.join(' · ') + '. ' : '') + (miss.length ? 'No daily history for ' + miss.join(', ') + '. ' : '') + 'Daily closes from Nasdaq' + (syms.some(s => (histSrc(s) || [])[0] === 'yh') ? ', Yahoo' : '') + ' and FRED' + (ser.some(s => s && s.livePt) ? ', with today\'s live price.' : '.');
 }
 function perfChart(box, series) {
   box.innerHTML = '';
@@ -6737,7 +6748,7 @@ async function sxSignals(main) {
     a.appendChild(noteDiv('Checked across ' + items.length + ' stocks with today\'s prices. Signals are hints, not advice: a golden cross or an oversold reading often fails on its own.'));
   } catch (e) { emptyMsg(a, 'Could not run the scan right now.'); }
 }
-const DD_SETS = [['STOCK INDEXES', [['SP:SPX', 'S&P 500'], ['NASDAQ:NDX', 'Nasdaq 100'], ['DJ:DJI', 'Dow Jones'], ['TVC:RUT', 'Russell 2000'], ['XETR:DAX', 'DAX'], ['TVC:UKX', 'FTSE 100'], ['TVC:SX5E', 'Euro Stoxx 50'], ['TVC:NI225', 'Nikkei 225'], ['TVC:HSI', 'Hang Seng'], ['SSE:000001', 'Shanghai'], ['NSE:NIFTY', 'Nifty 50'], ['BMFBOVESPA:IBOV', 'Bovespa']]],
+const DD_SETS = [['STOCK INDEXES', [['SP:SPX', 'S&P 500'], ['NASDAQ:NDX', 'Nasdaq 100'], ['DJ:DJI', 'Dow Jones'], ['TVC:RUT', 'Russell 2000'], ['NASDAQ:SOX', 'Philadelphia Semi'], ['XETR:DAX', 'DAX'], ['TVC:UKX', 'FTSE 100'], ['TVC:SX5E', 'Euro Stoxx 50'], ['TVC:NI225', 'Nikkei 225'], ['TVC:HSI', 'Hang Seng'], ['SSE:000001', 'Shanghai'], ['NSE:NIFTY', 'Nifty 50'], ['BMFBOVESPA:IBOV', 'Bovespa']]],
   ['US SECTORS', SECTOR_ETF[0][1].map(([s, n]) => [s, n])], ['COMMODITIES', [['OANDA:XAUUSD', 'Gold'], ['TVC:SILVER', 'Silver'], ['NYMEX:CL1!', 'Oil (WTI)'], ['COMEX:HG1!', 'Copper'], ['NYMEX:NG1!', 'Natural gas'], ['CBOT:ZW1!', 'Wheat']]], ['CRYPTO', [['COINBASE:BTCUSD', 'Bitcoin'], ['COINBASE:ETHUSD', 'Ethereum'], ['COINBASE:SOLUSD', 'Solana'], ['COINBASE:XRPUSD', 'XRP']]], ['BONDS', [['NASDAQ:TLT', 'Long Treasuries (TLT)'], ['AMEX:LQD', 'Corporate bonds (LQD)'], ['AMEX:HYG', 'Junk bonds (HYG)']]]];
 async function sxDrawdown(main) {
   const [[a, aph]] = vpanels(main, '"a"', '1fr', '1fr', [['DISTANCE FROM ALL-TIME HIGH', 'a']]); emptyMsg(a, 'Loading…');
@@ -7474,7 +7485,7 @@ function checkNewsKeywords(quiet) {
 }
 function alertKeywords(box, ph) {
   box.className = 'pb scroll'; box.innerHTML = ''; const f = ce('div', 'myrow'); f.style.padding = '6px 8px'; const i = ce('input'); i.placeholder = 'word or name, e.g. Nvidia, tariff, Hormuz'; i.style.flex = '1'; const go = ce('button', 'btn', '+ ADD');
-  i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go.onclick(); }; go.onclick = () => { const w = i.value.trim(); if (!w || kwAlerts.includes(w)) return; kwAlerts.push(w.slice(0, 40)); store.set('kwAlerts', kwAlerts); checkNewsKeywords(true); alertKeywords(box, ph); toast('You\'ll get a notification when a headline mentions "' + w + '"'); };
+  i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go.onclick(); }; go.onclick = () => { const w = i.value.trim(); if (!w || kwAlerts.includes(w)) return; kwAlerts.push(w.slice(0, 40)); store.set('kwAlerts', kwAlerts); checkNewsKeywords(true); alertKeywords(box, ph); toast(document.documentElement.classList.contains('ios') ? 'New headlines with "' + w + '" are listed here' : 'You\'ll get a notification when a headline mentions "' + w + '"'); };
   f.append(i, go); box.appendChild(f);
   const chips = ce('div', 'ovchips'); kwAlerts.forEach(w => { const c = ce('span', 'ovchip'); c.append(w); const x = ce('button', '', '×'); x.onclick = () => { kwAlerts = kwAlerts.filter(y => y !== w); store.set('kwAlerts', kwAlerts); alertKeywords(box, ph); }; c.appendChild(x); chips.appendChild(c); }); if (!kwAlerts.length) chips.appendChild(ce('span', 'note', 'No keywords yet.')); box.appendChild(chips);
   if (kwLog.length) { box.appendChild(ce('div', 'brsec', 'MATCHED HEADLINES')); const ul = ce('ul', 'news'); ul.id = 'kw-log'; box.appendChild(ul); listInto('kw-log', kwLog.map(x => ({ d: x.d, t: x.t, s: x.s, l: x.l, c: x.k })), 30, true); }
@@ -7493,7 +7504,7 @@ async function ecoWeek(days) {
   return out.filter(r => ECO_COUNTRIES.includes(r.country)).sort((x, y) => (x.at || Date.parse(x.day)) - (y.at || Date.parse(y.day)));
 }
 async function alertEcon(box, ph) {
-  const tools = ce('span'); tools.style.cssText = 'display:flex;gap:3px;margin-left:auto'; cbtn(tools, ecoAlertsOn ? '🔔 ALERTS ON' : '🔕 ALERTS OFF', ecoAlertsOn, () => { ecoAlertsOn = !ecoAlertsOn; store.set('ecoAlertsOn', ecoAlertsOn); alertEcon(box, ph); }, 'Notify 5 minutes before each major release and when the number is out'); cbtn(tools, state.ecoAll ? 'ALL EVENTS' : 'MAJOR ONLY', false, () => { state.ecoAll = !state.ecoAll; store.set('ecoAll', state.ecoAll); alertEcon(box, ph); }); [...ph.querySelectorAll('span')].forEach(s => s.remove()); ph.appendChild(tools);
+  const tools = ce('span'); tools.style.cssText = 'display:flex;gap:3px;margin-left:auto'; cbtn(tools, ecoAlertsOn ? '🔔 ALERTS ON' : '🔕 ALERTS OFF', ecoAlertsOn, () => { ecoAlertsOn = !ecoAlertsOn; store.set('ecoAlertsOn', ecoAlertsOn); alertEcon(box, ph); }, 'Notify 5 minutes before each major release and when the number is out'); tools.lastChild.classList.add('bell374'); cbtn(tools, state.ecoAll ? 'ALL EVENTS' : 'MAJOR ONLY', false, () => { state.ecoAll = !state.ecoAll; store.set('ecoAll', state.ecoAll); alertEcon(box, ph); }); [...ph.querySelectorAll('span')].forEach(s => s.remove()); ph.appendChild(tools);
   if (needApp(box)) return; emptyMsg(box, 'Loading this week\'s calendar…');
   try {
     const ev = (await ecoWeek(7)).filter(r => state.ecoAll || ECO_MAJOR.test(r.eventName)); if (!box.isConnected) return;
@@ -7533,7 +7544,7 @@ state.tvCh = store.get('tvCh', TV_CHANNELS[0][0]); if (!TV_CHANNELS.some(c => c[
 const tvEmbed = () => 'https://www.youtube.com/embed/live_stream?channel=' + state.tvCh + '&autoplay=1&playsinline=1', tvPage = () => 'https://www.youtube.com/channel/' + state.tvCh + '/live', tvChName = () => (TV_CHANNELS.find(c => c[0] === state.tvCh) || TV_CHANNELS[0])[1];
 
 /* ================= v3.2: evening wrap ================= */
-const WRAP_SYMS = [['SP:SPX', 'S&P 500'], ['NASDAQ:NDX', 'Nasdaq 100'], ['DJ:DJI', 'Dow Jones'], ['TVC:RUT', 'Russell 2000'], ['XETR:DAX', 'DAX'], ['TVC:SX5E', 'Euro Stoxx 50'], ['TVC:UKX', 'FTSE 100'], ['TVC:NI225', 'Nikkei'], ['TVC:US10Y', 'US 10-year yield'], ['TVC:DE10Y', 'German 10-year yield'], ['NYMEX:CL1!', 'Oil (WTI)'], ['OANDA:XAUUSD', 'Gold'], ['COINBASE:BTCUSD', 'Bitcoin'], ['FX_IDC:EURUSD', 'EUR/USD'], ['CBOE:VIX', 'VIX']];
+const WRAP_SYMS = [['SP:SPX', 'S&P 500'], ['NASDAQ:NDX', 'Nasdaq 100'], ['DJ:DJI', 'Dow Jones'], ['TVC:RUT', 'Russell 2000'], ['NASDAQ:SOX', 'Philadelphia Semi'], ['XETR:DAX', 'DAX'], ['TVC:SX5E', 'Euro Stoxx 50'], ['TVC:UKX', 'FTSE 100'], ['TVC:NI225', 'Nikkei'], ['TVC:US10Y', 'US 10-year yield'], ['TVC:DE10Y', 'German 10-year yield'], ['NYMEX:CL1!', 'Oil (WTI)'], ['OANDA:XAUUSD', 'Gold'], ['COINBASE:BTCUSD', 'Bitcoin'], ['FX_IDC:EURUSD', 'EUR/USD'], ['CBOE:VIX', 'VIX']];
 async function renderWrap() {
   const grid = $('#wr-grid'); if (!grid) return; layoutGrid(grid, '"a b" "a c" "d c"', '1.25fr 1fr', 'auto 1fr 1fr');
   const [a, aph] = gpanel(grid, 'EVENING WRAP · ' + new Date().toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase(), 'a'), [b] = gpanel(grid, 'MARKETS AT THE CLOSE', 'b'), [c, cph] = gpanel(grid, 'TOMORROW', 'c'), [d] = gpanel(grid, 'YOUR STOCKS TODAY', 'd');
@@ -9282,7 +9293,7 @@ async function checkTechAlerts() {
     live0.forEach((a, i) => { const x = r[ss[i]]; if (!x || x.close == null) return; const prev = a.last || {}, now = { c: x.close, s50: x.SMA50, s200: x.SMA200 };
       const ok = { 'rsi<': x.RSI != null && x.RSI < a.v, 'rsi>': x.RSI != null && x.RSI > a.v, x50u: prev.c != null && prev.c <= prev.s50 && now.c > now.s50, x50d: prev.c != null && prev.c >= prev.s50 && now.c < now.s50, x200u: prev.c != null && prev.c <= prev.s200 && now.c > now.s200, x200d: prev.c != null && prev.c >= prev.s200 && now.c < now.s200,
         hi52: x.price_52_week_high && x.close >= x.price_52_week_high, lo52: x.price_52_week_low && x.close <= x.price_52_week_low, gold: prev.s50 != null && prev.s50 <= prev.s200 && now.s50 > now.s200, death: prev.s50 != null && prev.s50 >= prev.s200 && now.s50 < now.s200 }[a.k];
-      a.last = now; if (ok) { a.done = Date.now(); hit = true; const tl = (TA_TYPES.find(t => t[0] === a.k) || [, a.k])[1]; notify('📈 ' + label(a.w) + ': ' + tl + (a.v != null && /rsi/.test(a.k) ? ' ' + a.v : ''), 'Now ' + pxFmt(x.close) + (x.RSI != null ? ' · RSI ' + x.RSI.toFixed(0) : ''), 'alerts'); } });
+      a.last = now; if (ok) { a.done = Date.now(); hit = true; const tl = (TA_TYPES.find(t => t[0] === a.k) || [, a.k])[1]; notify('📈 ' + label(a.w) + ': ' + tl + (a.v != null && /rsi/.test(a.k) ? ' ' + a.v : ''), 'Now ' + pxFmt(x.close) + (x.RSI != null ? ' · RSI ' + x.RSI.toFixed(0) : ''), 'alerts', a.w); } });
     taSave(); if (hit && state.screen === 'alerts') renderAlerts(); } catch (e) {}
 }
 async function checkScreenAlerts(force) {
@@ -9312,7 +9323,7 @@ renderAlerts = function () {
 const renderScreenerV32 = renderScreener;
 renderScreener = function () {
   const r = renderScreenerV32.apply(this, arguments); const go = $('#sc-grid .go2'); if (!go) return r;
-  const b = ce('button', 'btn', '🔔 ALERT ME ON NEW MATCHES'); b.style.cssText = 'margin-top:6px;width:100%;height:auto;padding:7px;line-height:1.3'; b.onclick = async () => { const n = await ask33('Name for this screen alert', 'My screen ' + (scAlerts.length + 1)); if (!n) return; scAlerts.push({ name: n.slice(0, 30), sc: JSON.parse(JSON.stringify(state.sc)), at: 0 }); scaSave(); checkScreenAlerts(true); toast('Screen alert saved: you will be told about new matches'); };
+  const b = ce('button', 'btn', document.documentElement.classList.contains('ios') ? 'LIST NEW MATCHES ON THE ALERTS TAB' : '🔔 ALERT ME ON NEW MATCHES'); b.style.cssText = 'margin-top:6px;width:100%;height:auto;padding:7px;line-height:1.3'; b.onclick = async () => { const n = await ask33('Name for this screen alert', 'My screen ' + (scAlerts.length + 1)); if (!n) return; scAlerts.push({ name: n.slice(0, 30), sc: JSON.parse(JSON.stringify(state.sc)), at: 0 }); scaSave(); checkScreenAlerts(true); toast('Screen alert saved: you will be told about new matches'); };
   go.parentNode.after(b); return r;
 };
 v33Cmd(['TECHALERT', 'TECHALERTS', 'RSIALERT'], 'Technical alerts: RSI, moving-average crosses', () => { show('alerts'); });
@@ -9352,7 +9363,7 @@ document.addEventListener('keydown', e => { const t = e.target; if (t && (t.tagN
 v33Cmd(['BACK', 'MENU'], 'Back to the previous screen', () => navGo(-1)); v33Cmd(['FWD', 'FORWARD'], 'Forward again', () => navGo(1));
 
 /* --- market sector keys, as on a Bloomberg keyboard: AAPL US EQUITY, EUR CURNCY, GOLD CMDTY, SPX INDEX, US10Y GOVT --- */
-const SECKEY_INDEX = { SPX: 'SP:SPX', INDU: 'DJ:DJI', DJI: 'DJ:DJI', CCMP: 'NASDAQ:IXIC', NDX: 'NASDAQ:NDX', RTY: 'TVC:RUT', DAX: 'XETR:DAX', UKX: 'TVC:UKX', CAC: 'EURONEXT:PX1', SX5E: 'TVC:SX5E', NKY: 'TVC:NI225', HSI: 'TVC:HSI', SHCOMP: 'SSE:000001', VIX: 'CBOE:VIX', DXY: 'CAPITALCOM:DXY', MXWO: 'AMEX:URTH' };
+const SECKEY_INDEX = { SPX: 'SP:SPX', INDU: 'DJ:DJI', DJI: 'DJ:DJI', CCMP: 'NASDAQ:IXIC', NDX: 'NASDAQ:NDX', RTY: 'TVC:RUT', SOX: 'NASDAQ:SOX', DAX: 'XETR:DAX', UKX: 'TVC:UKX', CAC: 'EURONEXT:PX1', SX5E: 'TVC:SX5E', NKY: 'TVC:NI225', HSI: 'TVC:HSI', SHCOMP: 'SSE:000001', VIX: 'CBOE:VIX', DXY: 'CAPITALCOM:DXY', MXWO: 'AMEX:URTH' };
 const SECKEY_CMDTY = { GOLD: 'OANDA:XAUUSD', GC1: 'COMEX:GC1!', SILVER: 'OANDA:XAGUSD', SI1: 'COMEX:SI1!', CL1: 'NYMEX:CL1!', CO1: 'ICEEUR:BRN1!', OIL: 'NYMEX:CL1!', BRENT: 'ICEEUR:BRN1!', NG1: 'NYMEX:NG1!', HG1: 'COMEX:HG1!', COPPER: 'COMEX:HG1!', C1: 'CBOT:ZC1!', W1: 'CBOT:ZW1!', S1: 'CBOT:ZS1!', KC1: 'ICEUS:KC1!', CC1: 'ICEUS:CC1!', SB1: 'ICEUS:SB1!' };
 V33_CMDS.EQUITY = (raw, up, first, rest) => { if (!rest.length) { show('screen'); return; } return false; };
 ['CURNCY', 'CMDTY', 'COMDTY', 'INDEX', 'GOVT', 'CORP'].forEach(k => { V33_CMDS[k] = () => { show({ CURNCY: 'fx', CMDTY: 'commod', COMDTY: 'commod', INDEX: 'markets', GOVT: 'bonds', CORP: 'rates' }[k]); if (k === 'CORP') { state.rtView = 'cred'; store.set('rtView', 'cred'); dirty.add('rates'); show('rates'); } }; });
@@ -9396,7 +9407,7 @@ v33Cmd(['ICS', 'EXPORTCAL', 'CALEXPORT'], 'Export earnings and economic dates to
 // Symbols in the app are TradingView-style ('NASDAQ:AAPL', 'XETR:RHM', 'FX:EURUSD'); live() also makes 'RHM.DE' or CFD names.
 // They are turned into Yahoo Finance tickers here; Yahoo gives intraday bars with pre/after-hours and history back to the 1980s.
 const YH_SPECIAL = {
-  'SP:SPX': '^GSPC', 'FOREXCOM:SPXUSD': '^GSPC', 'CBOE:SPX': '^GSPC', 'TVC:SPX': '^GSPC', 'NASDAQ:NDX': '^NDX', 'FOREXCOM:NSXUSD': '^NDX', 'NASDAQ:IXIC': '^IXIC',
+  'SP:SPX': '^GSPC', 'FOREXCOM:SPXUSD': '^GSPC', 'CBOE:SPX': '^GSPC', 'TVC:SPX': '^GSPC', 'NASDAQ:NDX': '^NDX', 'FOREXCOM:NSXUSD': '^NDX', 'NASDAQ:IXIC': '^IXIC', 'NASDAQ:SOX': '^SOX',
   'DJ:DJI': '^DJI', 'FOREXCOM:DJI': '^DJI', 'TVC:DJI': '^DJI', 'TVC:RUT': '^RUT', 'FOREXCOM:US2000': '^RUT', 'CBOE:VIX': '^VIX', 'CAPITALCOM:VIX': '^VIX', 'TVC:VIX': '^VIX',
   'XETR:DAX': '^GDAXI', 'PEPPERSTONE:GER40': '^GDAXI', 'INDEX:DEU40': '^GDAXI', 'TVC:DAX': '^GDAXI', 'TVC:SX5E': '^STOXX50E', 'INDEX:SX5E': '^STOXX50E', 'PEPPERSTONE:EUSTX50': '^STOXX50E',
   'TVC:UKX': '^FTSE', 'FOREXCOM:UKXGBP': '^FTSE', 'EURONEXT:PX1': '^FCHI', 'INDEX:CAC40': '^FCHI', 'PEPPERSTONE:FRA40': '^FCHI', 'TVC:NI225': '^N225', 'PEPPERSTONE:JPN225': '^N225',
@@ -10173,7 +10184,7 @@ function night34(r, s) {
   if (r.rtc != null && r.close && Math.abs(r.rtc - (r.postmarket_close != null ? r.postmarket_close : r.close)) > 1e-9) return { px: r.rtc, ch: (r.rtc / r.close - 1) * 100 };
   return null;
 }
-const QX34 = Q_COLS.concat(['rtc', 'time', 'type']);
+const QX34 = Q_COLS.concat(['rtc', 'time', 'type', 'premarket_volume', 'postmarket_volume']);
 // the latest price including pre-market, after-hours and overnight (US stocks trade 23 hours a day); used by price alerts
 function extPx34(q) {
   if (!usQ38(q)) return [q.px, ''];   // 3.7.3: a German share's own early price is not US pre-market
@@ -10189,7 +10200,7 @@ scanQuotes = async function (syms) {
   for (let i = 0; i < syms.length; i += 300) {
     const res = await tvScan('global', { symbols: { tickers: syms.slice(i, i + 300) }, columns: QX34 });
     rowsOf(res, QX34).forEach(r => {
-      const q = quotes[r.s] = { px: r.close, ch: r.change, abs: r.change_abs, cur: r.currency, name: r.name, desc: r.description, ex: r.exchange, pre: r.premarket_close, preCh: r.premarket_change, post: r.postmarket_close, postCh: r.postmarket_change, type: r.type, at: Date.now() };
+      const q = quotes[r.s] = { px: r.close, ch: r.change, abs: r.change_abs, cur: r.currency, name: r.name, desc: r.description, ex: r.exchange, pre: r.premarket_close, preCh: r.premarket_change, post: r.postmarket_close, postCh: r.postmarket_change, type: r.type, day: r.time, preVol: r.premarket_volume, postVol: r.postmarket_volume, at: Date.now() };
       const n = night34(r, s); if (n) { q.night = n.px; q.nightCh = n.ch; }
     });
   }

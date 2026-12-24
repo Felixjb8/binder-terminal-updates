@@ -1,28 +1,26 @@
 {
-  "version": "3.7.3",
+  "version": "3.7.4",
   "date": "2026-12-24",
   "engine": "44.9.2",
   "notes": [
-    "All four US trading sessions on every US stock: night, pre-market, day and after-hours",
-    "Your watchlist shows the pre-market or after-hours price next to each US stock",
-    "New Night button on the charts: last night's trading (chart by TradingView)",
-    "Fixed: Mercedes now shows its Frankfurt price in euros"
+    "New in all lists of US indices: the Philadelphia Semiconductor Index (type SOX)",
+    "Move alerts: the same move is never reported twice"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "fa0eddaa2be53a872815e454d035e25a6e176602197508e918980175dff17fa5",
-      "size": 1882314
+      "sha256": "b2331548d09a8fdabd8364e35a48d5a3062bc278c5200dde191f612dca80cbde",
+      "size": 1884498
     },
     "main.js": {
       "sha256": "93c276eb51187415966443397f526bbdf3d58424dd1d1b19a814bd50129fce4c",
       "size": 22303
     },
     "preload.js": {
-      "sha256": "69cd27cf85bec39dbe7073a1870a8c31d0665f6c3d9b2c7dc518a88af2fa0862",
+      "sha256": "0e2a5c59a2b9f1fe60c1f9c7b65fc3a7ab8bc0038740a9ef0b00747fdd30b6cb",
       "size": 1800
     },
     "package.json": {
-      "sha256": "caf6e28a70c4562794fd87d429567a13409e248951779fd0531c0b10ef2e0429",
+      "sha256": "91c5189eb20a5cc4558ad4c36ca29acabf1b7dfd8824b00d6f6b4d82370a1ad7",
       "size": 184
     },
     "feeds.txt": {
