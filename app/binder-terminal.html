@@ -907,6 +907,27 @@ html:not(.ios) #s-dash .chips{max-height:48px}
   html:not(.ios) .vgrid>.panel{grid-area:auto!important;height:460px}
   html:not(.ios) .grid>.panel.low37,html:not(.ios) .vgrid>.panel.low37{height:auto!important;max-height:460px}
 }
+/* ---- v3.7.3: the four US sessions (night, pre-market, day, after-hours) ---- */
+.ss38{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:2px 8px 5px;flex:none}.ss38[hidden]{display:none!important}
+.ss38.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ss38 button{min-width:0;display:flex;align-items:baseline;gap:7px;background:#0a0a0a;border:1px solid #1d1d1d;border-left:2px solid var(--k);color:#cfcfcf;font:500 11px "IBM Plex Mono",monospace;padding:3px 7px;cursor:pointer;white-space:nowrap;overflow:hidden;text-align:left}
+.ss38 button:hover{background:#121212}
+.ss38 .night{--k:#8f8cff;--t:rgba(143,140,255,.16)}.ss38 .pre{--k:#5cb8ff;--t:rgba(92,184,255,.14)}.ss38 .reg{--k:#1fd67f;--t:rgba(31,214,127,.12)}.ss38 .post{--k:#c38bff;--t:rgba(195,139,255,.15)}
+.ss38 .now{background:var(--t)!important;border-color:var(--k)}
+.ss38 small{color:var(--k);font-size:9.5px;letter-spacing:.05em;flex:none}.ss38 s{text-decoration:none}
+.ss38 b{color:#fff;font-weight:500}.ss38 b.f{color:#8a8a8a;font-weight:400}.ss38 .night b.f{color:#a9a6ff}
+.ss38 i{font-style:normal;font-weight:600}.ss38 em{display:none;font-style:normal;color:#666;font-size:10px;margin-left:auto}
+html:not(.ios) .ss38:not(.wide) s{display:none}
+.ss38.wide{padding:0;gap:6px}.ss38.wide button{padding:5px 9px;font-size:12px}.ss38.wide small{font-size:10px}.ss38.wide em{display:inline}
+html:not(.ios) #eq-info .in34>.in34-e.ss38{grid-column:1/3;margin-top:9px}html:not(.ios) #eq-info .in34-g{grid-row:1/4}
+/* the price outside the regular day in lists and tables */
+.x38{font-style:normal;white-space:nowrap;color:#bdbdbd}.x38 i{font-style:normal;font-weight:600;font-size:.88em;letter-spacing:.03em;margin-right:5px}.x38 var{font-style:normal;font-weight:600}
+.x38 i.night,.q34-t th.xh.night{color:#8f8cff}.x38 i.pre,.q34-t th.xh.pre{color:#5cb8ff}.x38 i.post,.q34-t th.xh.post{color:#c38bff}
+.q34-t .xc .v{color:#cfcfcf;margin-right:8px}.nar38 .q34-t .xc .v{display:none}.nar38 .q34-t th,.nar38 .q34-t td{padding-left:6px;padding-right:6px}
+/* the night chart */
+.nb38{height:100%;display:flex;flex-direction:column}.nb38 .tradingview-widget-container{flex:1;min-height:0;width:100%;height:auto!important}.nb38 .tradingview-widget-container__widget{height:100%!important}
+.nb38-n{flex:none;color:#6d6d6d;font-size:10.5px;padding:3px 8px 4px}.nb38-t{color:#8f8cff;font-weight:600;font-size:11px;letter-spacing:.04em}
+.bc34-b.nt{color:#a9a6ff;border-color:#2c2a55}.bc34-b.nt.on{background:#8f8cff;border-color:#8f8cff;color:#000}
 
 /* ===== v3.3 css end ===== */
 </style>
@@ -959,7 +980,7 @@ html:not(.ios) #s-dash .chips{max-height:48px}
     <button data-s="port">PORTFOLIO</button>
     <button data-s="alerts">ALERTS</button>
     <button data-s="paper">PAPER TRADING</button>
-    <button data-s="ext">PRE/POST</button>
+    <button data-s="ext">PRE/POST/NIGHT</button>
     <button data-s="help"><kbd>?</kbd>HELP</button>
     <div id="ribbon"><span class="lbl latest" id="rb-lbl">LATEST</span><span class="src" id="rb-src"></span><a id="rb-link" target="_blank" rel="noopener noreferrer">Loading headlines…</a></div>
   </nav>
@@ -968,7 +989,7 @@ html:not(.ios) #s-dash .chips{max-height:48px}
     <!-- F1 DASHBOARD -->
     <section class="screen" id="s-dash"><div class="grid g-dash">
       <div class="panel a-score"><div class="ph">SECTORS TODAY<span class="hint" id="score-upd">average move of your stocks in each sector · click one to open the watchlist</span></div><div class="pb" id="dash-score"><div class="empty">Loading prices…</div></div></div>
-      <div class="panel a-chart"><div class="ph">CHART <span class="sym" data-sym></span><span class="hint">type any ticker above to change</span><button class="btn" data-eth title="Include pre-market and after-hours trading in the chart"></button></div><div class="pb" id="dash-chart"></div></div>
+      <div class="panel a-chart"><div class="ph">CHART <span class="sym" data-sym></span><span class="hint">type any ticker above to change</span><button class="btn" data-eth title="Show or hide pre-market and after-hours trading in the 1-day and 5-day charts"></button></div><div class="pb" id="dash-chart"></div></div>
       <div class="panel a-watch"><div class="ph">WATCHLIST<span class="hint">click a name to chart it</span></div><div class="chips" id="chips"></div><div class="pb" id="dash-watch"></div></div>
       <div class="panel a-news"><div class="ph">TOP HEADLINES · MARKETS · WORLD · TECH<span class="hint" id="dash-news-upd"></span><button class="btn" data-refresh title="Refresh news now">↻</button></div><div class="pb scroll"><ul class="news" id="dash-news"><li class="empty">Loading…</li></ul></div></div>
       <div class="panel a-mkt"><div class="ph">WORLD MARKETS</div><div class="pb" id="dash-mkt"></div></div>
@@ -981,7 +1002,7 @@ html:not(.ios) #s-dash .chips{max-height:48px}
     <!-- F3 SECURITY -->
     <section class="screen" id="s-equity"><div class="grid g-eq" id="eq-grid">
       <div class="panel a-info"><div class="ph">SECURITY <span class="sym" data-sym></span><span id="eq-fns" style="display:flex;gap:3px;margin-left:10px"></span><span class="hint">quote · range · volume</span></div><div class="pb" id="eq-info"></div></div>
-      <div class="panel a-chart"><div class="ph">CHART <span class="sym" data-sym></span><span class="hint">use the toolbar for intervals & indicators</span><button class="btn" data-eth title="Include pre-market and after-hours trading in the chart"></button></div><div class="pb" id="eq-chart"></div></div>
+      <div class="panel a-chart"><div class="ph">CHART <span class="sym" data-sym></span><span class="hint">use the toolbar for intervals & indicators</span><button class="btn" data-eth title="Show or hide pre-market and after-hours trading in the 1-day and 5-day charts"></button></div><div class="pb" id="eq-chart"></div></div>
       <div class="panel a-ta"><div class="ph">TECHNICAL RATING</div><div class="pb" id="eq-ta"></div></div>
       <div class="panel a-prof"><div class="ph">COMPANY PROFILE</div><div class="pb" id="eq-prof"></div></div>
       <div class="panel a-fin"><div class="ph">FUNDAMENTALS</div><div class="pb" id="eq-fin"></div></div>
@@ -1080,9 +1101,9 @@ html:not(.ios) #s-dash .chips{max-height:48px}
 
     <!-- PRE / POST MARKET -->
     <section class="screen" id="s-ext"><div class="grid g-ext">
-      <div class="panel a-xsess"><div class="ph">US EXTENDED HOURS<span class="hint">overnight 21:00–04:00 ET · pre-market 04:00–09:30 · regular 09:30–16:00 · after-hours 16:00–20:00 · US holidays and early closes included</span></div><div class="pb"><div class="sess" id="x-sess"></div></div></div>
-      <div class="panel a-xtab"><div class="ph">PRE-MARKET & AFTER-HOURS<span class="hint" id="x-upd"></span></div><div class="subbar" id="x-btns"></div><div class="pb scroll" id="x-tab"><div class="empty">Loading…</div></div></div>
-      <div class="panel a-xchart"><div class="ph">CHART <span class="sym" id="x-sym"></span><span class="hint">shaded area = extended hours</span><button class="btn" data-eth title="Include pre-market and after-hours trading in the chart"></button></div><div class="pb" id="x-chart"></div></div>
+      <div class="panel a-xsess"><div class="ph">US TRADING HOURS<span class="hint">overnight 21:00–04:00 ET · pre-market 04:00–09:30 · regular 09:30–16:00 · after-hours 16:00–20:00 · US holidays and early closes included</span></div><div class="pb"><div class="sess" id="x-sess"></div></div></div>
+      <div class="panel a-xtab"><div class="ph">PRE-MARKET, AFTER-HOURS & NIGHT<span class="hint" id="x-upd"></span></div><div class="subbar" id="x-btns"></div><div class="pb scroll" id="x-tab"><div class="empty">Loading…</div></div></div>
+      <div class="panel a-xchart"><div class="ph">CHART <span class="sym" id="x-sym"></span><span class="hint">blue = pre-market · violet = after-hours</span><button class="btn" data-eth title="Show or hide pre-market and after-hours trading in the 1-day and 5-day charts"></button></div><div class="pb" id="x-chart"></div></div>
       <div class="panel a-xfut"><div class="ph">US INDEXES · LIVE<span class="hint">index prices that trade almost 24 hours, so they move in pre-market and after-hours too</span></div><div class="pb" id="x-fut"></div></div>
     </div></section>
 
@@ -1169,8 +1190,9 @@ html:not(.ios) #s-dash .chips{max-height:48px}
     <b>SCREEN</b><span>Stock screener: filter by market value, P/E, dividend, margin, performance, analyst view</span>
     <b>DIV · IPO · SPLITS</b><span>Dividend, IPO and stock-split calendars (Mac app)</span>
     <b>AAPL INS · AAPL SI</b><span>Insider trading and short interest for a US stock (Mac app)</span>
-    <b>PRE · POST</b><span>Pre-market and after-hours trading: your stocks, index funds and futures (also EXT)</span>
-    <b>ETH</b><span>Button above the charts: show or hide pre-market and after-hours candles</span>
+    <b>PRE · POST · NIGHT</b><span>US trading outside the regular day: your stocks, index funds and futures before the open, after the close and overnight (NIGHT NVDA opens one stock's night chart)</span>
+    <b>PRE/AFTER ✓</b><span>Button above the charts: show or hide pre-market (blue) and after-hours (violet)</span>
+    <b>☾ Night</b><span>Button on every US stock chart: last night's trading, 21:00–04:00 New York time</span>
     <h4>NEW IN 3.2 · RATES, MACRO, SCANS, OPTIONS, COMMODITIES, FX/CRYPTO+</h4>
     <b>RATES tab</b><span>Money markets (BTMM: fed funds, SOFR, repo, T-bills), Treasury auctions, central banks of the world with the Fed dot plot, statement changes and speeches, euro spreads, yield-curve history and a bond calculator (YAS)</span>
     <b>MACRO tab</b><span>Recession watch, GDP/inflation nowcasts, liquidity (Fed balance sheet, TGA, reverse repo), banks &amp; credit, market valuation, US debt &amp; deficit, trade &amp; ports, IMF/OECD world outlook, euro area, alternative data (air travel)</span>
@@ -1785,7 +1807,9 @@ async function tvScan(market, body) {
   if (!r.ok) throw new Error('scan ' + r.status);
   return r.json();
 }
-const rowsOf = (res, cols) => (res.data || []).map(x => Object.assign({ s: x.s }, Object.fromEntries(cols.map((c, i) => [c, x.d[i]]))));
+const rowsOf = (res, cols) => (res.data || []).map(x => { const r = Object.assign({ s: x.s }, Object.fromEntries(cols.map((c, i) => [c, x.d[i]])));
+  // 3.7.3: the feed updates the change in dollars a little later than the price and the percent: work it out from those two, so they always match
+  if (r.change_abs != null && r.close > 0 && r.change != null && r.change > -100) r.change_abs = r.close - r.close / (1 + r.change / 100); return r; });
 const pct = v => v == null || !isFinite(v) ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%';
 const num = (v, d) => v == null || !isFinite(v) ? '–' : v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 function pxFmt(v) { if (v == null || !isFinite(v)) return '–'; const a = Math.abs(v); return num(v, a >= 1000 ? 2 : a >= 10 ? 2 : a >= 1 ? 3 : a >= 0.01 ? 4 : 6); }
@@ -2127,7 +2151,7 @@ loadTV().then(() => { renderTVFooter(); if (state.tvRemind) askNotify(); });
 const Q_COLS = ['name', 'description', 'close', 'change', 'change_abs', 'currency', 'exchange', 'premarket_close', 'premarket_change', 'premarket_change_abs', 'postmarket_close', 'postmarket_change', 'postmarket_change_abs'];
 const EXT_ETFS = ['AMEX:SPY', 'NASDAQ:QQQ', 'AMEX:DIA', 'AMEX:IWM'];
 const EXT_FUT = ['CME_MINI:ES1!', 'CME_MINI:NQ1!', 'CBOT_MINI:YM1!', 'CME_MINI:RTY1!'];
-const scanMap = store.get('scanMap', {}) || {};   // what you typed -> scanner symbol ('' = not available)
+const scanMap = store.get('scanMapV', 0) < 38 ? {} : store.get('scanMap', {}) || {}; store.set('scanMapV', 38);   // what you typed -> scanner symbol ('' = not available)
 const quotes = {};                                  // scanner symbol -> latest quote
 let quotesAt = 0, quotesBusy = false;
 const quoteListeners = [];
@@ -2156,8 +2180,8 @@ async function resolveScan(list) {
         if (!b || k[0] < b.k[0] || (k[0] === b.k[0] && k[1] < b.k[1])) best[r.name] = { k, s: r.s };
       });
       const miss = names.filter(n => !best[n]);
-      if (miss.length) rowsOf(await tvScan('global', { filter: [{ left: 'name', operation: 'in_range', right: miss }], columns: ['name', 'market_cap_basic'], range: [0, 600] }), ['name', 'market_cap_basic']).forEach(r => {
-        const b = best[r.name], m = -(r.market_cap_basic || 0); if (!b || m < b.k[1]) best[r.name] = { k: [0, m], s: r.s };
+      if (miss.length) rowsOf(await tvScan('global', { filter: [{ left: 'name', operation: 'in_range', right: miss }], columns: ['name', 'market_cap_basic', 'is_primary'], range: [0, 600] }), ['name', 'market_cap_basic', 'is_primary']).forEach(r => {
+        const b = best[r.name], k = [r.is_primary ? 0 : 1, -(r.market_cap_basic || 0)]; if (!b || k[0] < b.k[0] || (k[0] === b.k[0] && k[1] < b.k[1])) best[r.name] = { k, s: r.s };   // 3.7.3: the home exchange first
       });
       need.forEach(w => { const n = nameOf(w); scanMap[w] = best[n] ? best[n].s : ''; });
       store.set('scanMap', scanMap);
@@ -2636,7 +2660,7 @@ function renderUsFooter() {
 }
 $('#us-foot').addEventListener('click', () => show('ext'));
 setInterval(renderUsFooter, 30000); renderUsFooter();
-function renderEthButtons() { $$('[data-eth]').forEach(b => { b.textContent = state.eth ? 'ETH ✓' : 'ETH off'; b.classList.toggle('on', state.eth); }); }
+function renderEthButtons() { $$('[data-eth]').forEach(b => { b.textContent = state.eth ? 'PRE/AFTER ✓' : 'PRE/AFTER OFF'; b.classList.toggle('on', state.eth); }); }
 $$('[data-eth]').forEach(b => b.addEventListener('click', () => {
   state.eth = !state.eth; store.set('eth', state.eth); renderEthButtons();
   toast(state.eth ? 'Charts now include pre-market and after-hours' : 'Charts show regular trading hours only');
@@ -2648,7 +2672,8 @@ $$('[data-eth]').forEach(b => b.addEventListener('click', () => {
 renderEthButtons();
 
 state.xView = store.get('xView', 'active'); state.xSym = store.get('xSym', 'NASDAQ:NVDA');
-function renderExtChart() { $('#x-sym').textContent = short(state.xSym); tv('x-chart', 'advanced-chart', chartCfg(state.xSym, { interval: '5', range: '1D', hide_side_toolbar: true })); }
+function renderExtChart() { $('#x-sym').textContent = short(state.xSym); tv('x-chart', 'advanced-chart', chartCfg(state.xSym, { interval: '5', range: '1D', hide_side_toolbar: true }));
+  const c = $('#x-chart .bc34'), ch = c && c._ch34; if (ch && (state.xView === 'night' || usSession().key === 'night') && canNight38(ch)) night38(ch, true); }   // 3.7.3
 function renderExt(first) {
   const s = usSession(), now = Date.now();
   if (first) {
@@ -2670,18 +2695,19 @@ function renderExt(first) {
   box.appendChild(tl);
   // table
   const btns = $('#x-btns'); btns.innerHTML = '';
-  [['active', 'BIGGEST MOVERS'], ['night', 'OVERNIGHT'], ['pre', 'PRE-MARKET'], ['post', 'AFTER-HOURS'], ['all', 'ALL MY STOCKS']].forEach(([k, l]) => { const b = document.createElement('button'); b.className = 'btn' + (state.xView === k ? ' on' : ''); b.textContent = l; b.onclick = () => { state.xView = k; store.set('xView', k); renderExt(); }; btns.appendChild(b); });
+  [['active', 'BIGGEST MOVERS'], ['night', 'OVERNIGHT'], ['pre', 'PRE-MARKET'], ['post', 'AFTER-HOURS'], ['all', 'ALL MY STOCKS']].forEach(([k, l]) => { const b = document.createElement('button'); b.className = 'btn' + (state.xView === k ? ' on' : ''); b.textContent = l; b.onclick = () => { const was = state.xView; state.xView = k; store.set('xView', k); renderExt(); if ((k === 'night') !== (was === 'night')) renderExtChart(); }; btns.appendChild(b); });
   const activeOf = q => { const pre = q.preCh, post = q.postCh, night = q.night != null ? q.nightCh : null; if (s.key === 'night') return night != null ? night : post != null ? post : null; if (s.key === 'pre') return pre != null ? pre : null; if (s.key === 'post') return post != null ? post : null; if (s.key === 'reg') return q.ch; return post != null ? post : pre != null ? pre : null; };
   const US_EX = ['NASDAQ', 'NYSE', 'AMEX', 'OTC', 'ARCA', 'BATS', 'NYSEARCA'];
   const stocks = state.watch.filter(isStock).map(w => [w, quoteOf(w)]).filter(([, q]) => q && US_EX.includes(q.ex));
   const withExt = stocks.filter(([, q]) => q.pre != null || q.post != null || q.night != null);
   const view = state.xView;
   let rows = view === 'all' ? stocks : view === 'night' ? stocks.filter(([, q]) => q.night != null) : view === 'pre' ? stocks.filter(([, q]) => q.pre != null) : view === 'post' ? stocks.filter(([, q]) => q.post != null) : withExt;
-  rows = rows.slice().sort((a, b) => { const av = view === 'night' ? a[1].nightCh : view === 'pre' ? a[1].preCh : view === 'post' ? a[1].postCh : (activeOf(a[1]) ?? a[1].ch), bv = view === 'night' ? b[1].nightCh : view === 'pre' ? b[1].preCh : view === 'post' ? b[1].postCh : (activeOf(b[1]) ?? b[1].ch); return Math.abs(bv || 0) - Math.abs(av || 0); });
+  const noNight = view === 'night' && !rows.length; if (noNight) rows = stocks;   // 3.7.3: the feed has no night prices: list the stocks, a click opens the night chart
+  rows = rows.slice().sort((a, b) => { const av = noNight ? (a[1].postCh ?? a[1].ch) : view === 'night' ? a[1].nightCh : view === 'pre' ? a[1].preCh : view === 'post' ? a[1].postCh : (activeOf(a[1]) ?? a[1].ch), bv = noNight ? (b[1].postCh ?? b[1].ch) : view === 'night' ? b[1].nightCh : view === 'pre' ? b[1].preCh : view === 'post' ? b[1].postCh : (activeOf(b[1]) ?? b[1].ch); return Math.abs(bv || 0) - Math.abs(av || 0); });
   const tbl = $('#x-tab'); tbl.innerHTML = '';
   const t = document.createElement('table'); t.className = 'q';
-  const phone = document.documentElement.classList.contains('ios'), heads = { last: '<th>LAST CLOSE</th><th>DAY %</th>', night: '<th title="Overnight session, 21:00–04:00 New York time">OVERNIGHT</th><th>NIGHT %</th>', pre: '<th>PRE-MKT</th><th>PRE %</th>', post: '<th>AFTER-HRS</th><th>AFTER %</th>' };
-  const lead = ['night', 'pre', 'post'].includes(view) ? view : ['night', 'pre', 'post'].includes(s.key) ? s.key : 'post', cols = phone ? [lead, 'last'].concat(['night', 'pre', 'post'].filter(k => k !== lead)) : ['last', 'night', 'pre', 'post'];
+  const hasNight = stocks.some(([, q]) => q.night != null), phone = document.documentElement.classList.contains('ios'), heads = { last: '<th>LAST CLOSE</th><th>DAY %</th>', night: '<th title="Overnight session, 21:00–04:00 New York time">OVERNIGHT</th><th>NIGHT %</th>', pre: '<th>PRE-MKT</th><th>PRE %</th>', post: '<th>AFTER-HRS</th><th>AFTER %</th>' };
+  const lead0 = ['night', 'pre', 'post'].includes(view) ? view : ['night', 'pre', 'post'].includes(s.key) ? s.key : s.key === 'reg' ? 'pre' : 'post', lead = lead0 === 'night' && !hasNight ? 'post' : lead0, cols = (phone ? [lead, 'last'].concat(['night', 'pre', 'post'].filter(k => k !== lead)) : ['last', 'night', 'pre', 'post']).filter(k => k !== 'night' || hasNight);
   t.innerHTML = '<thead><tr><th>SYMBOL</th>' + (phone ? '' : '<th style="text-align:left">NAME</th>') + cols.map(k => heads[k]).join('') + '</tr></thead>';
   const tb = document.createElement('tbody');
   const addRow = (sym, label_, name, q, cls) => {
@@ -2699,9 +2725,9 @@ function renderExt(first) {
   [['AMEX:SPY', 'SPY', 'S&P 500'], ['NASDAQ:QQQ', 'QQQ', 'Nasdaq 100'], ['AMEX:DIA', 'DIA', 'Dow Jones'], ['AMEX:IWM', 'IWM', 'Russell 2000']].forEach(([sym, l, nm]) => { const q = quotes[sym]; if (q) addRow(sym, l, nm + ' fund', q); });
   sec('US INDEX FUTURES (nearly 24 hours)');
   [['CME_MINI:ES1!', 'S&P 500 futures'], ['CME_MINI:NQ1!', 'Nasdaq 100 futures'], ['CBOT_MINI:YM1!', 'Dow futures'], ['CME_MINI:RTY1!', 'Russell 2000 futures']].forEach(([sym, nm]) => { const q = quotes[sym]; if (q) addRow(sym, short(sym).replace('1!', ''), nm, { px: q.px, ch: q.ch }); });
-  sec(view === 'all' ? 'ALL YOUR STOCKS' : view === 'night' ? 'YOUR STOCKS · OVERNIGHT (21:00–04:00 NEW YORK)' : view === 'pre' ? 'YOUR STOCKS · PRE-MARKET' : view === 'post' ? 'YOUR STOCKS · AFTER-HOURS' : 'YOUR STOCKS WITH EXTENDED-HOURS TRADING · BIGGEST MOVES FIRST');
+  sec(view === 'all' ? 'ALL YOUR STOCKS' : view === 'night' ? (noNight ? 'YOUR STOCKS · CLICK ONE FOR ITS NIGHT CHART' : 'YOUR STOCKS · OVERNIGHT (21:00–04:00 NEW YORK)') : view === 'pre' ? 'YOUR STOCKS · PRE-MARKET' : view === 'post' ? 'YOUR STOCKS · AFTER-HOURS' : 'YOUR STOCKS WITH EXTENDED-HOURS TRADING · BIGGEST MOVES FIRST');
   rows.slice(0, 120).forEach(([w, q]) => addRow(resolve(w) || w, label(w), q.desc, q, ''));
-  if (!rows.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10; td.className = 'nm'; td.textContent = !quotesAt ? 'Loading prices…' : view === 'night' ? (s.key === 'night' ? 'No overnight trades in your stocks yet.' : 'The overnight session runs 21:00–04:00 New York time (' + new Date(Date.now() + (1260 - s.min) * 60000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '–' + new Date(Date.now() + (240 - s.min) * 60000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' your time), Sunday to Thursday nights. Overnight prices show here while it trades.') : 'None of your stocks have extended-hours trades right now.'; tr.appendChild(td); tb.appendChild(tr); }
+  if (!rows.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10; td.className = 'nm'; td.textContent = !quotesAt ? 'Loading prices…' : 'None of your stocks have extended-hours trades right now.'; tr.appendChild(td); tb.appendChild(tr); }
   t.appendChild(tb); tbl.appendChild(t);
   $('#x-upd').textContent = quotesAt ? withExt.length + ' of your stocks have extended-hours prices · updated ' + new Date(quotesAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · click a row to chart it' : '';
 }
@@ -7617,7 +7643,7 @@ const FUNCS = [['DES', 'Description: company profile and key facts'], ['GP', 'Pr
   ['DVD', 'Dividends: history, yield, growth'], ['RV', 'Relative value against similar companies'], ['ERN', 'Earnings reactions: how the stock moved after each report']];
 const FN_NAMES = Object.fromEntries(FUNCS.map(([k, d]) => [k, d.split(':')[0]]));
 const AC_CMDS = [['DASH', 'Dashboard'], ['BRIEF', 'Morning briefing'], ['WL', 'Watchlist (live prices)'], ['MON', 'Watchlist with your own columns'], ['MKT', 'Markets and movers'], ['FX', 'Currencies'], ['BONDS', 'Bonds and yield curve'], ['CRYPTO', 'Crypto'],
-  ['NEWS', 'All news'], ['CAL', 'Economic and earnings calendar'], ['TV', 'Bloomberg TV guide'], ['HEAT', 'Heat map'], ['COMPARE', 'Compare stocks side by side'], ['PAPER', 'Paper trading'], ['PRE', 'Pre-market and after-hours'],
+  ['NEWS', 'All news'], ['CAL', 'Economic and earnings calendar'], ['TV', 'Bloomberg TV guide'], ['HEAT', 'Heat map'], ['COMPARE', 'Compare stocks side by side'], ['PAPER', 'Paper trading'], ['PRE', 'Pre-market, after-hours and night trading'],
   ['DES', 'Description of the current stock'], ['GP', 'Price chart of the current stock'], ['FA', 'Financials of the current stock'], ['CN', 'News on the current stock'], ['ANR', 'Analyst ratings of the current stock'], ['EE', 'Earnings of the current stock'],
   ['ECON', 'Economy: housing, inflation, jobs, rates'], ['HOUSING', 'Housing market data'], ['INFLATION', 'Inflation (CPI, PCE) data'], ['JOBS', 'Jobs and wages'], ['ECST', 'Country dashboards'], ['GLOBAL', 'World, sectors, commodities, volatility, breadth'], ['COMMODS', 'Commodities and forward curves'], ['BREADTH', 'Market breadth'], ['FEAR', 'Volatility and fear gauge'], ['MEMB', 'Index members: MEMB SPX'], ['SCREEN', 'Stock screener'], ['DIV', 'Dividend calendar'], ['IPO', 'IPO calendar'], ['SPLITS', 'Stock split calendar'], ['ALERTS', 'Price and move alerts'], ['LIST', 'Copy your watchlist'], ['HELP', 'All commands'],
   ['LAUNCH', 'Launchpad: your own screen of panels'], ['SHIP', 'Shipping: chokepoints, freight, sea conditions'], ['ENERGY', 'Energy: oil & gas futures, EIA inventories, power prices'], ['ODDS', 'Fed rate odds (WIRP) and prediction markets'], ['WIRP', 'What markets expect from the Fed'],
@@ -9543,6 +9569,7 @@ function bchart34(el, cfg, kind) {
   root.append(head, bar, plot); el.appendChild(root);
   const ch = { el, root, head, bar, plot, o, data: null, cmp: [], hover: null, at: 0 };
   root._ch34 = ch; charts34.add(ch);
+  if (!isIOS34() && el.id === 'dash-chart' && !o.compare.length) { const st = ce('div'); head.after(st); strip38(st, o.sym, { night: () => night38(ch, true), day: () => { if (ch.night) night38(ch, false); } }); }   // 3.7.3: night, pre-market, day, after-hours
   toolbar34(ch); load34(ch);
   new ResizeObserver(() => { if (ch.data) requestAnimationFrame(() => resized34(ch)); }).observe(plot);
   return ch;
@@ -9550,11 +9577,12 @@ function bchart34(el, cfg, kind) {
 function toolbar34(ch) {
   const o = ch.o, b = ch.bar; b.innerHTML = '';
   if (!o.toolbar && !o.ranges) { b.style.display = 'none'; return; }
-  const pick = (k, v) => { o[k] = v; if (o.big) { state.ch34[k] = v; store.set('ch34', state.ch34); } toolbar34(ch); load34(ch); };
+  const pick = (k, v) => { ch.night = false; ch.root.classList.remove('night'); o[k] = v; if (o.big) { state.ch34[k] = v; store.set('ch34', state.ch34); } toolbar34(ch); load34(ch); };
   const rg = ce('div', 'bc34-g');
-  (isIOS34() ? ['1D', '5D', '1M', 'YTD', '1Y', '5Y', 'ALL'] : R34).forEach(r => { const x = ce('button', 'bc34-b' + (o.range === r ? ' on' : ''), r === 'ALL' ? 'All' : r); x.onclick = () => pick('range', r); rg.appendChild(x); });
+  if (canNight38(ch)) { const x = ce('button', 'bc34-b nt' + (ch.night ? ' on' : ''), isIOS34() ? 'Night' : '☾ Night'); x.title = 'Last night\'s trading, 21:00–04:00 New York time'; x.onclick = () => night38(ch, !ch.night); rg.appendChild(x); }
+  (isIOS34() ? ['1D', '5D', '1M', 'YTD', '1Y', '5Y', 'ALL'] : R34).forEach(r => { const x = ce('button', 'bc34-b' + (o.range === r && !ch.night ? ' on' : ''), r === 'ALL' ? 'All' : r); x.onclick = () => pick('range', r); rg.appendChild(x); });
   b.appendChild(rg);
-  if (!o.toolbar || o.compare.length) return;
+  if (!o.toolbar || o.compare.length || ch.night) return;
   const sg = ce('div', 'bc34-g');
   [['line', 'Line'], ['area', 'Area'], ['candles', 'Candles']].forEach(([k, l]) => { const x = ce('button', 'bc34-b' + (o.style === k ? ' on' : ''), l); x.onclick = () => pick('style', k); sg.appendChild(x); });
   b.appendChild(sg);
@@ -9565,6 +9593,7 @@ function toolbar34(ch) {
   b.appendChild(tg);
 }
 async function load34(ch, quiet) {
+  if (ch.night) return;   // the night chart refreshes itself
   const o = ch.o, ask = ++ch.ask || (ch.ask = 1);
   if (!quiet) { ch.plot.innerHTML = '<div class="bc34-msg">Loading chart…</div>'; }
   if (!hasApp()) { ch.plot.innerHTML = '<div class="bc34-msg">Charts need the Binder Terminal app.</div>'; return; }
@@ -9575,6 +9604,7 @@ async function load34(ch, quiet) {
     if (!d.bars.length) throw new Error('no data');
     ch.data = d; ch.cmp = cmp.map((h, i) => h && { sym: o.compare[i], h }).filter(Boolean); ch.at = Date.now();
     draw34(ch);
+    if (o.kind !== 'mini' && ch.bar.style.display !== 'none' && canNight38(ch) && !ch.bar.querySelector('.nt')) toolbar34(ch);   // the exchange of a plain ticker is only known now
   } catch (e) {
     if (ask !== ch.ask) return;
     if (quiet && ch.data) return;   // keep the last picture when a refresh fails
@@ -9599,12 +9629,13 @@ function head34(ch, i) {
 }
 // 3.7.1: redraw only when the drawing area really changed (sub-pixel changes made the chart redraw under the mouse)
 function resized34(ch) {
+  if (ch.night) return;
   const g = ch.geo, w = Math.max(120, Math.round(ch.plot.clientWidth)), h = Math.max(80, Math.round(ch.plot.clientHeight));
   if (g && g.W === w && g.H === h && ch.plot.querySelector('svg')) return;
   draw34(ch);
 }
 function draw34(ch) {
-  const d = ch.data, o = ch.o; if (!d) return;
+  const d = ch.data, o = ch.o; if (!d || ch.night) return;
   const W = Math.max(120, Math.round(ch.plot.clientWidth)), H = Math.max(80, Math.round(ch.plot.clientHeight)); if (!ch.plot.clientWidth) return;
   const bars = d.bars, n = bars.length, closes = bars.map(b => b.c), tiny = H < 150 || W < 260;
   let R = tiny ? 4 : 58; const B = tiny ? 2 : 20, T = 6;
@@ -9638,9 +9669,13 @@ function draw34(ch) {
   svg.push('<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="display:block;touch-action:pan-y" xmlns="http://www.w3.org/2000/svg">');
   // sessions: pre-market, after-hours and overnight shaded on intraday charts
   if (intraday34(o.range) && d.meta.regular && d.meta.regular.length && o.range !== '1M') {
-    const inReg = t => d.meta.regular.some(([a, b]) => t >= a && t < b);
-    let s0 = null;
-    for (let i = 0; i <= n; i++) { const out = i < n && !inReg(bars[i].t); if (out && s0 == null) s0 = i; if (!out && s0 != null) { svg.push('<rect x="' + (s0 * bw).toFixed(1) + '" y="' + T + '" width="' + ((i - s0) * bw).toFixed(1) + '" height="' + mainH + '" fill="rgba(92,184,255,0.045)"/>'); s0 = null; } }
+    // 3.7.3: before the open in blue, after the close in violet, each with its name
+    const us = !!usTk38(o.sym), kind = t => { const g = d.meta.regular; if (g.some(([a, b]) => t >= a && t < b)) return ''; const nx = g.find(([a]) => a > t), pv = g.filter(([, b]) => b <= t).pop(); return !pv || (nx && nx[0] - t < t - pv[1]) ? 'pre' : 'post'; };
+    let s0 = 0, k0 = kind(bars[0].t);
+    for (let i = 1; i <= n; i++) { const k = i < n ? kind(bars[i].t) : null; if (k === k0) continue;
+      if (k0) { const x = s0 * bw, w = (i - s0) * bw, pre = k0 === 'pre'; svg.push('<rect x="' + x.toFixed(1) + '" y="' + T + '" width="' + w.toFixed(1) + '" height="' + mainH + '" fill="' + (pre ? 'rgba(92,184,255,0.075)' : 'rgba(195,139,255,0.085)') + '"/>');
+        if (us && !tiny && w > 76) svg.push('<text x="' + (x + 5).toFixed(1) + '" y="' + (T + 11) + '" fill="' + (pre ? '#5cb8ff' : '#c38bff') + '" font-size="9.5" letter-spacing=".5">' + (pre ? 'PRE-MARKET' : 'AFTER-HOURS') + '</text>'); }
+      s0 = i; k0 = k; }
   }
   // grid and price axis
   const step = niceStep((hi - lo) / Math.max(2, Math.round(mainH / 55)));
@@ -9765,7 +9800,7 @@ tvScan = async function (market, body) {
   finally { scanBusy34--; const n = scanWait34.shift(); if (n) n(); }
 };
 // quotes with the usual columns: asked for at the same moment -> one request; kept 30 seconds for everyone
-const QC34 = ['close', 'change', 'change_abs', 'description', 'currency', 'exchange', 'type'], qCache34 = {}, qWant34 = new Map(); let qTimer34 = 0;
+const QC34 = ['close', 'change', 'change_abs', 'description', 'currency', 'exchange', 'type', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change', 'rtc', 'time'], qCache34 = {}, qWant34 = new Map(); let qTimer34 = 0;
 function qStd34(scanSyms) {
   return Promise.all(scanSyms.map(s => { const c = qCache34[s]; if (c && Date.now() - c.at < 30000) return c.row;
     if (!qWant34.has(s)) { let res; const p = new Promise(r => { res = r; }); qWant34.set(s, { p, res }); }
@@ -9828,8 +9863,11 @@ function quotes34(el, cfg) {
     tabs.style.display = groups.length > 1 ? '' : 'none';
     const g = groups[cur]; if (!g) { body.innerHTML = '<div class="empty">Nothing to show.</div>'; return; }
     const q = await q34(g.list.map(x => x.s)).catch(() => ({}));
-    body.innerHTML = '<table class="q34-t"><thead><tr><th>Name</th><th>Last</th><th>Change</th><th>%</th></tr></thead><tbody>' + g.list.map(x => { const r = q[x.s];
-      return '<tr data-s="' + esc34(x.s) + '"><td class="n">' + esc34(x.d) + '</td><td class="v">' + (r && r.close != null ? pxFmt(r.close) : '–') + '</td><td class="' + dir(r && r.change) + '">' + (r && r.change_abs != null ? sgn(r.change_abs, Math.abs(r.close) < 10 ? 4 : 2) : '–') + '</td><td class="' + dir(r && r.change) + ' b">' + (r ? pct(r.change) : '–') + '</td></tr>'; }).join('') + '</tbody></table>';
+    // 3.7.3: outside the regular US day, US stocks get one more column: night, pre-market or after-hours
+    const ext = {}; let xk = ''; g.list.forEach(x => { const st = quotes[scanOf34(x.s)], e = x38(st && st.live && Date.now() - st.live < 60000 ? st : row38(q[x.s])); if (e) { ext[x.s] = e; xk = xk || e[0]; } });
+    root.classList.toggle('nar38', el.clientWidth < 440);
+    body.innerHTML = '<table class="q34-t"><thead><tr><th>Name</th><th>Last</th><th>Change</th><th>%</th>' + (xk ? '<th class="xh ' + xk + '">' + X38H[xk] + '</th>' : '') + '</tr></thead><tbody>' + g.list.map(x => { const r = q[x.s], e = ext[x.s];
+      return '<tr data-s="' + esc34(x.s) + '"><td class="n">' + esc34(x.d) + '</td><td class="v">' + (r && r.close != null ? pxFmt(r.close) : '–') + '</td><td class="' + dir(r && r.change) + '">' + (r && r.change_abs != null ? sgn(r.change_abs, Math.abs(r.close) < 10 ? 4 : 2) : '–') + '</td><td class="' + dir(r && r.change) + ' b">' + (r ? pct(r.change) : '–') + '</td>' + (xk ? '<td class="xc">' + (e ? '<span class="v">' + pxFmt(e[1]) + '</span><span class="' + dir(e[2]) + '">' + pct(e[2]) + '</span>' : '') + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table>';
   };
   body.onclick = e => { const tr = e.target.closest('tr[data-s]'); if (tr) open34(tr.dataset.s); };
   draw(); live34w.add({ el, fn: draw });
@@ -9856,23 +9894,17 @@ function info34(el, sym) {
   el.innerHTML = '<div class="bc34-msg">Loading…</div>'; const s0 = unlive34(sym);
   const draw = async () => {
     const r = (await q34([s0], INFO_COLS34).catch(() => ({})))[s0]; if (!r) { el.innerHTML = '<div class="bc34-msg">No quote for ' + esc34(short(sym)) + ' right now.</div>'; return; }
-    const us = usSession(), usx = /^(stock|fund|dr)$/.test(r.type || '') && /^(NASDAQ|NYSE|AMEX|ARCA|BATS|OTC)/.test(r.exchange || ''), ext = [];
-    if (usx) {
-      const qq = quotes[scanMap[s0] || s0], lv = qq && qq.live && Date.now() - qq.live < 60000 ? qq : null;
-      const n = us.key === 'night' ? (lv && lv.night != null ? { px: lv.night, ch: lv.nightCh } : night34(r, us)) : null;
-      if (n) ext.push(['Overnight', n.px, n.ch]);
-      if (us.key === 'pre' && r.premarket_close != null) ext.push(['Pre-market', lv && lv.pre != null ? lv.pre : r.premarket_close, lv && lv.pre != null ? lv.preCh : r.premarket_change]);
-      else if (us.key !== 'reg' && r.postmarket_close != null) ext.push([us.key === 'post' ? 'After hours' : 'After-hours close', lv && lv.post != null && us.key === 'post' ? lv.post : r.postmarket_close, lv && lv.post != null && us.key === 'post' ? lv.postCh : r.postmarket_change]);
-      if (us.key === 'night' && !n) ext.push(['Overnight', null, null]);
-    }
     const stat = (k, v) => v ? '<div class="in34-s"><small>' + k + '</small><b>' + v + '</b></div>' : '';
     const nd = r.earnings_release_next_date ? new Date(r.earnings_release_next_date * 1000) : null;
     el.innerHTML = '<div class="in34"><div class="in34-n">' + esc34(r.description || short(sym)) + '</div><div class="in34-x">' + esc34(short(s0)) + ' · ' + esc34(r.exchange || '') + (r.currency ? ' · ' + esc34(r.currency) : '') + '</div>' +
       '<div class="in34-p"><span class="v">' + pxFmt(r.close) + '</span>' + chg34(r, true) + '</div>' +
-      ext.map(e => '<div class="in34-e"><span class="ses">' + (e[0] === 'Overnight' ? '☾ ' : '') + e[0] + '</span> ' + (e[1] == null ? '<span class="dim">no trades yet</span>' : pxFmt(e[1]) + ' <span class="' + dir(e[2]) + '">' + pct(e[2]) + '</span>') + '</div>').join('') +
+      '<div class="in34-e"></div>' +
       '<div class="in34-g">' + stat('Next earnings', nd && nd > new Date() ? nd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '') + stat('EPS (12 months)', r.earnings_per_share_diluted_ttm != null ? r.earnings_per_share_diluted_ttm.toFixed(2) : '') +
       stat('Market value', r.market_cap_basic ? big34(r.market_cap_basic) : '') + stat('Dividend yield', r.dividends_yield_current ? r.dividends_yield_current.toFixed(2) + '%' : '') +
       stat('52-week range', r.price_52_week_low != null ? pxFmt(r.price_52_week_low) + ' – ' + pxFmt(r.price_52_week_high) : '') + '</div></div>';
+    // 3.7.3: all four sessions; the night opens the night chart below (or the PRE/POST/NIGHT screen)
+    const e = el.querySelector('.in34-e'), chart = on => { const c = $('#eq-chart .bc34'), ch = c && c._ch34; if (ch && !!ch.night !== on) night38(ch, on); }; e.classList.add('ss38', 'wide');
+    paintStrip38(e, sym, r, el.id === 'eq-info' ? { night: () => chart(true), day: () => chart(false) } : null);
   };
   draw(); live34w.add({ el, fn: draw });
 }
@@ -10068,11 +10100,20 @@ function rowNQ34(r, status) {
   if (!r) return null;
   const d = r.primaryData || r, px = numNQ34(d.lastSalePrice || d.lastsale || d.price); if (px == null) return null;
   const stamp = String(d.lastTradeTimestamp || d.lastTrade || '') + ' ' + String(status || r.marketStatus || '');
-  const when = /over ?night/i.test(stamp) ? 'night' : /after/i.test(stamp) ? 'post' : /pre/i.test(stamp) ? 'pre' : 'reg';
+  const when = /over ?night|night/i.test(stamp) ? 'night' : /after/i.test(stamp) ? 'post' : /pre/i.test(stamp) ? 'pre' : /open/i.test(stamp) ? 'reg' : stampSes38(stamp);
   return { px, ch: numNQ34(d.netChange || d.netchange), pc: numNQ34(d.percentageChange || d.pctchange), when };
 }
+// "Dec 24, 2026 7:59 AM ET" -> the session that trade belongs to; null when there is no time (then it is simply the last close)
+function stampSes38(t) {
+  const m = String(t).match(/([A-Z][a-z]{2})[a-z]* (\d{1,2}), (\d{4}),? (\d{1,2}):(\d{2})(?::\d{2})? ?([AP]M)/i); if (!m) return null;
+  const mo = 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[1].toLowerCase()) / 3, et = tzDay('America/New_York', Date.now()), day = m[3] + '-' + pad2(mo + 1) + '-' + pad2(m[2]);
+  const min = (+m[4] % 12 + (/p/i.test(m[6]) ? 12 : 0)) * 60 + +m[5]; if (day !== et && !(day === addDays(et, -1) && min >= 1260)) return null;   // an older trade says nothing about now
+  const s = usSession(); return min >= 1260 || min < 240 ? 'night' : min < 570 ? 'pre' : min <= s.regEnd ? 'reg' : 'post';
+}
 function applyLive34(q, v, s) {
-  const cur = quotes[q] || (quotes[q] = {}), when = v.when === 'reg' && s.key !== 'reg' ? (s.key === 'pre' ? 'pre' : s.key === 'night' ? 'night' : 'post') : v.when;
+  // 3.7.3: outside the regular day a price without a session is the last close, not a night or pre-market price: leave it out
+  const when = v.when || (s.key === 'reg' ? 'reg' : null); if (!when || (when === 'reg' && s.key !== 'reg')) return false;
+  const cur = quotes[q] || (quotes[q] = {});
   if (when === 'reg') { cur.px = v.px; if (v.pc != null) cur.ch = v.pc; if (v.ch != null) cur.abs = v.ch; }
   else if (when === 'pre') { cur.pre = v.px; if (v.pc != null) cur.preCh = v.pc; }
   else if (when === 'night') { cur.night = v.px; if (v.pc != null) cur.nightCh = v.pc; }
@@ -10080,12 +10121,14 @@ function applyLive34(q, v, s) {
   cur.live = Date.now(); liveUS34.last[q] = { px: v.px, ch: v.pc, abs: v.ch, when, at: Date.now() };
   // the Binder widgets read their own 30-second cache: keep it in step
   const w = qCache34[q]; if (w && w.row && when === 'reg') { w.row.close = v.px; if (v.pc != null) w.row.change = v.pc; if (v.ch != null) w.row.change_abs = v.ch; w.at = Date.now(); }
+  return true;
 }
 const tkNQ34 = q => short(q).toUpperCase().replace(/\./g, '-');
 async function liveTick34() {
   if (!liveUS34.on || !hasApp() || document.hidden || liveUS34.busy) return;
   const s = usSession(); if (!['pre', 'reg', 'post', 'night'].includes(s.key)) return;
   const syms = liveSyms34(); if (!syms.length) return;
+  if (liveUS34.ses !== s.key) { liveUS34.ses = s.key; liveUS34.mode = ''; }   // 3.7.3: a new session starts with the quick request for all stocks again
   liveUS34.busy = true; let got = 0;
   try {
     const cls = q => (quotes[q] && /fund|etf/i.test(quotes[q].type || '')) || /^(AMEX|ARCA|NYSEARCA):/.test(q) ? 'etf' : 'stocks';
@@ -10094,14 +10137,14 @@ async function liveTick34() {
       const part = syms.slice(i, i + 20);
       const j = await within33(nq('quote/watchlist?' + part.map(q => 'symbol=' + tkNQ34(q).toLowerCase() + '%7C' + cls(q)).join('&')), 8000, null);
       const rows = j && j.data && (Array.isArray(j.data) ? j.data : j.data.rows) || [];
-      rows.forEach(r => { const tk = String(r.symbol || '').toUpperCase(), q = part.find(x => tkNQ34(x) === tk || short(x).toUpperCase() === tk), v = q && rowNQ34(r); if (v) { applyLive34(q, v, s); got++; } });
+      rows.forEach(r => { const tk = String(r.symbol || '').toUpperCase(), q = part.find(x => tkNQ34(x) === tk || short(x).toUpperCase() === tk), v = q && rowNQ34(r); if (v && applyLive34(q, v, s)) got++; });
     }
     // 2) if that call does not work, ask for the stocks that matter most one at a time (every 15 seconds)
     if (!got && Date.now() - (liveUS34.infoAt || 0) > 15000) {
       liveUS34.infoAt = Date.now();
       await pool33(syms.slice(0, 4), 2, async q => {
         const j = await within33(nq('quote/' + encodeURIComponent(tkNQ34(q)) + '/info?assetclass=' + cls(q)), 8000, null);
-        const v = j && j.data && rowNQ34(j.data, j.data.marketStatus); if (v) { applyLive34(q, v, s); got++; }
+        const v = j && j.data && rowNQ34(j.data, j.data.marketStatus); if (v && applyLive34(q, v, s)) got++;
       });
       if (got) liveUS34.mode = 'info';
     }
@@ -10133,6 +10176,7 @@ function night34(r, s) {
 const QX34 = Q_COLS.concat(['rtc', 'time', 'type']);
 // the latest price including pre-market, after-hours and overnight (US stocks trade 23 hours a day); used by price alerts
 function extPx34(q) {
+  if (!usQ38(q)) return [q.px, ''];   // 3.7.3: a German share's own early price is not US pre-market
   const k = usSession().key;
   if (k === 'night' && q.night != null) return [q.night, 'overnight'];
   if (k === 'pre' && q.pre != null) return [q.pre, 'pre-market'];
@@ -10159,7 +10203,8 @@ scanQuotes = async function (syms) {
     cur.live = l.at;
   });
 };
-setInterval(liveTick34, window.binder && window.binder.ios ? 15000 : 5000);   // the phone asks less often to save battery and data setTimeout(() => { paintLive34(); liveTick34(); }, 4000);
+setInterval(liveTick34, window.binder && window.binder.ios ? 15000 : 5000);   // the phone asks less often to save battery and data
+setTimeout(() => { paintLive34(); liveTick34(); }, 4000);
 
 // ---------- Briefing: a "US overnight" box (the US now trades through the European night and morning) ----------
 const hmET34 = (etMin, s) => new Date(Date.now() + (etMin - (s || usSession()).min) * 60000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -10168,16 +10213,16 @@ renderBrief = function (first) { renderBriefV34(first); try { briefNight34(); } 
 function briefNight34() {
   const s = usSession(), mov = $('#br-mov'); if (!mov || !['night', 'pre'].includes(s.key)) return;
   const night = s.key === 'night', box = ce('div'); mov.insertBefore(box, mov.firstChild);
-  const val = q => night ? (q.night != null ? [q.night, q.nightCh] : null) : (q.pre != null ? [q.pre, q.preCh] : null);
+  const val = q => !usQ38(q) ? null : night ? (q.night != null ? [q.night, q.nightCh] : null) : (q.pre != null ? [q.pre, q.preCh] : null);
   const ul = brSection(box, night ? '☾ US OVERNIGHT · TRADING UNTIL ' + hmET34(240, s) : 'US PRE-MARKET · MARKET OPENS ' + hmET34(570, s));
   [['AMEX:SPY', 'S&P 500 fund', 'SPY'], ['NASDAQ:QQQ', 'Nasdaq 100 fund', 'QQQ'], ['AMEX:DIA', 'Dow Jones fund', 'DIA'], ['AMEX:IWM', 'Russell 2000 fund', 'IWM']].forEach(([sym, nm, tk]) => {
-    const q = quotes[sym], v = q && val(q); brItem(ul, tk, nm + (v ? ' · ' + pxFmt(v[0]) : night ? ' · no trades yet' : ''), v ? pct(v[1]) : '–', v ? (v[1] >= 0 ? 'upc' : 'dnc') : '', () => setSym(sym));
+    const q = quotes[sym], v = q && val(q); brItem(ul, tk, nm + (v ? ' · ' + pxFmt(v[0]) : night ? ' · night chart ›' : ''), v ? pct(v[1]) : '–', v ? (v[1] >= 0 ? 'upc' : 'dnc') : '', () => night && !v ? nightScreen38(sym) : setSym(sym));
   });
   [['CME_MINI:ES1!', 'S&P 500 futures'], ['CME_MINI:NQ1!', 'Nasdaq 100 futures']].forEach(([sym, nm]) => { const q = quotes[sym]; if (q && isFinite(q.ch)) brItem(ul, short(sym).replace('1!', ''), nm + ' · ' + pxFmt(q.px), pct(q.ch), q.ch >= 0 ? 'upc' : 'dnc', () => setSym(sym)); });
   const mine = state.watch.filter(isStock).map(w => [w, quoteOf(w)]).filter(([, q]) => q && val(q) && isFinite(val(q)[1])).sort((a, b) => Math.abs(val(b[1])[1]) - Math.abs(val(a[1])[1])).slice(0, 6);
   const u2 = brSection(box, night ? 'YOUR STOCKS OVERNIGHT · BIGGEST MOVES' : 'YOUR STOCKS PRE-MARKET · BIGGEST MOVES');
   mine.forEach(([w, q]) => { const v = val(q); brItem(u2, label(w), q.desc, pct(v[1]), v[1] >= 0 ? 'upc' : 'dnc', () => setSym(resolve(w))); });
-  if (!mine.length) brNone(u2, night ? 'No overnight trades in your stocks yet.' : 'No pre-market trades in your stocks yet.');
+  if (!mine.length) brNone(u2, night ? 'Binder\'s price feed has no night prices for single stocks. Type NIGHT NVDA for a stock\'s night chart.' : 'No pre-market trades in your stocks yet.');
 }
 
 // ---------- SCANS > GAPPERS: overnight movers among the largest US stocks ----------
@@ -10188,7 +10233,7 @@ async function gapNight34(a, b) {
   const res = await tvScan('america', { filter: [{ left: 'type', operation: 'in_range', right: ['stock', 'dr'] }, { left: 'is_primary', operation: 'equal', right: true }, { left: 'market_cap_basic', operation: 'greater', right: 2e9 }], columns: cols, sort: { sortBy: 'market_cap_basic', sortOrder: 'desc' }, range: [0, 1000] });
   if (!sxOn('gap')) return;
   const rows = rowsOf(res, cols).map(r => { const n = night34(r, s); return n && isFinite(n.ch) ? Object.assign(r, { nx: n.px, nc: n.ch }) : null; }).filter(Boolean);
-  if (!rows.length) { emptyMsg(a, 'No overnight trades in large US stocks yet. Prices arrive about 15 minutes late.'); b.innerHTML = ''; return; }
+  if (!rows.length) { emptyMsg(a, 'Binder\'s price feed has no night prices for single stocks yet. Type NIGHT NVDA to see a stock\'s night chart.'); b.innerHTML = ''; return; }
   const draw = (box, list) => symRows(box, [['SYMBOL', 'left'], ['NAME', 'left'], 'OVERNIGHT %', 'OVERNIGHT', 'LAST CLOSE', 'MKT VALUE', ['SECTOR', 'left']], list,
     r => [[r.name, 'sym'], [String(r.description || '').slice(0, 28), 'nm'], [pct(r.nc), dir(r.nc) + ' big'], [pxFmt(r.nx), 'px'], [pxFmt(r.close), 'px'], [mcapF(r.market_cap_basic), 'xt'], [r.sector || '', 'nm']]);
   draw(a, rows.filter(r => r.nc > 0).sort((x, y) => y.nc - x.nc).slice(0, 50)); draw(b, rows.filter(r => r.nc < 0).sort((x, y) => x.nc - y.nc).slice(0, 50));
@@ -10223,7 +10268,7 @@ const DC34 = [
     const j = await nq('quote/watchlist?symbol=aapl%7Cstocks&symbol=spy%7Cetf'), rows = j && j.data && (Array.isArray(j.data) ? j.data : j.data.rows) || [];
     const v = rows.map(r => [r.symbol, rowNQ34(r)]).filter(x => x[1]);
     if (!v.length) throw new Error('answered without prices' + (j && j.status && j.status.bCodeMessage ? ': ' + JSON.stringify(j.status.bCodeMessage).slice(0, 80) : ''));
-    return v.map(([s, x]) => s + ' ' + pxFmt(x.px) + ' (' + x.when + ')').join(' · ') + ' · ' + String(rows[0].lastTradeTimestamp || '').slice(0, 40);
+    return v.map(([s, x]) => s + ' ' + pxFmt(x.px) + ' (' + (x.when || 'no session given') + ')').join(' · ') + ' · ' + String(rows[0].lastTradeTimestamp || '').slice(0, 40);
   }],
   ['Live US prices, backup', 'Nasdaq (quote)', async () => {
     const j = await nq('quote/AAPL/info?assetclass=stocks'), d = j && j.data; if (!d || !d.primaryData) throw new Error('answered without prices');
@@ -10259,7 +10304,7 @@ const DC34 = [
   ['Overnight US prices', 'Main price feed', async () => {
     const s = usSession(); if (s.key !== 'night') return 'overnight session closed now (it runs 21:00–04:00 New York, ' + hmET34(1260, s) + '–' + hmET34(240, s) + ' your time)';
     const all = Object.entries(quotes).filter(([k, q]) => /^(NASDAQ|NYSE|AMEX):/.test(k) && /^(stock|fund|dr)$/.test(q.type || '')), n = all.filter(([, q]) => q.night != null).length;
-    if (!n) throw new Error('no overnight prices in ' + all.length + ' US quotes yet');
+    if (!n) return 'not in this feed (' + all.length + ' US quotes checked); the ☾ Night chart shows them';
     return n + ' of ' + all.length + ' US quotes have an overnight price';
   }],
 ];
@@ -11246,6 +11291,91 @@ v33Cmd(['ASK', 'CLAUDE'], 'Ask Claude about what is on screen, free (ASK why is 
   addEventListener('resize', later);
   const show372 = show; show = function () { const r = show372.apply(this, arguments); later(); return r; };
 })();
+
+/* ================= v3.7.3: the four US sessions (night, pre-market, regular day, after-hours) wherever a US stock shows ================= */
+// Pre-market and after-hours prices come from Binder's own feed. That feed has no night prices, so the night has a chart of its
+// own (nightBox38): Blue Ocean, the US overnight exchange, in TradingView's official chart box. It only loads when you ask for it.
+const US38 = /^(NASDAQ|NYSE|AMEX|ARCA|BATS|NYSEARCA)$/i, KIND38 = /^(stock|fund|dr)$/;
+const us38 = () => { const t = Date.now(); if (!us38.v || t - us38.at > 1000 || t < us38.at) { us38.v = usSession(); us38.at = t; } return us38.v; };
+// is this quote (from the app's store or straight from the feed) a stock or fund listed in the US? German shares have their own
+// early and late prices in the feed; those must not be shown as US pre-market
+const usQ38 = q => !!(q && US38.test(q.ex || q.exchange || '') && (!q.type || KIND38.test(q.type)));
+// the plain ticker of a US-listed stock or fund, or null (indices, German shares, crypto, OTC)
+function usTk38(sym) {
+  const r = resolve(sym) || String(sym || ''), s = String(scanMap[sym] || scanMap[r] || (r.includes(':') ? r : '')), m = s.match(/^([A-Z]+):(.+)$/), q = quotes[s];
+  if (!m || !US38.test(m[1]) || kindOf(r) !== 'stock' || /^(NDX|IXIC|COMP|SOX|DJI|SPX|RUT)$/.test(m[2]) || (q && q.type && !KIND38.test(q.type))) return null;
+  return m[2];
+}
+const row38 = r => r && ({ ex: r.exchange, type: r.type, px: r.close, ch: r.change, pre: r.premarket_close, preCh: r.premarket_change, post: r.postmarket_close, postCh: r.postmarket_change, night: (n => n ? n.px : null)(night34(r, us38())), nightCh: (n => n ? n.ch : null)(night34(r, us38())) });
+// the price outside the regular day that matters right now: ['pre' | 'post' | 'night', price, move], or null during the regular day
+function x38(q) {
+  if (!usQ38(q)) return null; const k = us38().key; if (k === 'reg') return null;
+  if (k === 'night' && q.night != null) return ['night', q.night, q.nightCh];
+  if (k === 'pre') return q.pre != null ? ['pre', q.pre, q.preCh] : null;
+  return q.post != null ? ['post', q.post, q.postCh] : null;   // after-hours, the pause, a night without night prices, weekends
+}
+const X38 = { night: '☾', pre: 'PRE', post: 'AFTER' }, X38H = { night: '☾ NIGHT', pre: 'PRE-MKT', post: 'AFTER-HRS' };
+const xHTML38 = x => x ? '<em class="x38"><i class="' + x[0] + '">' + X38[x[0]] + '</i>' + pxFmt(x[1]) + (x[2] != null && isFinite(x[2]) ? ' <var class="' + dir(x[2]) + '">' + pct(x[2]) + '</var>' : '') + '</em>' : '';
+
+// ---------- the strip: all four sessions of one stock ----------
+const SES38_COLS = ['close', 'change', 'exchange', 'type', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change', 'rtc', 'time'];
+// when the sessions run, in your time; the evening before an early close the next day's hours count
+function sesT38(us) {
+  let re = us.regEnd, pe = us.postEnd;
+  if (us.key === 'night' && us.min >= 1260) { const h = exchDay('NYSE', addDays(tzDay('America/New_York', Date.now()), 1)); re = h && h.early ? h.end : 960; pe = h && h.early ? re + 240 : 1200; }
+  const t = m => hmET34(m, us); return { night: [t(1260), t(240)], pre: [t(240), t(570)], reg: [t(570), t(re)], post: [t(re), t(pe)] };
+}
+function ses38(sym, r) {
+  const us = us38(), k = us.key, T = sesT38(us), st = quotes[scanMap[sym] || scanMap[resolve(sym)] || sym], lv = st && st.live && Date.now() - st.live < 60000 ? st : null;
+  const v = (px, ch) => px != null && isFinite(px) ? [+px, ch == null || !isFinite(ch) ? null : +ch] : null, n = k === 'night' ? (lv && lv.night != null ? { px: lv.night, ch: lv.nightCh } : night34(r, us)) : null;
+  return [
+    { k: 'night', name: '☾ NIGHT', now: k === 'night', v: n && v(n.px, n.ch), t: T.night },
+    { k: 'pre', name: 'PRE<s>-MARKET</s>', now: k === 'pre', v: k === 'night' ? null : k === 'pre' && lv && lv.pre != null ? v(lv.pre, lv.preCh) : v(r.premarket_close, r.premarket_change), t: T.pre, soon: k === 'night' },
+    { k: 'reg', name: k === 'reg' ? 'DAY' : '<s>LAST </s>CLOSE', now: k === 'reg', v: k === 'reg' && lv && lv.px != null ? v(lv.px, lv.ch) : v(r.close, r.change), t: T.reg },
+    { k: 'post', name: 'AFTER<s>-HOURS</s>', now: k === 'post', v: k === 'pre' || k === 'reg' ? null : k === 'post' && lv && lv.post != null ? v(lv.post, lv.postCh) : v(r.postmarket_close, r.postmarket_change), t: T.post, soon: k === 'pre' || k === 'reg' }];
+}
+// o.night / o.day: what a tap on the night (or on any other session) does; without them the PRE/POST/NIGHT screen opens
+function paintStrip38(el, sym, r, o) {
+  if (!r || !usQ38(r)) { el.hidden = true; return; } el.hidden = false; o = o || {};
+  if (!isIOS34() && el.clientWidth) el.classList.toggle('two', el.clientWidth < 540);
+  const h = ses38(sym, r).map(c => '<button class="' + c.k + (c.now ? ' now' : '') + '" data-k="' + c.k + '" title="' + c.name.replace('☾ ', '').replace(/<.?s>/g, '') + ' ' + c.t.join('–') + ' your time' + (c.k === 'night' ? ' · opens the night chart' : '') + '"><small>' + c.name + '</small>' +
+    (c.v ? '<b>' + pxFmt(c.v[0]) + '</b>' + (c.v[1] != null ? '<i class="' + dir(c.v[1]) + '">' + pct(c.v[1]) + '</i>' : '<i></i>') : '<b class="f">' + (c.k === 'night' ? 'chart ›' : c.soon ? 'from ' + c.t[0] : '–') + '</b><i></i>') + '<em>' + c.t.join('–') + '</em></button>').join('');
+  if (el._h !== h) { el._h = h; el.innerHTML = h; }   // only when something changed, so a click is never lost
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); if (b.dataset.k === 'night') (o.night || (() => nightScreen38(sym)))(); else if (o.day) o.day(); };
+}
+const strips38 = new Set();
+function strip38(el, sym, o) {
+  el.classList.add('ss38'); el.hidden = true; let row = null; const paint = () => { if (row) paintStrip38(el, sym, row, o); };
+  if (usTk38(sym)) paintStrip38(el, sym, { exchange: 'NASDAQ', type: 'stock' }, o);   // the names and times at once, so nothing jumps when the prices arrive
+  const load = async () => { const r = (await q34([sym], SES38_COLS).catch(() => ({})))[sym]; if (r) { row = r; paint(); } };
+  load(); live34w.add({ el, fn: load }); strips38.add({ el, paint });
+}
+onQuotes(() => strips38.forEach(s => { if (!s.el.isConnected) strips38.delete(s); else if (s.el.offsetParent) s.paint(); }));   // live prices move the strip at once
+
+// ---------- the night chart ----------
+function nightBox38(el, tk) {
+  el.innerHTML = ''; const box = ce('div', 'nb38'), c = ce('div', 'tradingview-widget-container'), s = document.createElement('script'), ios = isIOS34();
+  c.appendChild(ce('div', 'tradingview-widget-container__widget')); s.type = 'text/javascript'; s.async = true; s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';
+  s.text = JSON.stringify({ symbols: [['BOATS:' + tk + '|1D']], width: '100%', height: '100%', autosize: true, locale: 'en', colorTheme: 'dark', isTransparent: true, chartOnly: false, showVolume: false, showMA: false, hideDateRanges: true, hideMarketStatus: true, hideSymbolLogo: true,
+    scalePosition: 'right', scaleMode: 'Normal', fontFamily: "'IBM Plex Mono', monospace", fontSize: ios ? '12' : '11', headerFontSize: 'small', valuesTracking: '1', changeMode: 'no-values', chartType: 'area', lineWidth: 2, lineType: 0, dateRanges: ['1d|5'],
+    backgroundColor: '#000000', gridLineColor: 'rgba(255,255,255,0.05)', fontColor: '#8a8a8a', widgetFontColor: '#ffffff', lineColor: 'rgba(255,159,28,1)', topColor: 'rgba(255,159,28,0.26)', bottomColor: 'rgba(255,159,28,0)' });
+  s.onerror = () => { c.innerHTML = '<div class="bc34-msg">The night chart could not be loaded right now.</div>'; };
+  c.appendChild(s); box.appendChild(c); box.appendChild(ce('div', 'nb38-n', (us38().key === 'night' ? 'Now' : 'Last night') + ' at Blue Ocean, the US overnight exchange · indicative prices')); el.appendChild(box);
+}
+// a Binder chart in night mode shows the night chart until another range is chosen; the choice is not remembered
+const canNight38 = ch => ch.o.kind !== 'mini' && !ch.o.compare.length && !!usTk38(ch.o.sym);
+function night38(ch, on) {
+  if (on && !canNight38(ch)) return; ch.night = !!on; ch.root.classList.toggle('night', ch.night); toolbar34(ch);
+  if (!on) { load34(ch); return; }
+  ch.ask = (ch.ask || 0) + 1; ch.root.classList.remove('hov'); ch.head.style.height = ''; nightHead38(ch); nightBox38(ch.plot, usTk38(ch.o.sym));
+}
+function nightHead38(ch) {
+  const h = ch.head, d = ch.data, q = quotes[scanMap[ch.o.sym] || ch.o.sym]; h.innerHTML = ''; h.appendChild(ce('span', 'bc34-n', d ? d.meta.name || short(ch.o.sym) : short(ch.o.sym)));
+  h.appendChild(ce('span', 'nb38-t', '☾ NIGHT')); if (q && q.px != null) h.appendChild(ce('span', 'bc34-l', 'last close ' + pxFmt(q.px)));
+}
+// PRE/POST/NIGHT screen with this stock's night chart
+function nightScreen38(sym) { state.xSym = resolve(sym) || sym; store.set('xSym', state.xSym); state.xView = 'night'; store.set('xView', 'night'); dirty.add('ext'); show('ext'); }
+v33Cmd(['NIGHT', 'OVERNIGHT'], 'Overnight trading in US stocks: NIGHT, or NIGHT NVDA for one stock', (raw, up, first, rest) => { nightScreen38(rest.length ? rest.join('') : usTk38(state.sym) ? state.sym : state.xSym); });
 
 /* ===== v3.3 end ===== */
 (function () { const f = $('#eq-fns'); FUNCS.forEach(([k, d]) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = k; b.title = d; b.onclick = () => setFn(null, k); f.appendChild(b); }); })();

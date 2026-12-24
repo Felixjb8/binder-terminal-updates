@@ -1,27 +1,28 @@
 {
-  "version": "3.7.2",
-  "date": "2026-12-22",
+  "version": "3.7.3",
+  "date": "2026-12-24",
   "engine": "44.9.2",
   "notes": [
-    "Every screen checked by eye: cut-off columns, hidden forms and crowded panels fixed",
-    "STOCKS, ENERGY and SHIPPING tables now show all their columns",
-    "Small windows: panels stack at full width instead of being squashed"
+    "All four US trading sessions on every US stock: night, pre-market, day and after-hours",
+    "Your watchlist shows the pre-market or after-hours price next to each US stock",
+    "New Night button on the charts: last night's trading (chart by TradingView)",
+    "Fixed: Mercedes now shows its Frankfurt price in euros"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "8409f91c350e7ae66f13f87f73f93f208bd1ff94a11592035feec7c17bf1fe48",
-      "size": 1866608
+      "sha256": "fa0eddaa2be53a872815e454d035e25a6e176602197508e918980175dff17fa5",
+      "size": 1882314
     },
     "main.js": {
       "sha256": "93c276eb51187415966443397f526bbdf3d58424dd1d1b19a814bd50129fce4c",
       "size": 22303
     },
     "preload.js": {
-      "sha256": "f8a829593578b226512b550a8bb225b15c93d97d5917759c41c0c2d7920a5bff",
+      "sha256": "69cd27cf85bec39dbe7073a1870a8c31d0665f6c3d9b2c7dc518a88af2fa0862",
       "size": 1800
     },
     "package.json": {
-      "sha256": "b6f978fcfa6707a4d21a15a61faac745b3d147832415f83aaf04566dcb0dd02a",
+      "sha256": "caf6e28a70c4562794fd87d429567a13409e248951779fd0531c0b10ef2e0429",
       "size": 184
     },
     "feeds.txt": {
