@@ -1,27 +1,28 @@
 {
-  "version": "3.8.0",
+  "version": "3.8.1",
   "date": "2026-12-24",
   "engine": "44.9.2",
   "notes": [
-    "New screen BOT (type BOT): a trading bot that follows your algorithm, with pretend money. Press START THE BOT there",
-    "It trades funds, stock markets in Europe and Asia, single stocks, futures and options at real prices. No broker is connected",
-    "With SYNC ON your iPhone shows a copy of it and can ask it to pause"
+    "Charts are back for Rolls-Royce, H&M, Maersk, BAE Systems and Saab",
+    "Lufthansa has a price again",
+    "Lists show the right change of the day when the main price source is silent",
+    "On the iPhone the watchlist now looks and works like Markets"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "f096e4c35240192337b5c9cdf97cb42bb67064374304b15169b0aeded00d02f8",
-      "size": 2484232
+      "sha256": "34cdbd39d5cf84ae90c6c32aef73323b01767c9805a73498818662db4883f77e",
+      "size": 2484978
     },
     "main.js": {
       "sha256": "92e2c9570a2aa23e16a249d63b7a4f9acbb4f5c0f47d9485f8cd4982f2529a04",
       "size": 23110
     },
     "preload.js": {
-      "sha256": "f9ddf4f83ff760cc2ddc271968b9ff22d0e80578813345945a90e7d6401fd83c",
+      "sha256": "62e75be4db6611eff8d18a7dacaccf7fea66bd176a7e147a329d7d1c324b8bb5",
       "size": 1850
     },
     "package.json": {
-      "sha256": "e8db0cad26bdb9bb8827d117b61888fca4fcbaae90fd7ff8c0d7491c279e6fe8",
+      "sha256": "6a89678ae925cb411573b21ed094a5bf44de0001581f43a71fc4075955004899",
       "size": 184
     },
     "feeds.txt": {

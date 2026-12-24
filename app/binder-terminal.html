@@ -1542,7 +1542,7 @@ const ALIAS = {
   GOLD: 'OANDA:XAUUSD', XAU: 'OANDA:XAUUSD', XAUUSD: 'OANDA:XAUUSD', SILVER: 'OANDA:XAGUSD', XAG: 'OANDA:XAGUSD', XAGUSD: 'OANDA:XAGUSD',
   OIL: 'TVC:USOIL', WTI: 'TVC:USOIL', CRUDE: 'TVC:USOIL', BRENT: 'TVC:UKOIL', NATGAS: 'OANDA:NATGASUSD', GAS: 'OANDA:NATGASUSD', COPPER: 'OANDA:XCUUSD', VIX: 'CAPITALCOM:VIX', RUT: 'FOREXCOM:US2000', RUSSELL: 'FOREXCOM:US2000',
   DXY: 'CAPITALCOM:DXY', US10Y: 'FRED:DGS10', US02Y: 'FRED:DGS2', US2Y: 'FRED:DGS2', US30Y: 'FRED:DGS30', US5Y: 'FRED:DGS5', US3M: 'FRED:DGS3MO', '2S10S': 'FRED:T10Y2Y', '3M10Y': 'FRED:T10Y3M',  BUND: 'OANDA:DE10YBEUR', GILT: 'OANDA:UK10YBGBP',
-  TSMC: 'NYSE:TSM',
+  TSMC: 'NYSE:TSM', LHAG: 'XETR:LHA',
   BITCOIN: 'COINBASE:BTCUSD', ETHEREUM: 'COINBASE:ETHUSD'
 };
 function resolve(raw) {
@@ -1578,7 +1578,7 @@ const SECTORS = [
   ['Commodities & Macro', ['OANDA:XAUUSD','OANDA:XAGUSD','TVC:USOIL','TVC:UKOIL','OANDA:NATGASUSD','OANDA:XCUUSD','CAPITALCOM:DXY','FRED:DGS10','FX:EURUSD','COINBASE:BTCUSD']],
   ['Tech', ['SNDK','MU','PLTR','AAPL','NVDA','ASML','NYSE:TSM','CRM','AMD','ORCL','INTC','ADBE','NFLX','GOOG','SAP','AMZN','MSFT','AVGO','META','QCOM','CSCO','IBM','NOW','CRWV','NASDAQ:ANT']],
   ['Aerospace & Defence', ['SPCX','GE','LMT','NOC','AIR.PA','BA','GD','RTX','EURONEXT:SAF','RR.L','XETR:RHM']],
-  ['Airlines', ['AF','UAL','AAL','DAL','LHAG','LUV','RYAAY']],
+  ['Airlines', ['AF','UAL','AAL','DAL','XETR:LHA','LUV','RYAAY']],
   ['Cars', ['TSLA','HTZ','BYDDF','LCID','NIO','GM','F','BMW.DE','MBG','TM','HMC','XETR:VOW3','STLA','RACE','RIVN','LI']],
   ['Banking & Finance', ['JPM','GS','WFC','MS','BAC','C','BNP.PA','DB','HSBC','V','MA','AXP','BLK','UBS','SAN']],
   ['Retail & Clothing', ['NKE','LULU','ADS.DE','UAA','ONON','MC.PA','TGT','WMT','KSS','RMS.PA','COST','HD','TJX','BME:ITX','OMXSTO:HM_B','EURONEXT:KER','RL','DECK']],
@@ -1664,6 +1664,8 @@ if (!store.get('seeded.v374', false)) {
 }
 // "TSMC" on its own points to a different company; Taiwan Semiconductor trades as TSM.
 if (state.watch.includes('TSMC')) { state.watch = state.watch.map(x => x === 'TSMC' ? 'NYSE:TSM' : x).filter((x, k, arr) => arr.indexOf(x) === k); store.set('watch', state.watch); }
+// 3.8.1: "LHAG" is not known to any price source; Lufthansa trades as LHA in Frankfurt
+if (state.watch.includes('LHAG')) { state.watch = state.watch.map(x => x === 'LHAG' ? 'XETR:LHA' : x).filter((x, k, arr) => arr.indexOf(x) === k); store.set('watch', state.watch); }
 const rendered = {}; const dirty = new Set();
 
 /* ================= v3.0: shared helpers, market holidays, scanner aliases ================= */
@@ -9630,7 +9632,7 @@ function yhSym(sym) {
   if (/^[A-Z]{6}$/.test(t) && YH_FIAT.has(t.slice(0, 3)) && YH_FIAT.has(t.slice(3))) return t + '=X';
   if (ex === 'HKEX') return t.padStart(4, '0') + '.HK';
   if (ex === 'EURONEXT') return t + (yhEuronext[t] || '.PA');
-  if (YH_SUFFIX[ex]) return t.replace(/\./g, '-') + YH_SUFFIX[ex];
+  if (YH_SUFFIX[ex]) return t.replace(/\.$/, '').replace(/[._]/g, '-') + YH_SUFFIX[ex];   // 3.8.1: 'LSE:RR.' -> RR.L, 'OMXSTO:SAAB_B' -> SAAB-B.ST
   if (ex === 'FRED' || ex === 'ECONOMICS' || ex === 'TVC' || ex === 'OANDA') return null;
   return null;
 }
@@ -9673,7 +9675,7 @@ async function yhHist(ysym, range, eth, coarse) {
   if (tp && tp.regular) tp.regular.flat().forEach(p => reg.push([p.start * 1000, p.end * 1000]));
   else if (m.currentTradingPeriod && m.currentTradingPeriod.regular) reg.push([m.currentTradingPeriod.regular.start * 1000, m.currentTradingPeriod.regular.end * 1000]);
   const div = res.events && res.events.dividends ? Object.values(res.events.dividends).map(d => ({ t: d.date * 1000, v: d.amount })) : [];
-  return { bars, meta: { name: m.longName || m.shortName || ysym, currency: m.currency || '', price: m.regularMarketPrice, prevClose: m.chartPreviousClose ?? m.previousClose,
+  return { bars, meta: { name: m.longName || m.shortName || ysym, currency: m.currency || '', price: m.regularMarketPrice, prevClose: m.chartPreviousClose ?? m.previousClose, dayPrev: m.previousClose ?? null,   // the close before this chart, the close of the day before
     exchange: m.fullExchangeName || m.exchangeName || '', type: m.instrumentType || '', regular: reg, dividends: div, tz: m.exchangeTimezoneName || '' } };
 }
 // FRED series as daily bars (yields, spreads) for symbols Yahoo does not carry
@@ -10021,7 +10023,9 @@ async function fallback34(sym) {
     const fr = FRED_FOR[sym] || (/^FRED:/.test(sym) ? sym.slice(5) : null);
     if (fr && !yhSym(sym)) { const s2 = (await fredS(fr, addDays(isoToday(), -60), 3 * 3600000)).filter(p => p[1] != null && isFinite(p[1]));
       if (s2.length) { const a = s2[s2.length - 1][1], b = s2.length > 1 ? s2[s2.length - 2][1] : null; row = { close: a, change_abs: b != null ? a - b : null, change: b ? (a - b) / Math.abs(b) * 100 : null, description: fr }; } }
-    else if (yhSym(sym) && hasApp()) { const h = await hist34(sym, '5D', false, true), m = h.meta, a = m.price ?? (h.bars.length ? h.bars[h.bars.length - 1].c : null), b = m.prevClose;
+    else if (yhSym(sym) && hasApp()) { const h = await hist34(sym, '5D', false, true), m = h.meta, a = m.price ?? (h.bars.length ? h.bars[h.bars.length - 1].c : null);
+      // 3.8.1: compare with the day before, not with the close before these five days
+      const day = t => tzDay(m.tz || 'UTC', t), last = h.bars.length ? day(h.bars[h.bars.length - 1].t) : '', before = h.bars.filter(x => day(x.t) < last).pop(), b = m.dayPrev ?? (before ? before.c : null);
       if (a != null) row = { close: a, change_abs: b != null ? a - b : null, change: b ? (a - b) / b * 100 : null, description: m.name, currency: m.currency }; }
   } catch (e) {}
   fbMem34[sym] = { at: Date.now(), row }; return row;
