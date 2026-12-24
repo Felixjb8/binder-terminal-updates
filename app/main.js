@@ -117,17 +117,18 @@ ipcMain.handle('binder-grab', async (e, name) => {
 
 // Sync with the iPhone: watchlist, price alerts and notes in one small file in iCloud Drive (folder "Binder Terminal").
 // The iPhone app is pointed at the same folder once; both read it every minute and write it when something changes.
+// The trading bot has two files of its own there (bot.json, botAsk.json): its copy is written every half hour, and in sync.json it could replace a change of the other device that is still on its way.
 const ICLOUD = path.join(app.getPath('home'), 'Library', 'Mobile Documents', 'com~apple~CloudDocs');
-const SYNC_DIR = path.join(ICLOUD, 'Binder Terminal'), SYNC_FILE = path.join(SYNC_DIR, 'sync.json');
+const SYNC_DIR = path.join(ICLOUD, 'Binder Terminal'), syncFile = n => path.join(SYNC_DIR, (n === 'bot' || n === 'botAsk' ? n : 'sync') + '.json');
 ipcMain.handle('binder-sync-status', async () => fs.existsSync(ICLOUD) ? (fs.existsSync(SYNC_DIR) ? 'Binder Terminal' : '') : 'no-icloud');
 ipcMain.handle('binder-sync-pick', async () => {   // on the Mac there is nothing to pick: make the folder in iCloud Drive
   if (!fs.existsSync(ICLOUD)) throw new Error('iCloud Drive is off on this Mac (System Settings > Apple Account > iCloud > iCloud Drive)');
   fs.mkdirSync(SYNC_DIR, { recursive: true }); return 'Binder Terminal';
 });
-ipcMain.handle('binder-sync-read', async () => { try { return fs.readFileSync(SYNC_FILE, 'utf8'); } catch (e) { return ''; } });
-ipcMain.handle('binder-sync-write', async (_e, text) => {
+ipcMain.handle('binder-sync-read', async (_e, name) => { try { return fs.readFileSync(syncFile(name), 'utf8'); } catch (e) { return ''; } });
+ipcMain.handle('binder-sync-write', async (_e, text, name) => {
   const t = String(text || ''); if (t.length > 5e6 || !t.startsWith('{')) throw new Error('bad sync data');
-  fs.mkdirSync(SYNC_DIR, { recursive: true }); const tmp = SYNC_FILE + '.tmp'; fs.writeFileSync(tmp, t); fs.renameSync(tmp, SYNC_FILE); return true;
+  fs.mkdirSync(SYNC_DIR, { recursive: true }); const to = syncFile(name), tmp = to + '.tmp'; fs.writeFileSync(tmp, t); fs.renameSync(tmp, to); return true;
 });
 
 // Live link for Excel: a small web page on this Mac only (127.0.0.1) with the latest prices the terminal sends.
@@ -288,6 +289,13 @@ function createWindow() {
   });
   win.webContents.on('will-navigate', (e, url) => {
     if (!url.startsWith('file:')) { e.preventDefault(); if (/^https?:\/\//i.test(url)) shell.openExternal(url); }
+  });
+  // If the page has crashed (out of memory, a fault of the browser), load it again, as the iPhone app does: otherwise the window stays black and the bot stands still. After a second, but only once a
+  // minute if it goes on crashing
+  let crashes = [];
+  win.webContents.on('render-process-gone', (_e, d) => {
+    if (!win || d.reason === 'clean-exit') return; const now = Date.now(); crashes = crashes.filter(t => now - t < 6e5).concat(now);
+    setTimeout(() => { if (win) win.reload(); }, crashes.length > 3 ? 6e4 : 1e3);
   });
   win.on('closed', () => { win = null; });
 }

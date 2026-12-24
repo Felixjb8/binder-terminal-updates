@@ -13,8 +13,8 @@ contextBridge.exposeInMainWorld('binder', {
   excelFile: () => ipcRenderer.invoke('binder-excel-file'),
   syncStatus: () => ipcRenderer.invoke('binder-sync-status'),
   syncPick: () => ipcRenderer.invoke('binder-sync-pick'),
-  syncRead: () => ipcRenderer.invoke('binder-sync-read'),
-  syncWrite: (text) => ipcRenderer.invoke('binder-sync-write', String(text || '')),
+  syncRead: (name) => ipcRenderer.invoke('binder-sync-read', String(name || '')),
+  syncWrite: (text, name) => ipcRenderer.invoke('binder-sync-write', String(text || ''), String(name || '')),
   updateCheck: () => ipcRenderer.invoke('binder-update-check'),
   updateInstall: () => ipcRenderer.invoke('binder-update-install'),
   updateKey: (k) => ipcRenderer.invoke('binder-update-key', String(k || '')),
@@ -24,5 +24,5 @@ contextBridge.exposeInMainWorld('binder', {
   dataKey: (k) => ipcRenderer.invoke('binder-data-key', String(k || '')),
   dataKeyStatus: () => ipcRenderer.invoke('binder-data-key-status'),
   webview: true,
-  version: '3.7.4'
+  version: '3.8.0'
 });

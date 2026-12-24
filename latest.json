@@ -1,26 +1,27 @@
 {
-  "version": "3.7.4",
+  "version": "3.8.0",
   "date": "2026-12-24",
   "engine": "44.9.2",
   "notes": [
-    "New in all lists of US indices: the Philadelphia Semiconductor Index (type SOX)",
-    "Move alerts: the same move is never reported twice"
+    "New screen BOT (type BOT): a trading bot that follows your algorithm, with pretend money. Press START THE BOT there",
+    "It trades funds, stock markets in Europe and Asia, single stocks, futures and options at real prices. No broker is connected",
+    "With SYNC ON your iPhone shows a copy of it and can ask it to pause"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "b2331548d09a8fdabd8364e35a48d5a3062bc278c5200dde191f612dca80cbde",
-      "size": 1884498
+      "sha256": "f096e4c35240192337b5c9cdf97cb42bb67064374304b15169b0aeded00d02f8",
+      "size": 2484232
     },
     "main.js": {
-      "sha256": "93c276eb51187415966443397f526bbdf3d58424dd1d1b19a814bd50129fce4c",
-      "size": 22303
+      "sha256": "92e2c9570a2aa23e16a249d63b7a4f9acbb4f5c0f47d9485f8cd4982f2529a04",
+      "size": 23110
     },
     "preload.js": {
-      "sha256": "0e2a5c59a2b9f1fe60c1f9c7b65fc3a7ab8bc0038740a9ef0b00747fdd30b6cb",
-      "size": 1800
+      "sha256": "f9ddf4f83ff760cc2ddc271968b9ff22d0e80578813345945a90e7d6401fd83c",
+      "size": 1850
     },
     "package.json": {
-      "sha256": "91c5189eb20a5cc4558ad4c36ca29acabf1b7dfd8824b00d6f6b4d82370a1ad7",
+      "sha256": "e8db0cad26bdb9bb8827d117b61888fca4fcbaae90fd7ff8c0d7491c279e6fe8",
       "size": 184
     },
     "feeds.txt": {
