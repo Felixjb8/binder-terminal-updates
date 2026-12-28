@@ -1,28 +1,27 @@
 {
-  "version": "3.8.1",
-  "date": "2026-12-24",
+  "version": "3.8.2",
+  "date": "2026-12-28",
   "engine": "44.9.2",
   "notes": [
-    "Charts are back for Rolls-Royce, H&M, Maersk, BAE Systems and Saab",
-    "Lufthansa has a price again",
-    "Lists show the right change of the day when the main price source is silent",
-    "On the iPhone the watchlist now looks and works like Markets"
+    "No more false night prices: Micron showed one last night",
+    "PRE/POST/NIGHT: the overnight list shows all your stocks again",
+    "The Night button now always comes, also for funds like SPY and QQQ"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "34cdbd39d5cf84ae90c6c32aef73323b01767c9805a73498818662db4883f77e",
-      "size": 2484978
+      "sha256": "4ade839559ed5f55f0951ab760bbc6e64f3093115af1335343393c5a64c71de6",
+      "size": 2488937
     },
     "main.js": {
       "sha256": "92e2c9570a2aa23e16a249d63b7a4f9acbb4f5c0f47d9485f8cd4982f2529a04",
       "size": 23110
     },
     "preload.js": {
-      "sha256": "62e75be4db6611eff8d18a7dacaccf7fea66bd176a7e147a329d7d1c324b8bb5",
+      "sha256": "a1ca6a0fb9e555a547a8605ed0b139cc86238b29d01a62f03bee6689e3c9a7c5",
       "size": 1850
     },
     "package.json": {
-      "sha256": "6a89678ae925cb411573b21ed094a5bf44de0001581f43a71fc4075955004899",
+      "sha256": "0ecb0854578e9c49d5601996503dc624d193c72632b6f93cba6df58ae96f7be7",
       "size": 184
     },
     "feeds.txt": {

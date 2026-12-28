@@ -24,5 +24,5 @@ contextBridge.exposeInMainWorld('binder', {
   dataKey: (k) => ipcRenderer.invoke('binder-data-key', String(k || '')),
   dataKeyStatus: () => ipcRenderer.invoke('binder-data-key-status'),
   webview: true,
-  version: '3.8.1'
+  version: '3.8.2'
 });

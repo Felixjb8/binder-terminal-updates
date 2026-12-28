@@ -2874,7 +2874,7 @@ renderEthButtons();
 
 state.xView = store.get('xView', 'active'); state.xSym = store.get('xSym', 'NASDAQ:NVDA');
 function renderExtChart() { $('#x-sym').textContent = short(state.xSym); tv('x-chart', 'advanced-chart', chartCfg(state.xSym, { interval: '5', range: '1D', hide_side_toolbar: true }));
-  const c = $('#x-chart .bc34'), ch = c && c._ch34; if (ch && (state.xView === 'night' || usSession().key === 'night') && canNight38(ch)) night38(ch, true); }   // 3.7.3
+  const c = $('#x-chart .bc34'), ch = c && c._ch34; if (ch && (state.xView === 'night' || usSession().key === 'night')) whenUs38(ch, () => night38(ch, true)); }   // 3.7.3
 function renderExt(first) {
   const s = usSession(), now = Date.now();
   if (first) {
@@ -2903,7 +2903,7 @@ function renderExt(first) {
   const withExt = stocks.filter(([, q]) => q.pre != null || q.post != null || q.night != null);
   const view = state.xView;
   let rows = view === 'all' ? stocks : view === 'night' ? stocks.filter(([, q]) => q.night != null) : view === 'pre' ? stocks.filter(([, q]) => q.pre != null) : view === 'post' ? stocks.filter(([, q]) => q.post != null) : withExt;
-  const noNight = view === 'night' && !rows.length; if (noNight) rows = stocks;   // 3.7.3: the feed has no night prices: list the stocks, a click opens the night chart
+  const noNight = view === 'night' && !rows.length; if (noNight) rows = stocks.filter(([, q]) => usQ38(q));   // 3.7.3: the feed has no night prices: list the stocks that trade at night (not the over-the-counter ones), a click opens the night chart
   rows = rows.slice().sort((a, b) => { const av = noNight ? (a[1].postCh ?? a[1].ch) : view === 'night' ? a[1].nightCh : view === 'pre' ? a[1].preCh : view === 'post' ? a[1].postCh : (activeOf(a[1]) ?? a[1].ch), bv = noNight ? (b[1].postCh ?? b[1].ch) : view === 'night' ? b[1].nightCh : view === 'pre' ? b[1].preCh : view === 'post' ? b[1].postCh : (activeOf(b[1]) ?? b[1].ch); return Math.abs(bv || 0) - Math.abs(av || 0); });
   const tbl = $('#x-tab'); tbl.innerHTML = '';
   const t = document.createElement('table'); t.className = 'q';
@@ -9772,7 +9772,7 @@ function bchart34(el, cfg, kind) {
   const ch = { el, root, head, bar, plot, o, data: null, cmp: [], hover: null, at: 0 };
   root._ch34 = ch; charts34.add(ch);
   if (!isIOS34() && el.id === 'dash-chart' && !o.compare.length) { const st = ce('div'); head.after(st); strip38(st, o.sym, { night: () => night38(ch, true), day: () => { if (ch.night) night38(ch, false); } }); }   // 3.7.3: night, pre-market, day, after-hours
-  toolbar34(ch); load34(ch);
+  toolbar34(ch); load34(ch); if (!canNight38(ch)) whenUs38(ch, () => { if (!ch.night) toolbar34(ch); });
   new ResizeObserver(() => { if (ch.data) requestAnimationFrame(() => resized34(ch)); }).observe(plot);
   return ch;
 }
@@ -10000,6 +10000,14 @@ tvScan = async function (market, body) {
   scanBusy34++;
   try { for (let i = 0; ; i++) { try { return await tvScanV33(market, body); } catch (e) { if (i >= 2 || !/429|Failed to fetch|NetworkError/.test(String(e && e.message || e))) throw e; await new Promise(r => setTimeout(r, 1200 * (i + 1))); } } }
   finally { scanBusy34--; const n = scanWait34.shift(); if (n) n(); }
+};
+// 3.8.2: five parts of a page looked up the same typed ticker (SPY -> AMEX:SPY) at the same moment: now the first one asks and the others wait for its answer
+const resolveScanV37 = resolveScan, asking38 = {};
+resolveScan = async function (list) {
+  const fresh = [...new Set(list)].filter(w => !(w in scanMap) && !asking38[w] && directScan(w) === null);
+  if (fresh.length) { const p = resolveScanV37(fresh).finally(() => fresh.forEach(w => { delete asking38[w]; })); fresh.forEach(w => { asking38[w] = p; }); }
+  const busy = [...new Set(list.map(w => asking38[w]).filter(Boolean))]; if (!busy.length) return resolveScanV37(list);
+  await Promise.all(busy); return list.map(w => { const d = directScan(w); if (d !== null) scanMap[w] = d; return scanMap[w] || ''; });
 };
 // quotes with the usual columns: asked for at the same moment -> one request; kept 30 seconds for everyone
 const QC34 = ['close', 'change', 'change_abs', 'description', 'currency', 'exchange', 'type', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change', 'rtc', 'time'], qCache34 = {}, qWant34 = new Map(); let qTimer34 = 0;
@@ -10366,16 +10374,41 @@ function paintLive34() {
   el.textContent = !liveUS34.on ? 'US PRICES: DELAYED (tap for live)' : live ? '● LIVE US PRICES' : 'US PRICES: DELAYED';
   el.title = liveUS34.status || 'Live US prices from Nasdaq while the US market trades; click to switch off or on';
 }
+// ---------- a trading day the feed starts too early (3.8.2) ----------
+// 28 Dec 2026, 01:23 in New York: for Micron and three more of 6,000 US stocks the feed had already started Monday, eight hours before the open.
+// Its price was one odd trade (760.04; the night exchange stood at 743.26), and Thursday was gone from the usual fields. The feed keeps that day as
+// "close[1]", "change[1]" and so on: until the market opens such a stock gets it back, here, where all prices come in, so every screen is right.
+const BAR38 = ['close', 'change', 'change_abs', 'open', 'high', 'low', 'volume', 'time', 'gap', 'VWAP', 'relative_volume_10d_calc'], USSYM38 = /^(NASDAQ|NYSE|AMEX|ARCA|BATS|NYSEARCA):/;
+const nyDay38 = sec => tzDay('America/New_York', sec * 1000);
+const dayBefore38 = d => { for (let i = 0; i < 12; i++) { d = addDays(d, -1); const w = new Date(d + 'T12:00:00Z').getUTCDay(), h = exchDay('NYSE', d); if (w > 0 && w < 6 && !(h && h.closed)) return d; } return ''; };
+const tvScanV37 = tvScan;
+tvScan = async function (market, body) {
+  const cols = body.columns || [], bar = cols.filter(c => BAR38.includes(c)), k = usSession().key;
+  if (!bar.length || !/^(america|global)$/.test(market) || k === 'reg') return tvScanV37(market, body);
+  const had = cols.includes('time'), all = had ? cols : cols.concat('time'), t = all.indexOf('time');
+  const res = await tvScanV37(market, had ? body : Object.assign({}, body, { columns: all })), rows = res.data || [], early = rows.filter(x => USSYM38.test(x.s) && x.d[t] * 1000 > Date.now());
+  if (early.length) {
+    const want = [...new Set(['time[1]', 'close[1]', 'rtc'].concat(bar.map(c => c + '[1]')))], was = {};
+    try { (await tvScanV37('global', { symbols: { tickers: early.map(x => x.s) }, columns: want })).data.forEach(x => { was[x.s] = Object.fromEntries(want.map((c, i) => [c, x.d[i]])); }); } catch (e) {}
+    early.forEach(x => {
+      const o = was[x.s], c1 = o && o['close[1]']; if (!c1 || nyDay38(o['time[1]']) !== dayBefore38(nyDay38(x.d[t]))) return;   // only if that day really is the last trading day
+      const put = (c, v) => { const i = cols.indexOf(c); if (i >= 0) x.d[i] = v; };
+      bar.forEach(c => put(c, o[c + '[1]']));
+      if (k !== 'pre' && o.rtc) { put('postmarket_close', o.rtc); put('postmarket_change', (o.rtc / c1 - 1) * 100); put('postmarket_change_abs', o.rtc - c1); }   // the latest trade: after-hours, before the morning begins
+    });
+  }
+  if (!had) rows.forEach(x => { x.d.length = cols.length; });
+  return res;
+};
 // ---------- the overnight session (21:00–04:00 New York) ----------
-// The delayed feed has no "overnight" field. Its rtc field is the latest trade including extended hours, so overnight it
-// carries the overnight price. If the feed instead starts the next trading day at 21:00, the day's own close/change move.
+// The delayed feed has no "overnight" field, and so far no night prices at all (looked at live on 17 and 28 Dec 2026). Should it get them, they
+// show in rtc, the latest trade at any hour: then it differs from the after-hours price. A single stock proves nothing, it may be an odd trade:
+// night prices count once one of the big index funds, which trade all night, has one too.
+const nightOn34 = () => EXT_ETFS.some(k => { const q = quotes[k]; return q && q.rtc && q.post && Math.abs(q.rtc - q.post) > 1e-9; });
 function night34(r, s) {
-  s = s || usSession(); if (s.key !== 'night' || !r) return null;
+  s = s || usSession(); if (s.key !== 'night' || !r || !r.close || !r.rtc || !r.postmarket_close || Math.abs(r.rtc - r.postmarket_close) < 1e-9 || !nightOn34()) return null;
   const ex = r.exchange || String(r.s || '').split(':')[0]; if (!/^(NASDAQ|NYSE|AMEX|ARCA|BATS|NYSEARCA)$/i.test(ex)) return null;   // only US exchange listings trade overnight
-  const regOpen = Date.now() - ((s.min >= 1260 ? s.min : s.min + 1440) - 570) * 60000;
-  if (r.time && r.time * 1000 > regOpen + 3600000 && r.close != null) return { px: r.close, ch: r.change, rolled: true };
-  if (r.rtc != null && r.close && Math.abs(r.rtc - (r.postmarket_close != null ? r.postmarket_close : r.close)) > 1e-9) return { px: r.rtc, ch: (r.rtc / r.close - 1) * 100 };
-  return null;
+  return { px: r.rtc, ch: (r.rtc / r.close - 1) * 100 };
 }
 const QX34 = Q_COLS.concat(['rtc', 'time', 'type', 'premarket_volume', 'postmarket_volume']);
 // the latest price including pre-market, after-hours and overnight (US stocks trade 23 hours a day); used by price alerts
@@ -10389,14 +10422,14 @@ function extPx34(q) {
 }
 // the 60-second delayed refresh rebuilds each quote: add the overnight price, and put a fresher live Nasdaq price back
 scanQuotes = async function (syms) {
-  const s = usSession();
+  const s = usSession(), all = [];
   for (let i = 0; i < syms.length; i += 300) {
     const res = await tvScan('global', { symbols: { tickers: syms.slice(i, i + 300) }, columns: QX34 });
-    rowsOf(res, QX34).forEach(r => {
-      const q = quotes[r.s] = { px: r.close, ch: r.change, abs: r.change_abs, cur: r.currency, name: r.name, desc: r.description, ex: r.exchange, pre: r.premarket_close, preCh: r.premarket_change, post: r.postmarket_close, postCh: r.postmarket_change, type: r.type, day: r.time, preVol: r.premarket_volume, postVol: r.postmarket_volume, at: Date.now() };
-      const n = night34(r, s); if (n) { q.night = n.px; q.nightCh = n.ch; }
+    rowsOf(res, QX34).forEach(r => { all.push(r);
+      quotes[r.s] = { px: r.close, ch: r.change, abs: r.change_abs, cur: r.currency, name: r.name, desc: r.description, ex: r.exchange, pre: r.premarket_close, preCh: r.premarket_change, post: r.postmarket_close, postCh: r.postmarket_change, type: r.type, day: r.time, preVol: r.premarket_volume, postVol: r.postmarket_volume, rtc: r.rtc, at: Date.now() };
     });
   }
+  all.forEach(r => { const n = night34(r, s); if (n) { quotes[r.s].night = n.px; quotes[r.s].nightCh = n.ch; } });
   const now = Date.now();
   Object.entries(liveUS34.last).forEach(([q, l]) => {
     const cur = quotes[q]; if (!cur || now - l.at > 60000) return;
@@ -17061,6 +17094,11 @@ function nightBox38(el, tk) {
 }
 // a Binder chart in night mode shows the night chart until another range is chosen; the choice is not remembered
 const canNight38 = ch => ch.o.kind !== 'mini' && !ch.o.compare.length && !!usTk38(ch.o.sym);
+// 3.8.2: a ticker typed without its exchange (SPY) is still being looked up while its chart is drawn: do this as soon as it is known to be a US stock or fund
+function whenUs38(ch, fn) {
+  if (canNight38(ch)) { fn(); return; } if (ch.o.kind === 'mini' || ch.o.compare.length || !ch.o.sym) return;
+  resolveScan([ch.o.sym]).then(() => { if (ch.root.isConnected && canNight38(ch)) fn(); }).catch(() => {});
+}
 function night38(ch, on) {
   if (on && !canNight38(ch)) return; ch.night = !!on; ch.root.classList.toggle('night', ch.night); toolbar34(ch);
   if (!on) { load34(ch); return; }
