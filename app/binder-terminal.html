@@ -6,7 +6,7 @@
 <title>Binder Terminal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#000;--panel:#050505;--head:#121212;--line:#232323;--line2:#2e2e2e;
@@ -889,7 +889,7 @@ html:not(.ios) #dash-mkt .ov34{display:grid;grid-template-columns:1.15fr 1fr;gri
 html:not(.ios) #dash-mkt .ov34 .q34-tabs{grid-column:1/3}
 html:not(.ios) #dash-mkt .ov34-c{min-height:0;border-bottom:0;border-right:1px solid #1a1a1a}
 html:not(.ios) #dash-mkt .ov34-r{padding:4px 10px}html:not(.ios) #dash-mkt .ov34-r .n{min-width:0}html:not(.ios) #dash-mkt .ov34-r .n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}html:not(.ios) #dash-mkt .ov34-r .n small{display:none}html:not(.ios) #dash-mkt .ov34-r .p{white-space:nowrap;flex:none}
-html:not(.ios) #dash-mkt .bc34-l{display:none}html:not(.ios) #dash-mkt .bc34-b{padding:2px 5px}
+html:not(.ios) #dash-mkt .bc34-l,html:not(.ios) #dash-mkt .bc34-x{display:none}html:not(.ios) #dash-mkt .bc34-b{padding:2px 5px}
 html:not(.ios) #dash-mkt .ov34-r .p b,html:not(.ios) #dash-mkt .ov34-r .p span{display:inline;margin-left:8px}
 /* tables that are wider than their panel: first tighter, then long text gives way (see v34-96-fit.js) */
 table.q.fit1 td,table.q.fit1 th{padding-left:4px;padding-right:4px}table.q.fit1{font-size:11px}
@@ -1117,6 +1117,64 @@ html.ios table.lands th:nth-child(1){width:44.5%}html.ios table.lands th:nth-chi
 /* a smaller iPhone: the second lines a little smaller and closer together, so that no figure is cut off */
 @media (max-width:420px){html.ios table.short th:nth-child(1){width:45.2%}html.ios table.short th:nth-child(2){width:24.5%}html.ios table.short th:nth-child(3){width:30.3%}html.ios table.full th:nth-child(1){width:46%}html.ios table.full th:nth-child(2){width:29%}html.ios table.full th:nth-child(3){width:25%}html.ios table.full tr.sec .pcs{gap:0 6px}
 html.ios table.lands th:nth-child(1){width:42.5%}html.ios table.lands th:nth-child(2){width:26%}html.ios table.lands th:nth-child(3){width:31.5%}html.ios .b38 .u2,html.ios .b38 .u3{font-size:10.8px}html.ios .b38 .fig small{font-size:9.6px}html.ios .b38 .fig b{font-size:16.5px}html.ios .b38 .fig.hero b{font-size:32px}html.ios :is(table.short,table.full,table.lands) tr>:first-child{padding-right:4px}html.ios :is(table.short,table.full,table.lands) tr>:nth-child(2){padding-left:4px;padding-right:4px}html.ios :is(table.short,table.full,table.lands) tr>:nth-child(3){padding-left:4px}}
+/* ================= v3.9: the Mac organised like the iPhone (dev/v34-98-desk.js) ================= */
+html:not(.ios){--dks:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;--dkm:"IBM Plex Mono",Menlo,monospace}
+/* the groups at the top, below them only the screens of one group */
+#dkbar{display:flex;align-items:stretch;height:33px;flex:none;background:#0a0a0a;border-bottom:1px solid var(--line)}
+#dkbar button{background:none;border:0;padding:0 17px;font:600 13px var(--dks);letter-spacing:.045em;color:#c4c4c4;cursor:pointer;white-space:nowrap}
+#dkbar button:hover{color:#fff;background:#151515}#dkbar .g.on{background:var(--amber);color:#000}#dkbar .sp{flex:1}
+#dkbar .all{color:var(--amber);border-left:1px solid var(--line)}#dkbar .all.on{background:var(--amber-bg)}#dkbar .hp{color:var(--dim);border-left:1px solid var(--line)}
+html:not(.ios) #tabs{flex-wrap:nowrap;height:27px;overflow:hidden}html:not(.ios) #tabs button{height:26px;padding:0 11px;border-right:0;color:#9a9a9a}html:not(.ios) #tabs button kbd{display:none}
+html:not(.ios) #tabs button:hover{color:#fff}html:not(.ios) #tabs button.on{background:none;color:var(--amber);font-weight:600;box-shadow:inset 0 -2px 0 var(--amber)}html:not(.ios) #tabs button[hidden]{display:none}
+html:not(.ios) #ribbon{height:26px;border-left:1px solid var(--line)}
+#dkall{position:fixed;left:0;right:0;z-index:60;display:none;gap:6px 18px;padding:14px 18px 20px;background:#0b0b0b;border-bottom:1px solid var(--amber-dim);box-shadow:0 24px 60px rgba(0,0,0,.85);max-height:calc(100vh - 170px);overflow:auto}
+#dkall.on{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr))}
+#dkall h5{font:600 11px var(--dkm);letter-spacing:.13em;color:var(--amber);padding:0 8px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#dkall button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 8px;cursor:pointer}#dkall button:hover{background:#1a1a1a}#dkall button.on{background:var(--amber-bg)}
+#dkall b{display:block;font:600 13px var(--dks);color:#fff}#dkall button.on b{color:var(--amber)}#dkall kbd{font:400 10px var(--dkm);color:var(--dim2);margin-left:7px}#dkall small{display:block;font:400 11.5px/1.3 var(--dks);color:#8a8a8a;margin-top:1px}
+/* one stock in a list */
+.dk-row{display:grid;grid-template-columns:minmax(0,1fr) 124px 96px 88px;align-items:center;gap:0 14px;width:100%;height:52px;padding:0 12px 0 11px;background:none;border:0;border-left:3px solid transparent;border-bottom:1px solid #191919;text-align:left;cursor:pointer;color:inherit}
+.dk-row:hover{background:#141414;border-left-color:#5a4a2a}.dk-row.on{background:#1b1407;border-left-color:var(--amber)}.dk-row:focus-visible{outline:1px solid var(--amber);outline-offset:-1px}
+.dk-row .n{min-width:0;display:flex;flex-direction:column;gap:1px}.dk-row .n b{font:600 15px/1.25 var(--dks);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dk-row .n small{font:400 11px var(--dkm);color:#8a8a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dk-row .n i,.dk-row .x em{font-style:normal}
+.dk-row .x em{margin-left:9px}.dk-row .s{height:34px}.dk-row .s svg{display:block;width:100%;height:100%}
+.dk-row .p{font:500 14.5px var(--dkm);color:#fff;text-align:right;font-variant-numeric:tabular-nums;border-radius:3px}.dk-row .p.f{animation:dkf 1.1s}@keyframes dkf{0%{background:rgba(255,159,28,.4)}100%{background:transparent}}
+.dk-row .c{font:600 13px var(--dkm);text-align:right;padding:5px 8px;border-radius:5px;background:#161616;color:#9a9a9a;font-variant-numeric:tabular-nums}
+.dk-row .c.up{background:rgba(31,214,127,.15);color:var(--up)}.dk-row .c.dn{background:rgba(255,77,77,.15);color:var(--down)}
+.dk-row.ed{grid-template-columns:minmax(0,1fr) 96px 88px 78px;cursor:default}.dk-row.ed .s{display:none}.dk-row .rm{font:600 12px var(--dks);color:#ff8d8d;border:1px solid #5c2323;border-radius:5px;padding:4px 0;text-align:center;cursor:pointer}.dk-row .rm:hover{background:#5c2323;color:#fff}
+.dk-list.sm .dk-row{grid-template-columns:minmax(0,1fr) 74px 78px 78px;gap:0 10px;height:47px;padding:0 9px 0 8px}.dk-list.sm .n b{font-size:14px}.dk-list.sm .p{font-size:13.5px}.dk-list.sm .c{font-size:12.5px;padding:4px 7px}.dk-list.sm .s{height:30px}
+/* WATCHLIST */
+.dk{display:grid;grid-template-columns:260px minmax(0,1.08fr) minmax(0,1fr);gap:4px;height:100%}
+.dk .panel{overflow:hidden}.dk-sec{display:flex;align-items:center;gap:8px;width:100%;height:24px;padding:0 9px 0 8px;background:none;border:0;border-left:3px solid transparent;cursor:pointer;text-align:left}
+.dk-sec .l{flex:1;min-width:0;font:500 12.5px var(--dks);color:#d6d6d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dk-sec .v{font:500 11.5px var(--dkm);color:#8a8a8a;font-variant-numeric:tabular-nums}
+.dk-sec .v.up{color:var(--up)}.dk-sec .v.dn{color:var(--down)}.dk-sec:hover{background:#141414}.dk-sec.on{background:#1b1407;border-left-color:var(--amber)}.dk-sec.on .l{color:var(--amber);font-weight:600}.dk-sec.top{height:30px;border-bottom:1px solid var(--line)}.dk-sec.top .l{font-weight:600}
+.dk-sep{font:600 9.5px var(--dkm);letter-spacing:.12em;color:var(--dim);padding:8px 11px 3px;border-top:1px solid var(--line);margin-top:4px}
+.dk-top{display:flex;align-items:center;gap:12px;flex:none;flex-wrap:wrap;padding:9px 12px 8px;border-bottom:1px solid var(--line);background:#0b0b0b}.dk-top .t{flex:1 1 auto;min-width:0}.dk-top h2{font:600 19px/1.2 var(--dks);color:#fff;white-space:nowrap}.dk-top .st{font:400 12px var(--dks);color:#8f8f8f}.dk-top .st b{font:600 12px var(--dkm)}.dk .up{color:var(--up)}.dk .dn{color:var(--down)}
+.dk-top .r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.dk-find,.dk-add input,.dk-alert input{height:27px;background:#000;border:1px solid var(--line2);border-radius:5px;padding:0 9px;font:400 12.5px var(--dks);color:#fff;outline:0}.dk-find{width:150px}.dk-find:focus,.dk-add input:focus,.dk-alert input:focus{border-color:var(--amber)}
+.dk-seg{display:inline-flex;border:1px solid var(--line2);border-radius:5px;overflow:hidden}.dk-seg[hidden]{display:none}.dk-seg button,.dk-btn{height:25px;padding:0 10px;background:none;border:0;font:500 12px var(--dks);color:#a8a8a8;cursor:pointer;white-space:nowrap}.dk-seg button+button{border-left:1px solid var(--line2)}.dk-seg button.on{background:#2a2110;color:var(--amber)}
+.dk-btn{height:27px;border:1px solid var(--line2);border-radius:5px}.dk-btn:hover,.dk-seg button:hover{color:#fff}.dk-btn.on{background:var(--amber);border-color:var(--amber);color:#000;font-weight:600}
+.dk-add{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:#0d0b06}.dk-add input{flex:1;min-width:120px}.dk-add small{color:#8a8a8a;font:400 11.5px var(--dks)}
+/* the card beside the list */
+.dk-card{padding:0}.dk-ch{display:flex;align-items:flex-start;gap:10px;padding:11px 14px 0;flex:none}.dk-ch .t{flex:1;min-width:0}.dk-ch h2{font:600 21px/1.2 var(--dks);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dk-ch small{font:400 11.5px var(--dkm);color:#8a8a8a}.dk-ch .b{display:flex;gap:6px;flex:none}
+.dk-px{display:flex;align-items:baseline;gap:8px;padding:4px 14px 7px;flex:none}.dk-px .p{font:600 29px var(--dkm);color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.dk-px .cu{color:#8a8a8a;font-size:12px}.dk-px .g{font:600 15px var(--dkm);white-space:pre}
+.dk-card>.ss38{margin:0 6px 6px;flex:none}.dk-alert{display:flex;align-items:center;gap:8px;margin:0 14px 7px;padding:7px 10px;background:#0d0b06;border:1px solid var(--amber-dim);border-radius:5px;font:400 12.5px var(--dks);flex:none}.dk-alert[hidden]{display:none}.dk-alert input{width:110px;font-family:var(--dkm)}
+.dk-chart{flex:1 1 250px;min-height:190px;position:relative}.dk-chart .bc34-h{display:none}.dk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #222;border-bottom:1px solid #222;flex:none}
+.dk-stats div{padding:6px 14px}.dk-stats small{display:block;font:400 11px var(--dks);color:#8a8a8a}.dk-stats b{font:500 13px var(--dkm);color:#fff}.dk-stats b.up{color:var(--up)}.dk-stats b.dn{color:var(--down)}
+.dk-stats .rg{grid-column:1/-1;border-top:1px solid #1a1a1a;display:flex;align-items:center;gap:10px;font-size:11.5px}.dk-stats .rg i{flex:1;height:4px;border-radius:3px;background:linear-gradient(90deg,#7a2a2a,#333 50%,#1a6b45);position:relative}.dk-stats .rg u{position:absolute;top:-4px;width:3px;height:12px;background:#fff;border-radius:2px;margin-left:-1px}
+.dk-news{flex:1 1 130px;min-height:96px;display:flex;flex-direction:column}
+/* DASHBOARD */
+html:not(.ios) .g-dash{grid-template-columns:minmax(0,1.02fr) minmax(0,1.4fr) minmax(0,.95fr);grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"score score score" "watch chart news" "watch mkt crypto"}
+html:not(.ios) #chips{display:none!important}.a-watch .ph .nm{overflow:hidden;text-overflow:ellipsis}.a-watch .ph .hint{margin-left:auto}
+.dk-tiles{display:grid;grid-template-columns:repeat(var(--n,13),minmax(0,1fr));gap:3px;padding:4px 5px 5px}
+.dk-tile{display:flex;flex-direction:column;justify-content:space-between;gap:1px;height:42px;min-width:0;padding:4px 7px 3px;border:1px solid transparent;border-radius:4px;background:#161616;text-align:left;cursor:pointer}
+.dk-tile .n{font:500 10.5px/1.15 var(--dks);color:#f0f0f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dk-tile .v{font:600 13px var(--dkm);color:#fff;font-variant-numeric:tabular-nums}.dk-tile:hover{filter:brightness(1.25)}.dk-tile.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}.dk-tile.top .n{color:var(--amber);font-weight:600}.dk-tile.top .v{color:#c9c9c9;font-weight:500}
+/* less room: shorter tools, and the chart on the dashboard without its indicator buttons (they are on the stock's own page) */
+@media (max-width:1420px){html:not(.ios) .dk-find{width:112px}html:not(.ios) .dk-seg button,html:not(.ios) .dk-btn{padding:0 8px}html:not(.ios) .dk{grid-template-columns:236px minmax(0,1.12fr) minmax(0,1fr)}html:not(.ios) .dk-sec .l{font-size:12px}}
+@media (max-height:830px),(max-width:1420px){html:not(.ios) #dash-chart .bc34-t .bc34-g:nth-child(3){display:none}}
+/* a narrow window: two columns, headlines and crypto below; sectors in three rows; the list on the dashboard without the small charts */
+@media (min-width:1101px) and (max-width:1270px){html:not(.ios) .g-dash{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-rows:auto 340px 270px 300px;height:auto!important;grid-template-areas:"score score" "watch chart" "watch mkt" "news crypto"}}
+@media (max-width:1270px){html:not(.ios) .dk-tiles{grid-template-columns:repeat(9,minmax(0,1fr))}html:not(.ios) .dk-list.sm .dk-row{grid-template-columns:minmax(0,1fr) 78px 78px}html:not(.ios) .dk-list.sm .s{display:none}}
+/* a small window: without the card, a click opens the full page */
+@media (max-width:1180px){html:not(.ios) .dk{grid-template-columns:190px minmax(0,1fr)}html:not(.ios) .dk-card{display:none}}
 
 /* ===== v3.3 css end ===== */
 </style>
@@ -2487,8 +2545,8 @@ function renderScore(el, asList) {
   if (!asList) { const more = () => box.classList.toggle('more', box.scrollLeft + box.clientWidth < box.scrollWidth - 4); box.onscroll = more; more(); }
 }
 onQuotes(() => {
-  renderScore($('#dash-score'));
-  $('#score-upd').textContent = 'average move of your stocks in each sector · updated ' + new Date(quotesAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · click one to open the watchlist';
+  renderScore($('#dash-score')); if (!$('#score-upd')) return;
+  $('#score-upd').textContent = 'average move of your stocks in each sector · updated ' + new Date(quotesAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + (typeof dkTiles === 'function' && !isIOS34() ? ' · click one to see its stocks below' : ' · click one to open the watchlist');
 });
 
 /* ----- 5. Earnings reminders ----- */
@@ -3132,7 +3190,7 @@ function renderWlBar() {
     const fl = document.createElement('button'); fl.className = 'btn' + (state.wlFlat ? ' on' : ''); fl.textContent = state.wlFlat ? 'ONE LIST' : 'BY SECTOR'; fl.title = 'Switch between one ranked list and sector groups'; fl.onclick = () => { state.wlFlat = !state.wlFlat; store.set('wlFlat', state.wlFlat); renderMon(); renderWlBar(); }; bar.appendChild(fl);
     const rs = document.createElement('button'); rs.className = 'btn'; rs.textContent = 'RESET COLUMNS'; rs.onclick = () => { state.wlCols = ['last', 'chg', 'p1w', 'p1m', 'ytd', 'from52', 'pe', 'mcap', 'earn']; state.wlSort = null; store.set('wlCols', state.wlCols); store.set('wlSort', null); renderWatchScreen(); }; bar.appendChild(rs);
     xlBtn(bar, 'Watchlist', monExcelRows);
-    const h = document.createElement('span'); h.className = 'hint'; h.style.cssText = 'margin-left:auto;color:var(--dim);font-size:10px'; h.textContent = 'stocks and crypto · indices, commodities and currencies are in LIVE PRICES · click a heading to sort, a row to open'; bar.appendChild(h);
+    const h = document.createElement('span'); h.className = 'hint'; h.style.cssText = 'margin-left:auto;color:var(--dim);font-size:10px'; h.textContent = 'stocks and crypto · indices, commodities and currencies are in the WATCHLIST · click a heading to sort, a row to open'; bar.appendChild(h);
   }
 }
 function renderMonPicker(box) {
@@ -4116,10 +4174,8 @@ function newsStatus() {
   return 'checked ' + (s < 60 ? s + 's' : Math.floor(s / 60) + 'm') + ' ago';
 }
 function paintStatus() {
-  const st = newsStatus();
-  $('#news-time').textContent = st + (helperOn ? ' · live from sources' : '');
-  $('#dash-news-upd').textContent = st;
-  $('#news-upd').textContent = st;
+  const st = newsStatus(), put = (id, t) => { const e = $(id); if (e) e.textContent = t; };   // a panel in a window of its own has none of these places
+  put('#news-time', st + (helperOn ? ' · live from sources' : '')); put('#dash-news-upd', st); put('#news-upd', st);
 }
 function paintNews() {
   listInto('dash-news', merge('markets', 'world', 'tech'), 120, true);
@@ -10095,7 +10151,7 @@ function overview34(el, cfg) {
       if (!pick || !t.list.some(x => x.s === pick)) pick = t.list[0] && t.list[0].s;
       bchart34(chart, { symbol: pick, range: '1D', style: '3', hide_top_toolbar: true, withdateranges: true }, 'chart'); }
     const q = await q34(t.list.map(x => x.s)).catch(() => ({}));
-    list.innerHTML = t.list.map(x => { const r = q[x.s]; return '<div class="ov34-r' + (x.s === pick ? ' on' : '') + '" data-s="' + esc34(x.s) + '"><div class="n"><b>' + esc34(x.d) + '</b><small>' + esc34(short(unlive34(x.s))) + '</small></div><div class="p"><b>' + (r && r.close != null ? pxFmt(r.close) : '–') + '</b>' + chg34(r, true) + '</div></div>'; }).join('');
+    list.innerHTML = t.list.map(x => { const r = q[x.s]; return '<div class="ov34-r' + (x.s === pick ? ' on' : '') + '" data-s="' + esc34(x.s) + '"><div class="n"><b>' + esc34(x.d) + '</b><small>' + esc34(short(unlive34(x.s))) + '</small></div><div class="p"><b>' + (r && r.close != null ? pxFmt(r.close) : '–') + '</b>' + chg34(r, isIOS34() || el.id !== 'dash-mkt') + '</div></div>'; }).join('');   // on the Mac's dashboard only the percent: the names need the room
   };
   list.onclick = e => { const r = e.target.closest('.ov34-r'); if (!r) return; if (r.dataset.s === pick) { open34(pick); return; } pick = r.dataset.s; draw(); };
   draw(); live34w.add({ el, fn: () => draw(true) });
@@ -17111,6 +17167,215 @@ function nightHead38(ch) {
 // PRE/POST/NIGHT screen with this stock's night chart
 function nightScreen38(sym) { state.xSym = resolve(sym) || sym; store.set('xSym', state.xSym); state.xView = 'night'; store.set('xView', 'night'); dirty.add('ext'); show('ext'); }
 v33Cmd(['NIGHT', 'OVERNIGHT'], 'Overnight trading in US stocks: NIGHT, or NIGHT NVDA for one stock', (raw, up, first, rest) => { nightScreen38(rest.length ? rest.join('') : usTk38(state.sym) ? state.sym : state.xSym); });
+
+/* ================= v3.9: the Mac organised like the iPhone ================= */
+// Company names instead of tickers, one sector at a time, the stock you click right beside the list, and a few groups at the top instead of 38 tabs.
+// The iPhone page has its own layout (web/ios34.js) and uses nothing of this.
+const DKTOP = '★';   // the first entry of every list of sectors: your biggest moves today
+const dk = { sec: store.get('dkSec', DKTOP), home: store.get('dkHome', DKTOP), sort: store.get('dkSort', 'list'), sel: '', find: '', edit: false, hist: {}, busy: 0, wait: [] };
+
+// ---------- names, colours, small charts ----------
+const DKSUFFIX = /,?\s+(Inc\.?|Incorporated|Corporation|Corp\.?|Company|Co\.?|Ltd\.?|Limited|PLC|AG|Aktiengesellschaft|SE|S\.?A\.?|SA\/NV|SCA|S\.?p\.?A\.?|A\/S|ASA|AB|SAB de CV|N\.?V\.?|Holdings?|Group|Pref|Class [A-Z]|Common Stock|Ordinary Shares|(Uns|S)ponsored.*|ADR.*|\(The\)|& Co\.?)$/i;
+// what everybody calls them
+const DKNICE = { TSM: 'TSMC', AMD: 'AMD', IBM: 'IBM', QCOM: 'Qualcomm', SPCX: 'SpaceX', BMW: 'BMW', 'BMW.DE': 'BMW', 'MC.PA': 'LVMH', 'RMS.PA': 'Hermès', ITX: 'Inditex (Zara)', HM_B: 'H&M', BUD: 'AB InBev', TTWO: 'Take-Two', MAERSK_B: 'Maersk', '1919': 'COSCO Shipping', ZIM: 'ZIM', KNIN: 'Kuehne + Nagel', HAG: 'Hensoldt', MUV2: 'Munich Re', AMX: 'América Móvil', VOW3: 'Volkswagen' };
+function dkName(w) {   // "NVIDIA Corporation" -> "NVIDIA"; indices, metals and currencies keep their short names
+  if (isStock(w) && DKNICE[short(w)]) return DKNICE[short(w)]; const q = quoteOf(w); let s = String((q && q.desc) || '').trim(), p; if (!s || !isStock(w)) return label(w);
+  do { p = s; s = s.replace(DKSUFFIX, '').trim(); } while (s !== p); return s || label(w);
+}
+const dkSub = w => { const q = quoteOf(w); return isStock(w) ? label(w) + (q && q.cur && q.cur !== 'USD' ? ' · ' + q.cur : '') : ''; };
+const dkCls = v => v == null || !isFinite(v) ? '' : v > 0.004 ? 'up' : v < -0.004 ? 'dn' : '';
+const dkPct = v => v == null || !isFinite(v) ? '–' : (v > 0.004 ? '+' : v < -0.004 ? '−' : '') + Math.abs(v).toFixed(2) + '%';
+const dkBg = v => { const a = (Math.min(0.9, 0.16 + Math.abs(v || 0) / 4 * 0.6)).toFixed(2); return (v || 0) >= 0 ? 'rgba(18,150,88,' + a + ')' : 'rgba(196,48,48,' + a + ')'; };
+function dkSlot(fn) { return new Promise(res => { const go = () => { dk.busy++; Promise.resolve().then(fn).then(res, () => res(null)).finally(() => { dk.busy--; const n = dk.wait.shift(); if (n) n(); }); }; if (dk.busy < 4) go(); else dk.wait.push(go); }); }
+const dkSym = w => scanMap[w] || resolve(w) || w;
+// today's small charts of a whole list: Yahoo sends up to 20 at a time; single ones it does not know that way are fetched one by one
+function dkPrime(list) {
+  const need = [...new Set(list.map(dkSym))].map(s => [s, yhSym(s)]).filter(([s, y]) => { const c = dk.hist[s]; return y && !(c && Date.now() - c.at < 240000); });
+  for (let i = 0; i < need.length; i += 20) {
+    const part = need.slice(i, i + 20), got = yhGet('https://query1.finance.yahoo.com/v8/finance/spark?symbols=' + part.map(x => encodeURIComponent(x[1])).join(',') + '&range=1d&interval=5m', 60000).catch(() => null);
+    part.forEach(([s, y]) => { dk.hist[s] = { at: Date.now(), p: got.then(j => { const c = ((j && j[y] && j[y].close) || []).filter(x => x != null); return c.length > 1 ? c : dkSlot(() => hist34(s, '1D', false, true)).then(h => ((h && h.bars) || []).map(b => b.c).filter(x => x != null)); }).catch(() => []) }; });
+  }
+}
+function dkSvg(c, up) {
+  if (!c || c.length < 2) return ''; const lo = Math.min(...c), hi = Math.max(...c), W = 120, H = 34, n = c.length, col = up ? C34.up : C34.down;
+  const p = c.map((v, i) => (i / (n - 1) * W).toFixed(1) + ',' + (H - 3 - (hi > lo ? (v - lo) / (hi - lo) : 0.5) * (H - 6)).toFixed(1)).join('L');
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><path d="M' + p + 'L' + W + ',' + H + 'L0,' + H + 'Z" fill="' + col + '" fill-opacity=".13"/><path d="M' + p + '" fill="none" stroke="' + col + '" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+}
+function dkSparks(root) {
+  root.querySelectorAll('.dk-row').forEach(r => { const s = r.querySelector('.s'), w = r.dataset.w, h = dk.hist[dkSym(w)]; if (!s || !h || s._p === h.p) return; s._p = h.p;
+    h.p.then(c => { if (!s.isConnected || s._p !== h.p) return; const q = quoteOf(w); s.innerHTML = dkSvg(c, q && q.ch != null ? q.ch >= 0 : c.length > 1 && c[c.length - 1] >= c[0]); }); });
+}
+
+// ---------- one stock in a list: name, small chart, price, move ----------
+function dkRow(w, pick, edit) {
+  const r = ce('button', 'dk-row'); r.type = 'button'; r.dataset.w = w; r.innerHTML = '<span class="n"><b></b><small><i></i><span class="x"></span></small></span><span class="s"></span><span class="p">–</span><span class="c">–</span>';
+  r.querySelector('b').textContent = dkName(w); r.querySelector('small i').textContent = dkSub(w); r.title = dkName(w) + ' (' + label(w) + ') · double-click for the full page';
+  if (edit) { r.classList.add('ed'); const x = ce('span', 'rm', 'Remove'); r.appendChild(x); r.onclick = e => { if (e.target === x) removeWatch(w); }; } else { r.onclick = () => pick(w); r.ondblclick = () => setSym(resolve(w) || w); }
+  return r;
+}
+function dkPaint(root) {
+  root.querySelectorAll('.dk-row').forEach(r => {
+    const w = r.dataset.w, q = quoteOf(w); if (!q) return; const p = r.querySelector('.p'), c = r.querySelector('.c'), x = r.querySelector('.x'), b = r.querySelector('.n b'), nm = dkName(w);
+    if (b.textContent !== nm) { b.textContent = nm; r.querySelector('small i').textContent = dkSub(w); r.title = nm + ' (' + label(w) + ') · double-click for the full page'; }
+    const t = q.px != null ? pxFmt(q.px) : '–'; if (p.textContent !== t) { if (p.textContent !== '–') { p.classList.remove('f'); void p.offsetWidth; p.classList.add('f'); } p.textContent = t; }
+    c.textContent = dkPct(q.ch); c.className = 'c ' + dkCls(q.ch);
+    const h = xHTML38(x38(q)); if (x._h !== h) { x._h = h; x.innerHTML = h; }   // pre-market, after-hours or night price
+  });
+}
+// your stocks by sector first; indices, commodities and currencies at the end
+const DKIDX = new Set(['US Markets', 'European Indices', 'Asian Indices', 'Commodities & Macro']);
+const dkGroups = () => { const g = groupedWatch(); return g.filter(([n]) => !DKIDX.has(n)).concat(g.filter(([n]) => DKIDX.has(n))); };
+const dkMoves = n => state.watch.filter(isStock).map(w => [w, quoteOf(w)]).filter(([, q]) => q && isFinite(q.ch) && q.ch != null).sort((a, b) => Math.abs(b[1].ch) - Math.abs(a[1].ch)).slice(0, n).map(x => x[0]);
+const dkTitle = n => n === DKTOP ? 'Biggest moves today' : n;
+function dkStat(list) { const v = list.map(quoteOf).filter(q => q && q.ch != null && isFinite(q.ch)).map(q => q.ch); return v.length ? { avg: v.reduce((a, b) => a + b, 0) / v.length, up: v.filter(x => x > 0).length, dn: v.filter(x => x < 0).length } : { avg: null, up: 0, dn: 0 }; }
+
+// ---------- WATCHLIST: sectors | the stocks of one sector | the stock you clicked ----------
+function dkWatch() {
+  const sc = $('#s-watch'); let v = sc.querySelector(':scope > .dk');
+  if (!v) {
+    v = ce('div', 'dk'); v.innerHTML = '<div class="panel dk-side"><div class="ph">MY SECTORS<span class="hint">average today</span></div><div class="pb scroll"></div></div>' +
+      '<div class="panel dk-main"><div class="dk-top"><div class="t"><h2></h2><span class="st"></span></div><div class="r"></div></div><div class="pb scroll dk-list"></div></div><div class="panel dk-card"></div>';
+    sc.appendChild(v);
+    const r = v.querySelector('.dk-top .r'), f = ce('input', 'dk-find'); f.placeholder = 'Find in my list…'; f.spellcheck = false; f.setAttribute('aria-label', 'Find a stock in my watchlist');
+    f.oninput = () => { dk.find = f.value.trim(); dkList(); }; f.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { f.value = ''; dk.find = ''; dkList(); f.blur(); } if (e.key === 'Enter') { const x = v.querySelector('.dk-list .dk-row'); if (x) dkPick(x.dataset.w); } if (e.key === 'ArrowDown') { e.preventDefault(); f.blur(); dkMove(1); } };
+    r.appendChild(f); const seg = ce('span', 'dk-seg'); [['list', 'My order'], ['move', 'Biggest move'], ['az', 'A–Z']].forEach(([k, l]) => { const b = ce('button', '', l); b.dataset.k = k; b.onclick = () => { dk.sort = k; store.set('dkSort', k); dkList(); }; seg.appendChild(b); }); r.appendChild(seg);
+    const ed = ce('button', 'dk-btn edit', 'Add / remove'); ed.onclick = () => { dk.edit = !dk.edit; dkList(); }; const tb = ce('button', 'dk-btn', 'Table'); tb.title = 'The table with your own columns'; tb.onclick = () => { state.wlView = 'cols'; store.set('wlView', 'cols'); renderWatchScreen(); }; r.append(ed, tb);
+  }
+  dkSide(); dkList(); return v;
+}
+function dkSide() {
+  const box = $('#s-watch .dk-side .pb'); if (!box) return; const G = dkGroups(), names = [DKTOP].concat(G.map(g => g[0])); if (!names.includes(dk.sec)) dk.sec = DKTOP;
+  if (box._k !== names.join()) { box._k = names.join(); box.innerHTML = ''; names.forEach((n, i) => { if (DKIDX.has(n) && !DKIDX.has(names[i - 1])) box.appendChild(ce('div', 'dk-sep', 'INDICES & MORE')); const b = ce('button', 'dk-sec' + (n === DKTOP ? ' top' : '')); b.dataset.n = n; b.append(ce('span', 'l', dkTitle(n)), ce('span', 'v', '')); b.onclick = () => dkGo(n); box.appendChild(b); }); }
+  const M = Object.fromEntries(G); box.querySelectorAll('.dk-sec').forEach(b => { b.classList.toggle('on', !dk.find && b.dataset.n === dk.sec); const v = b.querySelector('.v'); if (b.dataset.n === DKTOP || DKIDX.has(b.dataset.n)) { v.textContent = ''; return; }   // an average of indices says nothing: a jump of the VIX would turn it green
+     const s = dkStat(M[b.dataset.n]); v.textContent = dkPct(s.avg); v.className = 'v ' + dkCls(s.avg); });
+}
+function dkGo(n, edit) { dk.sec = n; store.set('dkSec', n); dk.find = ''; dk.edit = !!edit; dk.sel = ''; const f = $('#s-watch .dk-find'); if (f) f.value = ''; const l = $('#s-watch .dk-list'); if (l) l.scrollTop = 0; dkSide(); dkList(); }
+function dkNow() {   // the stocks to show: a search goes through the whole list
+  if (dk.find) { const t = dk.find.toLowerCase(); return state.watch.filter(w => (dkName(w) + ' ' + label(w) + ' ' + ((quoteOf(w) || {}).desc || '')).toLowerCase().includes(t)); }
+  if (dk.sec === DKTOP) return dkMoves(40); return (dkGroups().find(g => g[0] === dk.sec) || [0, []])[1];
+}
+function dkList() {
+  const v = $('#s-watch > .dk'); if (!v) return; const all = dkNow(), box = v.querySelector('.dk-list'), mv = w => { const q = quoteOf(w); return q && q.ch != null && isFinite(q.ch) ? Math.abs(q.ch) : -1; };
+  const list = dk.sec === DKTOP && !dk.find ? all : dk.sort === 'move' ? all.slice().sort((a, b) => mv(b) - mv(a)) : dk.sort === 'az' ? all.slice().sort((a, b) => dkName(a).localeCompare(dkName(b))) : all;
+  v.querySelector('h2').textContent = dk.find ? 'Found: ' + dk.find : dkTitle(dk.sec); dkHead(list);
+  v.querySelector('.dk-seg').hidden = dk.sec === DKTOP && !dk.find; v.querySelectorAll('.dk-seg button').forEach(b => b.classList.toggle('on', b.dataset.k === dk.sort)); const ed = v.querySelector('.edit'); ed.textContent = dk.edit ? 'Done' : 'Add / remove'; ed.classList.toggle('on', dk.edit);
+  box.innerHTML = ''; if (dk.edit) box.appendChild(dkAdd());
+  if (!list.length) box.appendChild(ce('div', 'empty', dk.find ? 'Nothing in your list matches "' + dk.find + '".' : quotesAt ? 'Nothing here yet. Click "Add / remove" to add stocks.' : 'Loading prices…'));
+  list.forEach(w => box.appendChild(dkRow(w, dkPick, dk.edit))); v.dataset.full = list.some(w => quoteOf(w)) ? '1' : ''; dkPrime(list); dkPaint(box); dkSparks(box);
+  if (!dk.edit) { if (!list.includes(dk.sel)) dk.sel = list[0] || ''; dkMark(); dkCard(dk.sel); }
+}
+function dkHead(list) { const s = dkStat(list), e = $('#s-watch .dk-top .st'); if (e) e.innerHTML = list.length + (list.length === 1 ? ' entry' : dk.find || DKIDX.has(dk.sec) ? ' entries' : ' stocks') + (s.avg == null || dk.find || dk.sec === DKTOP || DKIDX.has(dk.sec) ? '' : ' · average <b class="' + dkCls(s.avg) + '">' + dkPct(s.avg) + '</b> · ' + s.up + ' up, ' + s.dn + ' down'); }
+const dkMark = () => document.querySelectorAll('#s-watch .dk-row').forEach(r => r.classList.toggle('on', r.dataset.w === dk.sel));
+function dkPick(w) { const c = $('#s-watch .dk-card'); if (!c || !c.offsetParent) { setSym(resolve(w) || w); return; } dk.sel = w; dkMark(); dkCard(w); }
+function dkMove(d) { const L = [...document.querySelectorAll('#s-watch .dk-list .dk-row')]; if (!L.length || dk.edit) return; const i = L.findIndex(r => r.dataset.w === dk.sel), n = L[Math.max(0, Math.min(L.length - 1, i + d))]; if (n && n.dataset.w !== dk.sel) { dkPick(n.dataset.w); n.scrollIntoView({ block: 'nearest' }); } }
+function dkAdd() {
+  const box = ce('div', 'dk-add'), i = ce('input'), b = ce('button', 'dk-btn on', 'Add'); i.placeholder = 'Add tickers: NVDA, AIR.PA, RHM…'; i.spellcheck = false;
+  const go = () => { const L = i.value.split(/[\s,;]+/).filter(Boolean); if (!L.length) return; const w = resolve(L[L.length - 1]); if (w) { dk.sec = (SECTOR_INDEX[keyOf(w)] || ['Other'])[0]; store.set('dkSec', dk.sec); } addMany(L); dkSide(); dkList(); setTimeout(refreshQuotes, 300); };
+  i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); }; b.onclick = go; box.append(i, b, ce('small', '', 'or click Remove next to a stock')); return box;
+}
+
+// ---------- the stock you clicked: price, the four US sessions, chart, key figures, headlines ----------
+const DKCOLS = ['close', 'change', 'change_abs', 'description', 'currency', 'exchange', 'type', 'high', 'low', 'Perf.YTD', 'Perf.Y', 'price_52_week_high', 'price_52_week_low', 'market_cap_basic', 'price_earnings_ttm', 'earnings_release_next_date', 'premarket_close', 'premarket_change', 'postmarket_close', 'postmarket_change', 'rtc', 'time'];
+function dkCard(w) {
+  const c = $('#s-watch .dk-card'); if (!c || !c.offsetParent) return; if (!w) { c.innerHTML = ''; c._w = ''; return; } if (c._w === w && c.firstChild) return; c._w = w;
+  const sym = resolve(w) || w; c.innerHTML = '<div class="dk-ch"><div class="t"><h2></h2><small></small></div><div class="b"></div></div><div class="dk-px"><span class="p">–</span><span class="cu"></span><span class="g"></span></div><div class="ss38" hidden></div><div class="dk-alert" hidden></div><div class="dk-chart"></div><div class="dk-stats"></div><div class="dk-news"><div class="pb scroll"></div></div>';
+  c.querySelector('h2').textContent = dkName(w); const sec = (SECTOR_INDEX[keyOf(w)] || [''])[0]; c.querySelector('small').textContent = [label(w), sec].filter(Boolean).join(' · ');
+  const bt = c.querySelector('.b'), full = ce('button', 'dk-btn on', 'Full page ›'), al = ce('button', 'dk-btn', '🔔 Alert'); full.onclick = () => setSym(sym); al.onclick = () => dkAlert(c, w, sym); bt.append(al, full);
+  const ch = bchart34(c.querySelector('.dk-chart'), { symbol: sym, range: '1D', style: '3', hide_top_toolbar: true }, 'sheet');
+  strip38(c.querySelector('.ss38'), sym, { night: () => night38(ch, true), day: () => { if (ch.night) night38(ch, false); } });
+  tv(c.querySelector('.dk-news .pb'), 'timeline', { feedMode: 'symbol', symbol: official(sym), displayMode: 'regular', width: '100%', height: '100%' }); dkFacts(c, w, sym);
+}
+async function dkFacts(c, w, sym) {
+  let r = null; try { r = (await q34([sym], DKCOLS))[sym]; } catch (e) {} if (!r) { try { r = (await q34([sym]))[sym]; } catch (e) {} } if (!r || c._w !== w) return;
+  const p = c.querySelector('.dk-px'), set = () => { const q = quoteOf(w) || {}, px = q.px ?? r.close, ch = q.ch ?? r.change, abs = q.abs ?? r.change_abs; p.querySelector('.p').textContent = pxFmt(px); p.querySelector('.cu').textContent = r.currency || ''; const g = p.querySelector('.g'); g.className = 'g ' + dkCls(ch); g.textContent = ch == null ? '' : (abs != null ? sgn(abs, Math.abs(px) < 10 ? 4 : 2) + '  ' : '') + dkPct(ch); }; set(); c._set = set;
+  const cell = (k, v, cls) => v ? '<div><small>' + k + '</small><b' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</b></div>' : '', rng = (a, b) => a == null || b == null ? '' : pxFmt(a) + ' – ' + pxFmt(b), nd = r.earnings_release_next_date ? new Date(r.earnings_release_next_date * 1000) : null;
+  let h = cell('Day range', rng(r.low, r.high)) + cell('This year', r['Perf.YTD'] != null ? dkPct(r['Perf.YTD']) : '', dkCls(r['Perf.YTD'])) + cell('1 year', r['Perf.Y'] != null ? dkPct(r['Perf.Y']) : '', dkCls(r['Perf.Y'])) + cell('Market value', r.market_cap_basic ? big34(r.market_cap_basic) + (r.currency && r.currency !== 'USD' ? '' : ' $') : '') + cell('Price / earnings', r.price_earnings_ttm ? r.price_earnings_ttm.toFixed(1) : '') + cell('Next earnings', nd && nd > new Date() ? nd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '');
+  if (r.price_52_week_low != null && r.price_52_week_high > r.price_52_week_low) { const at = Math.max(0, Math.min(1, (r.close - r.price_52_week_low) / (r.price_52_week_high - r.price_52_week_low))); h += '<div class="rg"><small>52 weeks</small><span>' + pxFmt(r.price_52_week_low) + '</span><i><u style="left:' + (at * 100).toFixed(1) + '%"></u></i><span>' + pxFmt(r.price_52_week_high) + '</span></div>'; }
+  c.querySelector('.dk-stats').innerHTML = h;
+}
+function dkAlert(c, w, sym) {   // the price you type, above or below today's
+  const a = c.querySelector('.dk-alert'); if (!a.hidden) { a.hidden = true; return; } a.hidden = false; a.innerHTML = ''; const q = quoteOf(w) || {}, i = ce('input'), b = ce('button', 'dk-btn on', 'Set alert'); i.value = q.px != null ? pxFmt(q.px).replace(/,/g, '') : ''; i.setAttribute('inputmode', 'decimal');
+  const go = () => { const n = parseFloat(i.value.replace(/,/g, '')); if (!isFinite(n) || n <= 0) { toast('That is not a price'); return; } addPriceAlert(sym, '', String(n), ''); a.hidden = true; }; i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); if (e.key === 'Escape') a.hidden = true; }; b.onclick = go;
+  a.append(ce('span', '', 'Tell me when ' + dkName(w) + ' reaches'), i, b); i.focus(); i.select();
+}
+
+// ---------- DASHBOARD: the sectors at the top choose what the list below shows; a click on a stock shows its chart beside it ----------
+const DKSHORT = { 'Aerospace & Defence': 'Aerospace', 'Banking & Finance': 'Banking', 'Retail & Clothing': 'Retail', 'Healthcare & Pharma': 'Healthcare', 'Industrials & Infrastructure': 'Industrials', 'Food, Drinks & Restaurants': 'Food & Drinks', 'Media, Gaming & Entertainment': 'Media & Games', 'Shipping & Logistics': 'Shipping',
+  'Semiconductors & AI Hardware': 'Chips & AI', 'Power, Utilities & Nuclear': 'Power & Nuclear', 'Mining & Materials': 'Mining', 'European Defence': 'EU Defence', 'Cybersecurity & Software': 'Cybersecurity', 'Agriculture & Fertilizer': 'Agriculture', 'Real Estate & Homebuilders': 'Real Estate' };   // a tile has room for about 16 letters
+function dkTiles(el) {
+  const st = sectorStats(); if (!st.length) { el.innerHTML = '<div class="empty">Loading prices…</div>'; return; }
+  let box = el.querySelector('.dk-tiles'); const names = [DKTOP].concat(st.map(x => x.n)); if (!names.includes(dk.home)) dk.home = DKTOP;
+  if (!box || box._k !== names.join()) { el.innerHTML = ''; box = ce('div', 'dk-tiles'); box._k = names.join(); box.style.setProperty('--n', Math.ceil(names.length / 2)); names.forEach(n => { const b = ce('button', 'dk-tile' + (n === DKTOP ? ' top' : '')); b.dataset.n = n; b.append(ce('span', 'n', n === DKTOP ? 'Biggest moves' : DKSHORT[n] || n), ce('span', 'v', n === DKTOP ? 'today' : '')); b.onclick = () => { dk.home = n; store.set('dkHome', n); dkTiles(el); dkHome(true); }; box.appendChild(b); }); el.appendChild(box); }
+  const M = Object.fromEntries(st.map(x => [x.n, x])); box.querySelectorAll('.dk-tile').forEach(b => { b.classList.toggle('on', b.dataset.n === dk.home); const x = M[b.dataset.n]; if (!x) return; b.querySelector('.v').textContent = dkPct(x.avg); b.style.background = dkBg(x.avg);
+    b.title = x.n + ': ' + x.up + ' up, ' + x.dn + ' down\nBest: ' + dkName(x.best[0]) + ' ' + pct(x.best[1].ch) + '\nWorst: ' + dkName(x.worst[0]) + ' ' + pct(x.worst[1].ch); });
+}
+const renderScoreV38 = renderScore;
+renderScore = function (el, asList) { if (asList || isIOS34() || !el || el.id !== 'dash-score') return renderScoreV38(el, asList); dkTiles(el); };
+function dkHome(top) {
+  const box = $('#dash-watch'), ph = $('#s-dash .a-watch .ph'); if (!box || !ph) return; const g = dk.home === DKTOP ? null : dkGroups().find(x => x[0] === dk.home), list = g ? g[1] : dkMoves(30);
+  if (!ph._dk) { ph._dk = 1; ph.innerHTML = '<span class="nm"></span><span class="hint"></span><button class="btn">OPEN WATCHLIST ›</button>'; ph.querySelector('.btn').onclick = () => { dk.sec = dk.home; store.set('dkSec', dk.sec); dk.sel = ''; dk.find = ''; dirty.add('watch'); show('watch'); }; box.classList.add('scroll', 'dk-list', 'sm'); }
+  ph.querySelector('.nm').textContent = 'MY STOCKS · ' + dkTitle(dk.home).toUpperCase(); const k = list.join();
+  if (box._k !== k || !box.querySelector('.dk-row')) { const y = top ? 0 : box.scrollTop; box._k = k; box.innerHTML = ''; if (!list.length) box.appendChild(ce('div', 'empty', 'Loading prices…')); list.forEach(w => box.appendChild(dkRow(w, x => { chartFromWatch(resolve(x) || x); dkHomeOn(); }))); box.scrollTop = y; dkPrime(list); }
+  dkPaint(box); dkSparks(box); dkHomeOn();
+}
+const dkHomeOn = () => document.querySelectorAll('#dash-watch .dk-row').forEach(r => r.classList.toggle('on', keyOf(resolve(r.dataset.w) || r.dataset.w) === keyOf(state.sym)));
+
+// ---------- the groups at the top ----------
+const DKGROUPS = [
+  ['HOME', ['dash', 'brief', 'launch']],
+  ['WATCHLIST', ['watch', 'alerts', 'compare', 'port']],
+  ['MARKETS', ['ov', 'markets', 'heatmap', 'ext', 'fx', 'fxc', 'rates', 'bonds', 'commod', 'energy', 'crypto']],
+  ['STOCKS', ['equity', 'stocks', 'analyst', 'screen', 'scans', 'options', 'res']],
+  ['NEWS', ['news', 'newsx', 'tv', 'calendar']],
+  ['ECONOMY', ['econ', 'macro', 'glob', 'ship', 'maps', 'odds']],
+  ['TRADING', ['algo', 'bot', 'paper']]];
+const DKDESC = { dash: 'Your stocks, a chart, markets, headlines', brief: 'What happened and what is coming today', launch: 'Your own board of charts and lists', watch: 'Your stocks, live, by sector', alerts: 'Price alerts and move alerts', compare: 'Up to 4 stocks side by side', port: 'What you own, and how it does',
+  ov: 'Indices, sectors, bonds and currencies', markets: 'Movers, most active, market news', heatmap: 'The whole market by size and move', ext: 'Pre-market, after-hours and overnight', fx: 'Currency converter and live rates', fxc: 'Forwards, flows and funding', rates: 'Central banks, interest rates, credit', bonds: 'Government bond yields and curves', commod: 'Oil, gas, metals and crops', energy: 'Oil and gas, power prices', crypto: 'Coin prices, live from Coinbase',
+  equity: 'Everything about one stock', stocks: 'Every S&P 500 company, scored', analyst: 'A one-page report on one company', screen: 'Filter stocks by value, growth, size', scans: 'Gappers, new highs and lows, signals', options: 'Option chains, volatility, strategies', res: 'Lots of charts, scatter plots, formulas',
+  news: 'Markets, world and tech headlines', newsx: 'Press releases, filings, social', tv: 'Bloomberg TV live and the TV guide', calendar: 'Economic releases and earnings dates', econ: 'Jobs, inflation, growth, housing', macro: 'Money, liquidity and sentiment charts', glob: 'World markets, breadth, fear gauges', ship: 'Freight rates and the live ship map', maps: 'Flights, ships, earthquakes, disasters', odds: 'Betting odds on events',
+  algo: 'What the trading algorithm holds and why', bot: 'A trading bot with pretend money', paper: 'Practice trading with pretend money', help: 'Help and every command' };
+const dkTab = s => document.querySelector('#tabs button[data-s="' + s + '"]');
+function dkBar() {
+  const tabs = $('#tabs'), rib = $('#ribbon'); if (!tabs || $('#dkbar')) return;
+  const known = new Set(DKGROUPS.flatMap(g => g[1]).concat('help')); tabs.querySelectorAll('button[data-s]').forEach(b => { if (!known.has(b.dataset.s)) DKGROUPS[6][1].push(b.dataset.s); });   // a screen added later shows under TRADING
+  DKGROUPS.forEach(g => { g[1] = g[1].filter(dkTab); g[1].forEach(s => tabs.insertBefore(dkTab(s), rib)); }); const hp = dkTab('help'); if (hp) hp.hidden = true;
+  const bar = ce('nav'); bar.id = 'dkbar'; DKGROUPS.forEach(([n, l]) => { const b = ce('button', 'g', n); b.dataset.g = n; b.title = l.map(s => dkTabName(s)).join(' · '); b.onclick = () => { dkAll(false); show(l[0]); }; bar.appendChild(b); });
+  const all = ce('button', 'all', 'ALL SCREENS ▾'), h = ce('button', 'hp', '? HELP'); all.onclick = e => { e.stopPropagation(); dkAll(!$('#dkall.on')); }; h.onclick = () => { dkAll(false); openHelp(); }; bar.append(ce('span', 'sp'), all, h); tabs.before(bar);
+}
+const dkTabName = s => { const b = dkTab(s); return b ? [...b.childNodes].filter(n => n.nodeName !== 'KBD').map(n => n.textContent).join('').trim() : s.toUpperCase(); };
+function dkNav(name) {
+  const tab = dkTab(name) ? name : name === 'fn' ? 'equity' : name === 'wrap' ? 'brief' : name, g = DKGROUPS.find(x => x[1].includes(tab)); if (tab !== name && dkTab(tab)) dkTab(tab).classList.add('on');   // pages without a tab of their own, such as AAPL DVD
+  document.querySelectorAll('#dkbar .g').forEach(b => b.classList.toggle('on', !!g && b.dataset.g === g[0]));
+  if (g) document.querySelectorAll('#tabs button[data-s]').forEach(b => { b.hidden = !g[1].includes(b.dataset.s); });
+}
+function dkAll(open) {
+  let a = $('#dkall'); if (!a) { if (!open) return; a = ce('div'); a.id = 'dkall'; $('#app').appendChild(a); document.addEventListener('click', e => { if (a.classList.contains('on') && !a.contains(e.target)) dkAll(false); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') dkAll(false); }); }
+  if (open) { a.innerHTML = ''; DKGROUPS.forEach(([n, l]) => { const c = ce('div', 'col'); c.appendChild(ce('h5', '', n)); l.forEach(s => { const b = ce('button'), k = dkTab(s).querySelector('kbd'); b.append(ce('b', '', dkTabName(s)), ce('small', '', DKDESC[s] || '')); if (k) b.querySelector('b').appendChild(ce('kbd', '', k.textContent)); if (s === state.screen) b.className = 'on'; b.onclick = () => { dkAll(false); show(s); }; c.appendChild(b); }); a.appendChild(c); });
+    a.style.top = $('#tabs').getBoundingClientRect().bottom + 'px'; }
+  a.classList.toggle('on', !!open); const b = $('#dkbar .all'); if (b) b.classList.toggle('on', !!open);
+}
+
+// ---------- switched on only on the Mac ----------
+if (!isIOS34() && !POPOUT) {
+  dkBar();
+  const showV38 = show; show = function (name) { const r = showV38.apply(this, arguments); dkNav(state.screen); dkAll(false); return r; };
+  const renderWatchV38 = renderWatch; renderWatch = function () { if (!$('#dash-watch')) return renderWatchV38(); dkHome(); if (rendered.watch && state.screen === 'watch') renderWatchScreen(); else dirty.add('watch'); };
+  const renderWatchScreenV38 = renderWatchScreen; renderWatchScreen = function () {
+    const live = state.wlView !== 'cols', d = $('#s-watch > .dk'); if (d) d.style.display = live ? '' : 'none'; $('#wl-bar').style.display = live ? 'none' : '';
+    if (!live) { renderWatchScreenV38(); return; } $('#wl-grid').style.display = 'none'; $('#wl-mon').style.display = 'none'; dkWatch();
+  };
+  const renderWlBarV38 = renderWlBar; renderWlBar = function () { renderWlBarV38(); const b = $('#wl-bar button'); if (b) b.textContent = '‹ WATCHLIST'; };
+  onQuotes(() => {
+    if (state.screen === 'dash') { const n = dk.home === DKTOP && !$('#dash-watch .dk-row'); if (n) dkHome(); else { const box = $('#dash-watch'); if (box) { dkPaint(box); dkSparks(box); } } }
+    const v = $('#s-watch > .dk'); if (state.screen !== 'watch' || state.wlView === 'cols' || !v) return; if (!v.dataset.full && !dk.edit) { dkSide(); dkList(); return; }
+    dkSide(); dkPaint(v); dkHead([...v.querySelectorAll('.dk-list .dk-row')].map(r => r.dataset.w)); const c = v.querySelector('.dk-card'); if (c && c._set && c.offsetParent) c._set();
+  });
+  // small charts and the order of the biggest moves: every five minutes
+  setInterval(() => { if (document.hidden) return; const b = state.screen === 'dash' ? $('#dash-watch') : state.screen === 'watch' ? $('#s-watch .dk-list') : null; if (!b) return; if (state.screen === 'dash' && dk.home === DKTOP) dkHome(); dkPrime([...b.querySelectorAll('.dk-row')].map(r => r.dataset.w)); dkSparks(b); }, 300000);
+  // the window got wider: fill the card again
+  let wide = 0; addEventListener('resize', () => { clearTimeout(wide); wide = setTimeout(() => { const c = $('#s-watch .dk-card'); if (c && c.offsetParent && !c.firstChild && dk.sel) dkCard(dk.sel); }, 200); });
+  document.addEventListener('keydown', e => { if (state.screen !== 'watch' || state.wlView === 'cols' || !/^Arrow(Up|Down)$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; e.preventDefault(); dkMove(e.key === 'ArrowDown' ? 1 : -1); });
+}
 
 /* ===== v3.3 end ===== */
 (function () { const f = $('#eq-fns'); FUNCS.forEach(([k, d]) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = k; b.title = d; b.onclick = () => setFn(null, k); f.appendChild(b); }); })();

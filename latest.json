@@ -1,27 +1,28 @@
 {
-  "version": "3.8.2",
+  "version": "3.9.0",
   "date": "2026-12-28",
   "engine": "44.9.2",
   "notes": [
-    "No more false night prices: Micron showed one last night",
-    "PRE/POST/NIGHT: the overnight list shows all your stocks again",
-    "The Night button now always comes, also for funds like SPY and QQQ"
+    "New look, organised like your iPhone app: easier to see everything",
+    "WATCHLIST: your sectors on the left, stocks with full names, and the one you click opens beside the list",
+    "DASHBOARD: all sectors at a glance; click a sector, then a stock, and its chart shows next to the list",
+    "Seven groups at the top instead of 38 tabs; ALL SCREENS shows everything"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "4ade839559ed5f55f0951ab760bbc6e64f3093115af1335343393c5a64c71de6",
-      "size": 2488937
+      "sha256": "51fbabfe5f18d6d6b8160875ab0aae74d36c14c940a4876af6cdd2673037a7b3",
+      "size": 2529620
     },
     "main.js": {
       "sha256": "92e2c9570a2aa23e16a249d63b7a4f9acbb4f5c0f47d9485f8cd4982f2529a04",
       "size": 23110
     },
     "preload.js": {
-      "sha256": "a1ca6a0fb9e555a547a8605ed0b139cc86238b29d01a62f03bee6689e3c9a7c5",
+      "sha256": "002892d63084894e1ba4969bc615eee84cf54b00093360c50866e711865fe61f",
       "size": 1850
     },
     "package.json": {
-      "sha256": "0ecb0854578e9c49d5601996503dc624d193c72632b6f93cba6df58ae96f7be7",
+      "sha256": "f6abe7ffb4d7aa326a86cb4ac84358529e7e850c20fb89b7349e33f35924a10d",
       "size": 184
     },
     "feeds.txt": {
