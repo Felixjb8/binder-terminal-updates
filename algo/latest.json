@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T02:53:00Z",
-  "prices_as_of": "2026-12-29",
+  "generated_at": "2026-12-31T02:52:53Z",
+  "prices_as_of": "2026-12-30",
   "strategy": {
     "name": "growth",
     "label": "Half S&P 500, half ensemble",
@@ -103,84 +103,84 @@
   "indicators": {
     "SPY": {
       "name": "US large-cap stocks (S&P 500)",
-      "price": 736.27,
-      "above_200d_average": true,
-      "vs_200d_average_pct": 0.36,
-      "return_1m_pct": 1.42,
-      "return_12m_pct": 7.84,
-      "volatility_60d_pct": 22.6,
-      "rsi_2": 44.4,
-      "from_52w_high_pct": -5.19
+      "price": 729.61,
+      "above_200d_average": false,
+      "vs_200d_average_pct": -0.6,
+      "return_1m_pct": -0.13,
+      "return_12m_pct": 7.25,
+      "volatility_60d_pct": 22.61,
+      "rsi_2": 13.8,
+      "from_52w_high_pct": -6.05
     },
     "IWM": {
       "name": "US small-cap stocks (Russell 2000)",
-      "price": 266.58,
+      "price": 262.45,
       "above_200d_average": false,
-      "vs_200d_average_pct": -4.39,
-      "return_1m_pct": -2.24,
-      "return_12m_pct": 7.18,
-      "volatility_60d_pct": 22.41,
-      "rsi_2": 32.8,
-      "from_52w_high_pct": -12.04
+      "vs_200d_average_pct": -5.9,
+      "return_1m_pct": -3.69,
+      "return_12m_pct": 6.17,
+      "volatility_60d_pct": 22.55,
+      "rsi_2": 5.8,
+      "from_52w_high_pct": -13.4
     },
     "EFA": {
       "name": "Developed-market stocks outside the US",
-      "price": 99.9,
+      "price": 99.51,
       "above_200d_average": false,
-      "vs_200d_average_pct": -2.0,
-      "return_1m_pct": -0.0,
-      "return_12m_pct": 5.74,
-      "volatility_60d_pct": 18.06,
-      "rsi_2": 42.0,
-      "from_52w_high_pct": -7.62
+      "vs_200d_average_pct": -2.4,
+      "return_1m_pct": -0.3,
+      "return_12m_pct": 5.64,
+      "volatility_60d_pct": 18.08,
+      "rsi_2": 22.5,
+      "from_52w_high_pct": -7.98
     },
     "EEM": {
       "name": "Emerging-market stocks",
-      "price": 56.73,
+      "price": 56.37,
       "above_200d_average": false,
-      "vs_200d_average_pct": -9.45,
-      "return_1m_pct": -0.99,
-      "return_12m_pct": 5.52,
-      "volatility_60d_pct": 33.23,
-      "rsi_2": 28.0,
-      "from_52w_high_pct": -19.22
+      "vs_200d_average_pct": -10.02,
+      "return_1m_pct": -4.35,
+      "return_12m_pct": 5.12,
+      "volatility_60d_pct": 33.02,
+      "rsi_2": 9.7,
+      "from_52w_high_pct": -19.73
     },
     "VNQ": {
       "name": "US real estate (REITs)",
-      "price": 97.44,
+      "price": 96.1,
       "above_200d_average": true,
-      "vs_200d_average_pct": 4.13,
-      "return_1m_pct": 2.09,
-      "return_12m_pct": 13.72,
-      "volatility_60d_pct": 16.01,
-      "rsi_2": 42.0,
-      "from_52w_high_pct": -1.83
+      "vs_200d_average_pct": 2.66,
+      "return_1m_pct": 1.84,
+      "return_12m_pct": 11.93,
+      "volatility_60d_pct": 16.28,
+      "rsi_2": 12.3,
+      "from_52w_high_pct": -3.18
     },
     "GLD": {
       "name": "Gold",
-      "price": 324.24,
+      "price": 322.23,
       "above_200d_average": false,
-      "vs_200d_average_pct": -16.69,
-      "return_1m_pct": -3.04,
-      "return_12m_pct": -22.2,
-      "volatility_60d_pct": 26.41,
-      "rsi_2": 7.2,
-      "from_52w_high_pct": -34.62
+      "vs_200d_average_pct": -17.06,
+      "return_1m_pct": -2.99,
+      "return_12m_pct": -19.16,
+      "volatility_60d_pct": 26.42,
+      "rsi_2": 4.7,
+      "from_52w_high_pct": -35.02
     },
     "DBC": {
       "name": "Broad commodities",
-      "price": 27.8,
+      "price": 27.51,
       "above_200d_average": false,
-      "vs_200d_average_pct": -7.9,
-      "return_1m_pct": -5.92,
-      "return_12m_pct": 22.47,
-      "volatility_60d_pct": 17.85,
-      "rsi_2": 3.5,
-      "from_52w_high_pct": -18.48
+      "vs_200d_average_pct": -8.85,
+      "return_1m_pct": -6.33,
+      "return_12m_pct": 22.32,
+      "volatility_60d_pct": 17.92,
+      "rsi_2": 1.6,
+      "from_52w_high_pct": -19.33
     },
     "CASH": {
       "name": "Cash, earning the short-term interest rate",
-      "price": 144.15,
+      "price": 144.17,
       "above_200d_average": true,
       "vs_200d_average_pct": 1.61,
       "return_1m_pct": 0.36,
@@ -192,19 +192,19 @@
   },
   "backtest": {
     "from": "2007-03-01",
-    "to": "2026-12-29",
+    "to": "2026-12-30",
     "cost_bps": 5.0,
     "strategy": {
-      "cagr": 0.0899,
-      "vol": 0.1343,
-      "sharpe": 0.5907,
+      "cagr": 0.0895,
+      "vol": 0.1342,
+      "sharpe": 0.5882,
       "max_drawdown": -0.3413,
       "worst_year": -0.2194
     },
     "spy_buy_and_hold": {
-      "cagr": 0.1072,
+      "cagr": 0.1067,
       "vol": 0.1963,
-      "sharpe": 0.5365,
+      "sharpe": 0.534,
       "max_drawdown": -0.5519,
       "worst_year": -0.368
     }
@@ -217,7 +217,7 @@
   "regime": {
     "used_by_algorithm": true,
     "note": "Nine market-stress readings. The more are on, the more the algorithm cuts stocks, real estate and commodities (by up to half) in the part of the portfolio that follows the rules. The S&P 500 part is never cut.",
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "flags_on": 4,
     "flags_total": 9,
     "stress_share": 0.4444,
@@ -226,47 +226,47 @@
         "key": "credit",
         "label": "Credit",
         "on": true,
-        "value": 1.1356,
-        "reference": 1.1392,
+        "value": 1.134,
+        "reference": 1.139,
         "meaning_when_on": "Corporate bonds are lagging Treasuries (LQD \u00f7 IEF below its 6-month average)."
       },
       {
         "key": "vix_term",
         "label": "Volatility curve",
         "on": false,
-        "value": 15.55,
-        "reference": 18.45,
+        "value": 16.82,
+        "reference": 19.12,
         "meaning_when_on": "Near-term fear is above 3-month fear (VIX above VIX3M)."
       },
       {
         "key": "vol_trend",
         "label": "Volatility trend",
         "on": false,
-        "value": 15.55,
-        "reference": 18.0365,
+        "value": 16.82,
+        "reference": 18.0383,
         "meaning_when_on": "The VIX is above its 6-month average."
       },
       {
         "key": "curve",
         "label": "Yield curve",
         "on": false,
-        "value": 5.064,
-        "reference": 4.4335,
+        "value": 5.056,
+        "reference": 4.4107,
         "meaning_when_on": "The 10-year Treasury yield is below the 3-month bill yield."
       },
       {
         "key": "dollar",
         "label": "Dollar",
         "on": true,
-        "value": 106.777,
-        "reference": 101.838,
+        "value": 107.021,
+        "reference": 101.8829,
         "meaning_when_on": "The US dollar index is above its 6-month average."
       },
       {
         "key": "copper_gold",
         "label": "Copper vs gold",
         "on": false,
-        "value": 0.0015,
+        "value": 0.0016,
         "reference": 0.0015,
         "meaning_when_on": "Copper \u00f7 gold is below its 6-month average."
       },
@@ -274,15 +274,15 @@
         "key": "real_yield",
         "label": "Real yields",
         "on": true,
-        "value": 104.04,
-        "reference": 105.1269,
+        "value": 103.97,
+        "reference": 105.1071,
         "meaning_when_on": "Inflation-linked Treasuries (TIP) are below their 6-month average, so real yields are rising."
       },
       {
         "key": "breadth",
         "label": "Breadth",
         "on": false,
-        "value": 0.6667,
+        "value": 0.5556,
         "reference": 0.5,
         "meaning_when_on": "Fewer than half of the nine S&P sector funds are above their 200-day average."
       },
@@ -290,8 +290,8 @@
         "key": "uncertainty",
         "label": "Policy uncertainty",
         "on": true,
-        "value": 470.4324,
-        "reference": 342.3395,
+        "value": 490.9914,
+        "reference": 345.5414,
         "meaning_when_on": "The 1-month average of the policy uncertainty index is above its 6-month average."
       }
     ],
