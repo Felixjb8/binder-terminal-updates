@@ -1,28 +1,28 @@
 {
-  "version": "3.9.0",
-  "date": "2026-12-28",
+  "version": "3.9.1",
+  "date": "2027-01-02",
   "engine": "44.9.2",
   "notes": [
-    "New look, organised like your iPhone app: easier to see everything",
-    "WATCHLIST: your sectors on the left, stocks with full names, and the one you click opens beside the list",
-    "DASHBOARD: all sectors at a glance; click a sector, then a stock, and its chart shows next to the list",
-    "Seven groups at the top instead of 38 tabs; ALL SCREENS shows everything"
+    "All buttons at the top are visible again, exactly as before 3.9",
+    "The new watchlist and dashboard stay; cut-off numbers beside the watchlist are fixed",
+    "The dashboard no longer forgets the sector you chose",
+    "BOT: waits a little longer for the final closing prices"
   ],
   "files": {
     "binder-terminal.html": {
-      "sha256": "51fbabfe5f18d6d6b8160875ab0aae74d36c14c940a4876af6cdd2673037a7b3",
-      "size": 2529620
+      "sha256": "d91954e825b1f2741b4f855cac539b49e421d43326b10cbbb69eeda9904c0724",
+      "size": 2523159
     },
     "main.js": {
       "sha256": "92e2c9570a2aa23e16a249d63b7a4f9acbb4f5c0f47d9485f8cd4982f2529a04",
       "size": 23110
     },
     "preload.js": {
-      "sha256": "002892d63084894e1ba4969bc615eee84cf54b00093360c50866e711865fe61f",
+      "sha256": "f55092516cd1769c67ac48538caeae9fea125267733b2fc58ad7f7dfbd88f816",
       "size": 1850
     },
     "package.json": {
-      "sha256": "f6abe7ffb4d7aa326a86cb4ac84358529e7e850c20fb89b7349e33f35924a10d",
+      "sha256": "e7a3e0e0f6585e7d82152439f2e13e6d8c5026efa425e2a2a1c662162f8014a1",
       "size": 184
     },
     "feeds.txt": {

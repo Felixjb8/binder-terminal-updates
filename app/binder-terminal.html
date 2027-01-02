@@ -888,7 +888,7 @@ html:not(.ios) #eq-info .in34>*{grid-column:1}html:not(.ios) #eq-info .in34-g{gr
 html:not(.ios) #dash-mkt .ov34{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto minmax(0,1fr)}
 html:not(.ios) #dash-mkt .ov34 .q34-tabs{grid-column:1/3}
 html:not(.ios) #dash-mkt .ov34-c{min-height:0;border-bottom:0;border-right:1px solid #1a1a1a}
-html:not(.ios) #dash-mkt .ov34-r{padding:4px 10px}html:not(.ios) #dash-mkt .ov34-r .n{min-width:0}html:not(.ios) #dash-mkt .ov34-r .n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}html:not(.ios) #dash-mkt .ov34-r .n small{display:none}html:not(.ios) #dash-mkt .ov34-r .p{white-space:nowrap;flex:none}
+html:not(.ios) #dash-mkt .ov34-r{padding:3px 10px}html:not(.ios) #dash-mkt .ov34-r .n{min-width:0}html:not(.ios) #dash-mkt .ov34-r .n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}html:not(.ios) #dash-mkt .ov34-r .n small{display:none}html:not(.ios) #dash-mkt .ov34-r .p{white-space:nowrap;flex:none}
 html:not(.ios) #dash-mkt .bc34-l,html:not(.ios) #dash-mkt .bc34-x{display:none}html:not(.ios) #dash-mkt .bc34-b{padding:2px 5px}
 html:not(.ios) #dash-mkt .ov34-r .p b,html:not(.ios) #dash-mkt .ov34-r .p span{display:inline;margin-left:8px}
 /* tables that are wider than their panel: first tighter, then long text gives way (see v34-96-fit.js) */
@@ -1119,19 +1119,6 @@ html.ios table.lands th:nth-child(1){width:44.5%}html.ios table.lands th:nth-chi
 html.ios table.lands th:nth-child(1){width:42.5%}html.ios table.lands th:nth-child(2){width:26%}html.ios table.lands th:nth-child(3){width:31.5%}html.ios .b38 .u2,html.ios .b38 .u3{font-size:10.8px}html.ios .b38 .fig small{font-size:9.6px}html.ios .b38 .fig b{font-size:16.5px}html.ios .b38 .fig.hero b{font-size:32px}html.ios :is(table.short,table.full,table.lands) tr>:first-child{padding-right:4px}html.ios :is(table.short,table.full,table.lands) tr>:nth-child(2){padding-left:4px;padding-right:4px}html.ios :is(table.short,table.full,table.lands) tr>:nth-child(3){padding-left:4px}}
 /* ================= v3.9: the Mac organised like the iPhone (dev/v34-98-desk.js) ================= */
 html:not(.ios){--dks:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;--dkm:"IBM Plex Mono",Menlo,monospace}
-/* the groups at the top, below them only the screens of one group */
-#dkbar{display:flex;align-items:stretch;height:33px;flex:none;background:#0a0a0a;border-bottom:1px solid var(--line)}
-#dkbar button{background:none;border:0;padding:0 17px;font:600 13px var(--dks);letter-spacing:.045em;color:#c4c4c4;cursor:pointer;white-space:nowrap}
-#dkbar button:hover{color:#fff;background:#151515}#dkbar .g.on{background:var(--amber);color:#000}#dkbar .sp{flex:1}
-#dkbar .all{color:var(--amber);border-left:1px solid var(--line)}#dkbar .all.on{background:var(--amber-bg)}#dkbar .hp{color:var(--dim);border-left:1px solid var(--line)}
-html:not(.ios) #tabs{flex-wrap:nowrap;height:27px;overflow:hidden}html:not(.ios) #tabs button{height:26px;padding:0 11px;border-right:0;color:#9a9a9a}html:not(.ios) #tabs button kbd{display:none}
-html:not(.ios) #tabs button:hover{color:#fff}html:not(.ios) #tabs button.on{background:none;color:var(--amber);font-weight:600;box-shadow:inset 0 -2px 0 var(--amber)}html:not(.ios) #tabs button[hidden]{display:none}
-html:not(.ios) #ribbon{height:26px;border-left:1px solid var(--line)}
-#dkall{position:fixed;left:0;right:0;z-index:60;display:none;gap:6px 18px;padding:14px 18px 20px;background:#0b0b0b;border-bottom:1px solid var(--amber-dim);box-shadow:0 24px 60px rgba(0,0,0,.85);max-height:calc(100vh - 170px);overflow:auto}
-#dkall.on{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr))}
-#dkall h5{font:600 11px var(--dkm);letter-spacing:.13em;color:var(--amber);padding:0 8px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
-#dkall button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 8px;cursor:pointer}#dkall button:hover{background:#1a1a1a}#dkall button.on{background:var(--amber-bg)}
-#dkall b{display:block;font:600 13px var(--dks);color:#fff}#dkall button.on b{color:var(--amber)}#dkall kbd{font:400 10px var(--dkm);color:var(--dim2);margin-left:7px}#dkall small{display:block;font:400 11.5px/1.3 var(--dks);color:#8a8a8a;margin-top:1px}
 /* one stock in a list */
 .dk-row{display:grid;grid-template-columns:minmax(0,1fr) 124px 96px 88px;align-items:center;gap:0 14px;width:100%;height:52px;padding:0 12px 0 11px;background:none;border:0;border-left:3px solid transparent;border-bottom:1px solid #191919;text-align:left;cursor:pointer;color:inherit}
 .dk-row:hover{background:#141414;border-left-color:#5a4a2a}.dk-row.on{background:#1b1407;border-left-color:var(--amber)}.dk-row:focus-visible{outline:1px solid var(--amber);outline-offset:-1px}
@@ -13687,7 +13674,7 @@ const BOTR38 = (() => {
 //                                                                      than a quarter away from the one before, also the close after it, as soon as that is final
 //   await D.bill(d)        -> 0.0434 or null                           13-week Treasury bill at the close before session d, as a fraction
 //   await D.vix(d)         -> { vix, vix3m }                           closes of session d, null if unknown
-//   D.final(d) -> ms from which everything about session d is final, 35 minutes after the bell (shares 20, futures and options 25, ^VIX 35), on a day with an early close 75 (shares)
+//   D.final(d) -> ms from which everything about session d is final, 35 minutes after the bell (shares and ^VIX 35, futures and options 25), on a day with an early close 75 (shares)
 //   D.ended(d) -> true when SPY has been seen trading until the bell of session d, or later: before that no session is over, whatever the clock of the device says. false also while Yahoo does not
 //                 answer questions about single symbols: then the books have to wait
 //   D.lasting(y) -> Yahoo has not known this symbol, or has sent only nonsense about it, for at least two minutes and two questions   D.lag(y) -> ms until a minute's price counts   D.calm(ys) -> no price has just jumped, so an answer two minutes old is good enough   D.now() -> the time, right even if the device's clock is not
@@ -13711,8 +13698,9 @@ const BOTD38 = (() => {
      fix:   it no longer changes this long after its end. Shares: Yahoo first shows the trades of some exchanges and puts in those of all exchanges after 15 to 16 minutes. Until then about one
             minute in eight was still corrected, by 0.02% as a rule and 0.04% at most, and some empty ones got a price. A fill does not wait for that: who presses START wants to see purchases
             within minutes. But such a minute is never kept. Whoever asks later, above all at the closing of the session, gets the final one.
-     close: the closing price is final this long after the bell. ^VIX is calculated until 16:15. */
-  const SRC = { sh: { late: 0, sure: 2, fix: 17, close: 20 }, fut: { late: 10, sure: 12, fix: 12, close: 25 },
+     close: the closing price is final this long after the bell. ^VIX is calculated until 16:15. Shares: on 28 December 2026 Yahoo changed 107 of 520 closes between 15 and 18 minutes after the bell, 26
+            until 24 minutes, and those of SPY, IVV and XLF once more between 27 and 30 minutes (by one to six cents). In the 24 minutes after that not a single one. */
+  const SRC = { sh: { late: 0, sure: 2, fix: 17, close: 35 }, fut: { late: 10, sure: 12, fix: 12, close: 25 },
     opt: { late: 15, sure: 18, fix: 18, close: 25 }, idx: { late: 15, sure: 18, fix: 18, close: 35 },
     cur: { late: 0, close: 5 }, far: { late: 0, close: 5 } };                                // currencies are live; every exchange abroad has a delay of its own (EXCH.late), see part d2
   // On a day with an early close Yahoo needs longer for shares. Many of them stop at the minute a quarter of an hour before the bell, and that price then carries the time of the bell. The real closes
@@ -17123,10 +17111,10 @@ function ses38(sym, r) {
 // o.night / o.day: what a tap on the night (or on any other session) does; without them the PRE/POST/NIGHT screen opens
 function paintStrip38(el, sym, r, o) {
   if (!r || !usQ38(r)) { el.hidden = true; return; } el.hidden = false; o = o || {};
-  if (!isIOS34() && el.clientWidth) el.classList.toggle('two', el.clientWidth < 540);
   const h = ses38(sym, r).map(c => '<button class="' + c.k + (c.now ? ' now' : '') + '" data-k="' + c.k + '" title="' + c.name.replace('☾ ', '').replace(/<.?s>/g, '') + ' ' + c.t.join('–') + ' your time' + (c.k === 'night' ? ' · opens the night chart' : '') + '"><small>' + c.name + '</small>' +
     (c.v ? '<b>' + pxFmt(c.v[0]) + '</b>' + (c.v[1] != null ? '<i class="' + dir(c.v[1]) + '">' + pct(c.v[1]) + '</i>' : '<i></i>') : '<b class="f">' + (c.k === 'night' ? 'chart ›' : c.soon ? 'from ' + c.t[0] : '–') + '</b><i></i>') + '<em>' + c.t.join('–') + '</em></button>').join('');
   if (el._h !== h) { el._h = h; el.innerHTML = h; }   // only when something changed, so a click is never lost
+  if (!isIOS34() && el.clientWidth) { el.classList.remove('two'); if (el.clientWidth < 540 || [...el.children].some(b => b.scrollWidth > b.clientWidth)) el.classList.add('two'); }   // 3.9.1: two rows as soon as a number would be cut off
   el.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); if (b.dataset.k === 'night') (o.night || (() => nightScreen38(sym)))(); else if (o.day) o.day(); };
 }
 const strips38 = new Set();
@@ -17169,7 +17157,8 @@ function nightScreen38(sym) { state.xSym = resolve(sym) || sym; store.set('xSym'
 v33Cmd(['NIGHT', 'OVERNIGHT'], 'Overnight trading in US stocks: NIGHT, or NIGHT NVDA for one stock', (raw, up, first, rest) => { nightScreen38(rest.length ? rest.join('') : usTk38(state.sym) ? state.sym : state.xSym); });
 
 /* ================= v3.9: the Mac organised like the iPhone ================= */
-// Company names instead of tickers, one sector at a time, the stock you click right beside the list, and a few groups at the top instead of 38 tabs.
+// Company names instead of tickers, one sector at a time, and the stock you click right beside the list. (3.9.0 also put the 38 tabs into groups; Felix
+// wants all of them in view, so they are back since 3.9.1.)
 // The iPhone page has its own layout (web/ios34.js) and uses nothing of this.
 const DKTOP = '★';   // the first entry of every list of sectors: your biggest moves today
 const dk = { sec: store.get('dkSec', DKTOP), home: store.get('dkHome', DKTOP), sort: store.get('dkSort', 'list'), sel: '', find: '', edit: false, hist: {}, busy: 0, wait: [] };
@@ -17302,9 +17291,10 @@ function dkAlert(c, w, sym) {   // the price you type, above or below today's
 // ---------- DASHBOARD: the sectors at the top choose what the list below shows; a click on a stock shows its chart beside it ----------
 const DKSHORT = { 'Aerospace & Defence': 'Aerospace', 'Banking & Finance': 'Banking', 'Retail & Clothing': 'Retail', 'Healthcare & Pharma': 'Healthcare', 'Industrials & Infrastructure': 'Industrials', 'Food, Drinks & Restaurants': 'Food & Drinks', 'Media, Gaming & Entertainment': 'Media & Games', 'Shipping & Logistics': 'Shipping',
   'Semiconductors & AI Hardware': 'Chips & AI', 'Power, Utilities & Nuclear': 'Power & Nuclear', 'Mining & Materials': 'Mining', 'European Defence': 'EU Defence', 'Cybersecurity & Software': 'Cybersecurity', 'Agriculture & Fertilizer': 'Agriculture', 'Real Estate & Homebuilders': 'Real Estate' };   // a tile has room for about 16 letters
+const dkHas = n => n === DKTOP || dkGroups().some(g => g[0] === n);   // does the list still have this sector?
 function dkTiles(el) {
   const st = sectorStats(); if (!st.length) { el.innerHTML = '<div class="empty">Loading prices…</div>'; return; }
-  let box = el.querySelector('.dk-tiles'); const names = [DKTOP].concat(st.map(x => x.n)); if (!names.includes(dk.home)) dk.home = DKTOP;
+  let box = el.querySelector('.dk-tiles'); const names = [DKTOP].concat(st.map(x => x.n)); if (!dkHas(dk.home)) dk.home = DKTOP;   // not by st: while prices arrive in portions a sector can be missing there for a moment
   if (!box || box._k !== names.join()) { el.innerHTML = ''; box = ce('div', 'dk-tiles'); box._k = names.join(); box.style.setProperty('--n', Math.ceil(names.length / 2)); names.forEach(n => { const b = ce('button', 'dk-tile' + (n === DKTOP ? ' top' : '')); b.dataset.n = n; b.append(ce('span', 'n', n === DKTOP ? 'Biggest moves' : DKSHORT[n] || n), ce('span', 'v', n === DKTOP ? 'today' : '')); b.onclick = () => { dk.home = n; store.set('dkHome', n); dkTiles(el); dkHome(true); }; box.appendChild(b); }); el.appendChild(box); }
   const M = Object.fromEntries(st.map(x => [x.n, x])); box.querySelectorAll('.dk-tile').forEach(b => { b.classList.toggle('on', b.dataset.n === dk.home); const x = M[b.dataset.n]; if (!x) return; b.querySelector('.v').textContent = dkPct(x.avg); b.style.background = dkBg(x.avg);
     b.title = x.n + ': ' + x.up + ' up, ' + x.dn + ' down\nBest: ' + dkName(x.best[0]) + ' ' + pct(x.best[1].ch) + '\nWorst: ' + dkName(x.worst[0]) + ' ' + pct(x.worst[1].ch); });
@@ -17312,7 +17302,7 @@ function dkTiles(el) {
 const renderScoreV38 = renderScore;
 renderScore = function (el, asList) { if (asList || isIOS34() || !el || el.id !== 'dash-score') return renderScoreV38(el, asList); dkTiles(el); };
 function dkHome(top) {
-  const box = $('#dash-watch'), ph = $('#s-dash .a-watch .ph'); if (!box || !ph) return; const g = dk.home === DKTOP ? null : dkGroups().find(x => x[0] === dk.home), list = g ? g[1] : dkMoves(30);
+  const box = $('#dash-watch'), ph = $('#s-dash .a-watch .ph'); if (!box || !ph) return; if (!dkHas(dk.home)) dk.home = DKTOP; const g = dk.home === DKTOP ? null : dkGroups().find(x => x[0] === dk.home), list = g ? g[1] : dkMoves(30);
   if (!ph._dk) { ph._dk = 1; ph.innerHTML = '<span class="nm"></span><span class="hint"></span><button class="btn">OPEN WATCHLIST ›</button>'; ph.querySelector('.btn').onclick = () => { dk.sec = dk.home; store.set('dkSec', dk.sec); dk.sel = ''; dk.find = ''; dirty.add('watch'); show('watch'); }; box.classList.add('scroll', 'dk-list', 'sm'); }
   ph.querySelector('.nm').textContent = 'MY STOCKS · ' + dkTitle(dk.home).toUpperCase(); const k = list.join();
   if (box._k !== k || !box.querySelector('.dk-row')) { const y = top ? 0 : box.scrollTop; box._k = k; box.innerHTML = ''; if (!list.length) box.appendChild(ce('div', 'empty', 'Loading prices…')); list.forEach(w => box.appendChild(dkRow(w, x => { chartFromWatch(resolve(x) || x); dkHomeOn(); }))); box.scrollTop = y; dkPrime(list); }
@@ -17320,45 +17310,8 @@ function dkHome(top) {
 }
 const dkHomeOn = () => document.querySelectorAll('#dash-watch .dk-row').forEach(r => r.classList.toggle('on', keyOf(resolve(r.dataset.w) || r.dataset.w) === keyOf(state.sym)));
 
-// ---------- the groups at the top ----------
-const DKGROUPS = [
-  ['HOME', ['dash', 'brief', 'launch']],
-  ['WATCHLIST', ['watch', 'alerts', 'compare', 'port']],
-  ['MARKETS', ['ov', 'markets', 'heatmap', 'ext', 'fx', 'fxc', 'rates', 'bonds', 'commod', 'energy', 'crypto']],
-  ['STOCKS', ['equity', 'stocks', 'analyst', 'screen', 'scans', 'options', 'res']],
-  ['NEWS', ['news', 'newsx', 'tv', 'calendar']],
-  ['ECONOMY', ['econ', 'macro', 'glob', 'ship', 'maps', 'odds']],
-  ['TRADING', ['algo', 'bot', 'paper']]];
-const DKDESC = { dash: 'Your stocks, a chart, markets, headlines', brief: 'What happened and what is coming today', launch: 'Your own board of charts and lists', watch: 'Your stocks, live, by sector', alerts: 'Price alerts and move alerts', compare: 'Up to 4 stocks side by side', port: 'What you own, and how it does',
-  ov: 'Indices, sectors, bonds and currencies', markets: 'Movers, most active, market news', heatmap: 'The whole market by size and move', ext: 'Pre-market, after-hours and overnight', fx: 'Currency converter and live rates', fxc: 'Forwards, flows and funding', rates: 'Central banks, interest rates, credit', bonds: 'Government bond yields and curves', commod: 'Oil, gas, metals and crops', energy: 'Oil and gas, power prices', crypto: 'Coin prices, live from Coinbase',
-  equity: 'Everything about one stock', stocks: 'Every S&P 500 company, scored', analyst: 'A one-page report on one company', screen: 'Filter stocks by value, growth, size', scans: 'Gappers, new highs and lows, signals', options: 'Option chains, volatility, strategies', res: 'Lots of charts, scatter plots, formulas',
-  news: 'Markets, world and tech headlines', newsx: 'Press releases, filings, social', tv: 'Bloomberg TV live and the TV guide', calendar: 'Economic releases and earnings dates', econ: 'Jobs, inflation, growth, housing', macro: 'Money, liquidity and sentiment charts', glob: 'World markets, breadth, fear gauges', ship: 'Freight rates and the live ship map', maps: 'Flights, ships, earthquakes, disasters', odds: 'Betting odds on events',
-  algo: 'What the trading algorithm holds and why', bot: 'A trading bot with pretend money', paper: 'Practice trading with pretend money', help: 'Help and every command' };
-const dkTab = s => document.querySelector('#tabs button[data-s="' + s + '"]');
-function dkBar() {
-  const tabs = $('#tabs'), rib = $('#ribbon'); if (!tabs || $('#dkbar')) return;
-  const known = new Set(DKGROUPS.flatMap(g => g[1]).concat('help')); tabs.querySelectorAll('button[data-s]').forEach(b => { if (!known.has(b.dataset.s)) DKGROUPS[6][1].push(b.dataset.s); });   // a screen added later shows under TRADING
-  DKGROUPS.forEach(g => { g[1] = g[1].filter(dkTab); g[1].forEach(s => tabs.insertBefore(dkTab(s), rib)); }); const hp = dkTab('help'); if (hp) hp.hidden = true;
-  const bar = ce('nav'); bar.id = 'dkbar'; DKGROUPS.forEach(([n, l]) => { const b = ce('button', 'g', n); b.dataset.g = n; b.title = l.map(s => dkTabName(s)).join(' · '); b.onclick = () => { dkAll(false); show(l[0]); }; bar.appendChild(b); });
-  const all = ce('button', 'all', 'ALL SCREENS ▾'), h = ce('button', 'hp', '? HELP'); all.onclick = e => { e.stopPropagation(); dkAll(!$('#dkall.on')); }; h.onclick = () => { dkAll(false); openHelp(); }; bar.append(ce('span', 'sp'), all, h); tabs.before(bar);
-}
-const dkTabName = s => { const b = dkTab(s); return b ? [...b.childNodes].filter(n => n.nodeName !== 'KBD').map(n => n.textContent).join('').trim() : s.toUpperCase(); };
-function dkNav(name) {
-  const tab = dkTab(name) ? name : name === 'fn' ? 'equity' : name === 'wrap' ? 'brief' : name, g = DKGROUPS.find(x => x[1].includes(tab)); if (tab !== name && dkTab(tab)) dkTab(tab).classList.add('on');   // pages without a tab of their own, such as AAPL DVD
-  document.querySelectorAll('#dkbar .g').forEach(b => b.classList.toggle('on', !!g && b.dataset.g === g[0]));
-  if (g) document.querySelectorAll('#tabs button[data-s]').forEach(b => { b.hidden = !g[1].includes(b.dataset.s); });
-}
-function dkAll(open) {
-  let a = $('#dkall'); if (!a) { if (!open) return; a = ce('div'); a.id = 'dkall'; $('#app').appendChild(a); document.addEventListener('click', e => { if (a.classList.contains('on') && !a.contains(e.target)) dkAll(false); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') dkAll(false); }); }
-  if (open) { a.innerHTML = ''; DKGROUPS.forEach(([n, l]) => { const c = ce('div', 'col'); c.appendChild(ce('h5', '', n)); l.forEach(s => { const b = ce('button'), k = dkTab(s).querySelector('kbd'); b.append(ce('b', '', dkTabName(s)), ce('small', '', DKDESC[s] || '')); if (k) b.querySelector('b').appendChild(ce('kbd', '', k.textContent)); if (s === state.screen) b.className = 'on'; b.onclick = () => { dkAll(false); show(s); }; c.appendChild(b); }); a.appendChild(c); });
-    a.style.top = $('#tabs').getBoundingClientRect().bottom + 'px'; }
-  a.classList.toggle('on', !!open); const b = $('#dkbar .all'); if (b) b.classList.toggle('on', !!open);
-}
-
 // ---------- switched on only on the Mac ----------
 if (!isIOS34() && !POPOUT) {
-  dkBar();
-  const showV38 = show; show = function (name) { const r = showV38.apply(this, arguments); dkNav(state.screen); dkAll(false); return r; };
   const renderWatchV38 = renderWatch; renderWatch = function () { if (!$('#dash-watch')) return renderWatchV38(); dkHome(); if (rendered.watch && state.screen === 'watch') renderWatchScreen(); else dirty.add('watch'); };
   const renderWatchScreenV38 = renderWatchScreen; renderWatchScreen = function () {
     const live = state.wlView !== 'cols', d = $('#s-watch > .dk'); if (d) d.style.display = live ? '' : 'none'; $('#wl-bar').style.display = live ? 'none' : '';
